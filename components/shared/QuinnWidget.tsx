@@ -24,28 +24,6 @@ export default function QuinnWidget({ label = 'Talk to Quinn', variant = 'teal',
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const retellRef = useRef<any>(null)
 
-  // Dynamically load Retell Web SDK so it doesn't block page paint
-  useEffect(() => {
-    let mounted = true
-    async function loadSdk() {
-      try {
-        if (typeof window === 'undefined') return
-        if ((window as any).__retellWebSdkLoaded) return
-        const script = document.createElement('script')
-        script.src = 'https://cdn.jsdelivr.net/npm/retell-client-js-sdk@2.0.0/dist/index.umd.js'
-        script.async = true
-        script.onload = () => {
-          if (mounted) (window as any).__retellWebSdkLoaded = true
-        }
-        document.head.appendChild(script)
-      } catch {
-        // SDK load failure is non-fatal — user can still call the phone number
-      }
-    }
-    void loadSdk()
-    return () => { mounted = false }
-  }, [])
-
   async function startCall() {
     if (callState !== 'idle' && callState !== 'ended' && callState !== 'error') return
     setCallState('connecting')
@@ -62,7 +40,8 @@ export default function QuinnWidget({ label = 'Talk to Quinn', variant = 'teal',
         const msg = await res.text().catch(() => 'Could not reach Quinn right now.')
         throw new Error(msg)
       }
-      const { access_token } = await res.json() as { access_token: string }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const call = (await res.json()) as any
 
       // 2. Start call via Retell Web SDK
       // Dynamically import the Retell SDK (npm package, not CDN script tag)
@@ -74,7 +53,7 @@ export default function QuinnWidget({ label = 'Talk to Quinn', variant = 'teal',
       client.on('call_ended',   () => setCallState('ended'))
       client.on('error',        (e: Error) => { setCallState('error'); setErrorMsg(e?.message ?? 'Call error') })
 
-      await client.startCall({ accessToken: access_token })
+      await client.startCall({ accessToken: call.access_token, callId: call.call_id, transport: call.transport, iceServers: call.ice_servers })
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Could not connect to Quinn. Please try again.'
       setCallState('error')

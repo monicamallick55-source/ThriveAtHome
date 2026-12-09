@@ -62,7 +62,8 @@ export default function QuinnOnboarding({ onComplete, onBack }: QuinnOnboardingP
         body: JSON.stringify({ agent: 'quinn', dynamic_variables: { call_context: 'onboarding' } }),
       })
       if (!res.ok) throw new Error('Could not reach Quinn right now')
-      const { access_token } = (await res.json()) as { access_token: string }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const call = (await res.json()) as any
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const mod: any = await import('retell-client-js-sdk')
       const RWC = mod.RetellWebClient ?? mod.default ?? mod
@@ -93,7 +94,7 @@ export default function QuinnOnboarding({ onComplete, onBack }: QuinnOnboardingP
           parseCapturedFromTranscript(update.transcript)
         }
       })
-      await client.startCall({ accessToken: access_token, sampleRate: 16000 })
+      await client.startCall({ accessToken: call.access_token, callId: call.call_id, transport: call.transport, iceServers: call.ice_servers, sampleRate: 16000 })
     } catch (err) {
       console.error('[QuinnOnboarding] startCall', err)
       setCallState('error')

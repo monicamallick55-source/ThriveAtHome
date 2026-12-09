@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const retellRes = await fetch(`${RETELL_API_URL}/v2/create-web-call`, {
+    const retellRes = await fetch(`${RETELL_API_URL}/v3/create-web-call`, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${apiKey}`,
@@ -82,8 +82,8 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const data = await retellRes.json() as { access_token: string; call_id: string }
-    return NextResponse.json({ access_token: data.access_token, call_id: data.call_id })
+    const data = await retellRes.json() as { access_token: string; call_id: string; transport?: string; ice_servers?: unknown }
+    return NextResponse.json({ access_token: data.access_token, call_id: data.call_id, transport: data.transport, ice_servers: data.ice_servers })
   } catch (err) {
     console.error('[Retell Web Call] Unexpected error:', err)
     return NextResponse.json({ error: 'Voice service unavailable. Please try again.' }, { status: 503 })
