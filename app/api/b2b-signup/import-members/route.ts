@@ -127,8 +127,8 @@ export async function POST(req: NextRequest) {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            to: [{ email: member.email, name: member.name }],
-            from: { email: fromEmail, name: 'ThriveAtHome' },
+            to: [member.email],
+            from: 'ThriveAtHome <welcome@thriveathome.app>',
             subject: `You've been invited to ThriveAtHome by ${org.org_name}`,
             html: `
               <div style="font-family:sans-serif;max-width:560px;margin:0 auto;">
@@ -136,7 +136,7 @@ export async function POST(req: NextRequest) {
                 <p>${org.org_name} has set up a ThriveAtHome membership for you.</p>
                 <p>ThriveAtHome is a senior independence platform that provides daily check-in calls,
                    navigator support, community connections, and more.</p>
-                <a href="${process.env.NEXT_PUBLIC_APP_URL || 'https://thrive-at-home-pied.vercel.app'}/signup?email=${encodeURIComponent(member.email)}&org=${encodeURIComponent(org_id)}"
+                <a href="${process.env.NEXT_PUBLIC_APP_URL || 'https://thriveathome.app'}/signup?email=${encodeURIComponent(member.email)}&org=${encodeURIComponent(org_id)}"
                    style="display:inline-block;background:#2d6a4f;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;margin:16px 0;">
                   Set Up Your Account →
                 </a>
@@ -144,7 +144,7 @@ export async function POST(req: NextRequest) {
               </div>
             `,
           }),
-        }).catch(err => console.error('[import-members] SendGrid error for', member.email, err))
+        }).then(async (r) => { if (!r.ok) console.error('[import-members] Resend error for', member.email, r.status, await r.text()) }).catch(err => console.error('[import-members] Resend fetch error for', member.email, err))
       }
 
       imported++
