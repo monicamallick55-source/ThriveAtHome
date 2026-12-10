@@ -1,51 +1,130 @@
-/**
- * app/api/fraud-flags/route.ts — Fraud Flags API
- * TC-FS002, TC-FS003
- */
-import { NextRequest, NextResponse } from 'next/server'
+// app/api/fraud-flags/route.ts
+// G7.1 Fraud & Scam Protection
+//
+// GET  — navigator/admin: list open fraud flags (with member context)
+// POST — navigator or family: manually create a fraud flag
+
+import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { createFraudFlag } from '@/lib/fraud/flagService'
+import type { ScamType } from '@/lib/fraud/detect'
 
-export const dynamic = 'force-dynamic'
+const VALID_SCAM_TYPES: ScamType[] = [
+  'gift_card', 'government_impersonation', 'grandparent', 'romance',
+  'tech_support', 'lottery_prize', 'investment_crypto', 'charity',
+  'large_purchase', 'other',
+]
 
-export async function GET(_req: NextRequest) {
-  const supabase = await createClient()
+// ── Auth helpers ──────────────────────────────────────────────────────────────
+
+async function resolveUser(supabase: Awaited<ReturnType<typeof createClient>>) {
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })
+  if (!user) return null
 
-  const { data, error } = await supabase
-    .from('fraud_flags')
-    .select('*')
-    .eq('member_id', user.id)
-    .order('created_at', { ascending: false })
-    .limit(20)
+  const { data: fm } = await supabase
+    .from('family_members')
+    .select('id, member_id, role')
+    .eq('supabase_auth_id', user.id)
+    .maybeSingle()
+  if (fm) return { familyMemberId: fm.id as string, memberId: fm.member_id as string, role: fm.role as string }
 
-  if (error) return NextResponse.json({ flags: [] })
-  return NextResponse.json({ flags: data ?? [] })
+  const { data: m } = await supabase
+    .from('members')
+    .select('id')
+    .eq('supabase_auth_id', user.id)
+    .maybeSingle()
+  if (m) return { familyMemberId: null, memberId: m.id as string, role: 'member' }
+
+  return null
 }
 
-export async function POST(req: NextRequest) {
+// ── GET /api/fraud-flags ── navigator/admin view ───────────────────────────
+
+export async function GET(req: Request) {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })
+  const ctx = await resolveUser(supabase)
+  if (!ctx) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })
+  if (ctx.role !== 'admin' && ctx.role !== 'navigator') {
+    return NextResponse.json({ error: 'Navigator or admin required' }, { status: 403 })
+  }
 
-  // Look up member UUID from members table (member_id is not auth UID)
+  const { searchParams } = new URL(req.url)
+  const status = searchParams.get('status') ?? 'open'
+  const limit = Math.min(parseInt(searchParams.get('limit') ?? '50', 10), 100)
+
   const admin = createAdminClient()
-  const { data: memberRow } = await admin.from('members').select('id').eq('supabase_auth_id', user.id).maybeSingle()
-  const memberId = memberRow?.id ?? user.id
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const db = admin as any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data, error } = await (admin as any)
+    .from('fraud_flags')
+    .select(`
+      id, created_at, member_id, source, source_id, scam_type,
+      matched_text, severity, status, family_notified_at,
+      members!inner(full_name, phone)
+    `)
+    .eq('status', status)
+    .order('severity', { ascending: false })    // urgent first
+    .order('created_at', { ascending: false })
+    .limit(limit)
 
-  let body: Record<string, unknown> = {}
-  try { body = await req.json() } catch { /* empty body is fine */ }
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  return NextResponse.json({ flags: data })
+}
 
-  const { data, error } = await admin.from('fraud_flags').insert({
-    member_id: memberId,
-    scam_type: body.flag_type ?? body.scam_type ?? 'other',
-    matched_text: body.description ?? body.matched_text ?? null,
-    source: ['call_transcript','private_message','community_post','gift_order','navigator','family','buddy'].includes(body.source as string) ? body.source as string : 'private_message',
-    severity: ['concern', 'urgent'].includes(body.severity as string) ? body.severity as string : 'concern',
-    status: 'open',
-  }).select('id').single()
+// ── POST /api/fraud-flags ── manual report ─────────────────────────────────
 
-  if (error) return NextResponse.json({ error: 'Could not create flag' }, { status: 500 })
-  return NextResponse.json({ ok: true, id: data?.id ?? null }, { status: 201 })
+export async function POST(req: Request) {
+  const supabase = await createClient()
+  const ctx = await resolveUser(supabase)
+  if (!ctx) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })
+
+  const isStaff = ctx.role === 'admin' || ctx.role === 'navigator'
+  const isFamily = ctx.role === 'family_primary' || ctx.role === 'family_secondary'
+
+  if (!isStaff && !isFamily) {
+    return NextResponse.json({ error: 'Not authorised' }, { status: 403 })
+  }
+
+  const body = await req.json().catch(() => ({}))
+  const memberIdTarget: string | null = typeof body?.memberId === 'string' ? body.memberId : null
+  const scamType: unknown = body?.scamType
+  const excerpt: unknown = body?.excerpt
+  type Severity = 'urgent' | 'concern'
+  const severity: Severity = body?.severity === 'urgent' ? 'urgent' : 'concern'
+  const notes: string | null = typeof body?.notes === 'string' ? body.notes.slice(0, 500) : null
+
+  if (!memberIdTarget) {
+    return NextResponse.json({ error: 'memberId required' }, { status: 400 })
+  }
+  if (!VALID_SCAM_TYPES.includes(scamType as ScamType)) {
+    return NextResponse.json({ error: 'Invalid scamType' }, { status: 400 })
+  }
+  if (excerpt !== null && excerpt !== undefined && (typeof excerpt !== 'string' || (excerpt as string).length > 200)) {
+    return NextResponse.json({ error: 'excerpt must be ≤200 chars' }, { status: 400 })
+  }
+
+  // Family can only flag for their own member
+  if (isFamily && memberIdTarget !== ctx.memberId) {
+    return NextResponse.json({ error: 'Can only flag for your own member' }, { status: 403 })
+  }
+
+  const source = isStaff ? 'navigator' : 'family'
+
+  const flagId = await createFraudFlag({
+    memberId: memberIdTarget,
+    source,
+    match: {
+      scamType: scamType as ScamType,
+      severity,
+      excerpt: (excerpt as string | null) ?? (notes ?? ''),
+    },
+  })
+
+  if (!flagId) {
+    return NextResponse.json({ error: 'Failed to create flag' }, { status: 500 })
+  }
+
+  return NextResponse.json({ ok: true, flagId }, { status: 201 })
 }
