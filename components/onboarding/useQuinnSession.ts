@@ -12,6 +12,12 @@ function normalizeDob(raw: string): string {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
 }
 
+const EXTRA_KEYS = [
+  'emergency_contact_1_rel', 'lives_alone', 'preferred_language', 'preferred_call_time',
+  'aria_call_opt_in', 'check_in_frequency', 'topics_enjoy', 'topics_avoid',
+  'doctor_name', 'doctor_phone',
+]
+
 function diff(row: Row, prev: Row): Partial<OnboardingFormData> {
   const out: Partial<OnboardingFormData> = {}
   const ch = (k: string) => {
@@ -29,6 +35,12 @@ function diff(row: Row, prev: Row): Partial<OnboardingFormData> {
   if (ch('address')) out.address = String(row.address)
   if (ch('medications')) out.medications = String(row.medications)
   if (ch('conditions')) out.health_conditions = String(row.conditions)
+    const ex = (row.extra && typeof row.extra === 'object' ? row.extra : {}) as Row
+    const pe = (prev.extra && typeof prev.extra === 'object' ? prev.extra : {}) as Row
+    for (const k of EXTRA_KEYS) {
+      const v = ex[k]
+      if (v !== undefined && v !== null && v !== '' && v !== pe[k]) (out as Record<string, unknown>)[k] = String(v)
+    }
   return out
 }
 

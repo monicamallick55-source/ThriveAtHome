@@ -13,6 +13,11 @@ const ALIASES: Record<string, string> = {
   emergency_contact_1_phone: 'emergency_contact_phone',
   health_conditions: 'conditions',
 }
+const EXTRA_FIELDS = new Set([
+  'emergency_contact_1_rel', 'lives_alone', 'preferred_language', 'preferred_call_time',
+  'aria_call_opt_in', 'check_in_frequency', 'topics_enjoy', 'topics_avoid',
+  'doctor_name', 'doctor_phone',
+])
 const ALLOWED = new Set([
   'first_name', 'last_name', 'preferred_name', 'phone', 'email', 'dob',
   'address', 'emergency_contact_name', 'emergency_contact_phone',
@@ -78,6 +83,12 @@ export async function POST(req: NextRequest) {
     let field = String(args.field ?? '')
     const value = args.value
     field = ALIASES[field] ?? field
+      if (EXTRA_FIELDS.has(field)) {
+        const { data: cur } = await db.from('onboarding_sessions').select('extra').eq('session_id', sessionId).maybeSingle()
+        const extra = { ...(cur?.extra ?? {}), [field]: String(value ?? '') }
+        const okE = await update({ extra })
+        return NextResponse.json(okE ? { success: true, field } : { success: false, error: 'Could not save' })
+      }
     let patch: Record<string, unknown>
     if (field === 'full_name') {
       const parts = String(value ?? '').trim().split(/\s+/)
@@ -103,18 +114,19 @@ export async function POST(req: NextRequest) {
   if (name === 'confirm_summary') {
     await update({ status: 'pending_confirmation' })
     const { data } = await db.from('onboarding_sessions')
-      .select('first_name,last_name,preferred_name,phone,email,dob,address,emergency_contact_name,emergency_contact_phone')
+      .select('first_name,last_name,preferred_name,phone,email,dob,address,emergency_contact_name,emergency_contact_phone,medications,conditions,extra')
       .eq('session_id', sessionId).maybeSingle()
     return NextResponse.json({ success: true, summary: data ?? {} })
   }
 
   if (name === 'submit_form') {
     const { data: row } = await db.from('onboarding_sessions')
-      .select('first_name,last_name,preferred_name,phone,dob')
+      .select('first_name,last_name,preferred_name,phone,dob,emergency_contact_name,emergency_contact_phone')
       .eq('session_id', sessionId).maybeSingle()
     const missing: string[] = []
     if (!row?.first_name || !row?.last_name) missing.push('full name (first and last)')
     if (!row?.phone) missing.push('phone number')
+    if (!row?.emergency_contact_name || !row?.emergency_contact_phone) missing.push('emergency contact name and phone number')
     const age = row?.dob ? ageOf(String(row.dob)) : null
     if (!row?.dob || age === null) missing.push('date of birth')
     else if (age < MIN_AGE) missing.push(`a valid date of birth (members must be ${MIN_AGE} or older)`)
