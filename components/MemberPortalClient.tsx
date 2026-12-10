@@ -622,11 +622,27 @@ export default function MemberPortalClient({
   }
 
   // AI-assist: parse the free-text box, open the structured form pre-filled.
-  function parseAndFillNeed() {
+  async function parseAndFillNeed() {
     if (!needText.trim()) return
-    const { service_type, description } = parseNeedText(needText)
+    showToast('Reading your request…')
+    let { service_type, description } = parseNeedText(needText)
+    let when: string | null = null
+    try {
+      const res = await fetch('/api/member/parse-need', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: needText }),
+      })
+      if (res.ok) {
+        const j = await res.json()
+        if (j.service_type) service_type = j.service_type
+        if (j.description) description = j.description
+        when = j.requested_for ?? null
+      }
+    } catch { /* fall back to keyword match */ }
     setServiceType(service_type)
     setServiceDesc(description)
+    if (when) setServiceDate(when)
     setNeedParsed(true)
     setShowServiceForm(true)
     showToast('We filled in the form from your description — check it over and adjust if needed.')
