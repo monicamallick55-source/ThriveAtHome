@@ -137,7 +137,7 @@ export default async function DashboardPage() {
             ? 'Up to 8 family members can follow along and stay connected through the family portal.'
             : 'Up to 3 family members can follow along. Upgrade to Complete for 8 seats.'}
         </p>
-        <Link href="/family" style={{ fontSize: '13px', color: '#2d6a4f', fontWeight: 600, textDecoration: 'none' }}>
+        <Link href="/dashboard/family" style={{ fontSize: '13px', color: '#2d6a4f', fontWeight: 600, textDecoration: 'none' }}>
           Manage family access →
         </Link>
       </div>

@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { differenceInYears } from 'date-fns'
 import { Step1BasicInfo } from './Step1BasicInfo'
 import { Step2Preferences } from './Step2Preferences'
@@ -7,7 +7,8 @@ import { Step3Safety } from './Step3Safety'
 import { Confirmation } from './Confirmation'
 import { type OnboardingFormData, EMPTY_FORM, STORAGE_KEY } from './types'
 import PathChoice from './PathChoice'
-import QuinnOnboarding from './QuinnOnboarding'
+import QuinnCallCard from './QuinnCallCard'
+import { useQuinnSession } from './useQuinnSession'
 
 const TOTAL_STEPS = 3
 const stepLabels = (isSelf: boolean) => [
@@ -81,6 +82,18 @@ export function OnboardingForm({ isSelf = false }: { isSelf?: boolean }) {
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [confirmedName, setConfirmedName] = useState<string | null>(null)
   const [hydrated, setHydrated] = useState(false)
+  const submitRef = useRef<() => void>(() => {})
+  const quinn = useQuinnSession(
+    mode === 'voice',
+    (patch) => {
+      setFormData((prev) => {
+        const next = { ...prev, ...patch }
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)) } catch { /* ignore */ }
+        return next
+      })
+    },
+    () => submitRef.current(),
+  )
 
   useEffect(() => {
     try {
@@ -169,6 +182,8 @@ export function OnboardingForm({ isSelf = false }: { isSelf?: boolean }) {
     }
   }
 
+  submitRef.current = handleSubmit
+
   if (!hydrated) {
     return (
       <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--color-cream)' }}>
@@ -223,15 +238,6 @@ export function OnboardingForm({ isSelf = false }: { isSelf?: boolean }) {
     )
   }
 
-  if (mode === 'voice') {
-    return (
-      <QuinnOnboarding
-        onComplete={(name) => setConfirmedName(name)}
-        onBack={() => setMode('choose')}
-      />
-    )
-  }
-
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-cream)', padding: '32px 16px' }}>
       <div style={{ maxWidth: '640px', margin: '0 auto' }}>
@@ -265,6 +271,14 @@ export function OnboardingForm({ isSelf = false }: { isSelf?: boolean }) {
           </p>
           <div style={{ width: '100px' }} aria-hidden="true" />
         </div>
+
+        {mode === 'voice' && (
+          <QuinnCallCard
+            sessionId={quinn.sessionId}
+            sessionError={quinn.error}
+            onBack={() => setMode('form')}
+          />
+        )}
 
         {/* Step progress */}
         <div style={{ marginBottom: '32px' }}>
