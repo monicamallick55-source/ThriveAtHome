@@ -42,7 +42,7 @@ async function sendWelcomeEmail(email: string, firstName: string, plan: string) 
   }
 
   const planName = plan === 'complete' ? 'Thrive Complete' : 'Thrive Basics'
-  const dashboardUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://thriveathome.vercel.app'}/dashboard`
+  const dashboardUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://thriveathome.app'}/dashboard`
 
   const html = `
     <div style="font-family: Georgia, serif; max-width: 560px; margin: 0 auto; color: #1a1a1a;">
@@ -83,14 +83,15 @@ async function sendWelcomeEmail(email: string, firstName: string, plan: string) 
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        personalizations: [{ to: [{ email }], subject: `Welcome to ThriveAtHome, ${firstName}! 🌿` }],
-        from: { email: RESEND_FROM_EMAIL, name: 'ThriveAtHome' },
-        content: [{ type: 'text/html', value: html }],
+        from: 'Thrive@Home <welcome@thriveathome.app>',
+        to: [email],
+        subject: `Welcome to ThriveAtHome, ${firstName}! 🌿`,
+        html,
       }),
     })
     if (!res.ok) {
       const errBody = await res.text()
-      console.error('[welcome-email] SendGrid error:', res.status, errBody)
+      console.error('[welcome-email] Resend error:', res.status, errBody)
     } else {
       console.log(`[welcome-email] Sent to ${email}`)
     }
