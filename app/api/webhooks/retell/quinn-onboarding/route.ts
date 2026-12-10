@@ -19,6 +19,19 @@ const ALLOWED = new Set([
   'medications', 'conditions', 'name_spelling_confirmed',
 ])
 
+const SUPPORT_PHONE = '(650) 760-9680'
+const MIN_AGE = 60
+
+function ageOf(raw: string): number | null {
+  const d = new Date(raw)
+  if (isNaN(d.getTime())) return null
+  const now = new Date()
+  let age = now.getFullYear() - d.getFullYear()
+  const m = now.getMonth() - d.getMonth()
+  if (m < 0 || (m === 0 && now.getDate() < d.getDate())) age--
+  return age
+}
+
 async function getQuinnCall(callId: string) {
   const key = process.env.RETELL_API_KEY
   if (!key || !callId) return null
@@ -74,6 +87,15 @@ export async function POST(req: NextRequest) {
     } else {
       return NextResponse.json({ success: false, error: `Unknown field: ${field}` })
     }
+    if (field === 'dob') {
+      const age = ageOf(String(value ?? ''))
+      if (age === null || age > 110) {
+        return NextResponse.json({ success: false, error: 'That date was not understood. Ask for the month, day and four-digit year, and send it as YYYY-MM-DD.' })
+      }
+      if (age < MIN_AGE) {
+        return NextResponse.json({ success: false, error: `ThriveAtHome enrolls adults ${MIN_AGE} and older, and this date of birth is under ${MIN_AGE}. Ask the caller to confirm the year. If it is correct, explain kindly and give the support line ${SUPPORT_PHONE}.` })
+      }
+    }
     const ok = await update(patch)
     return NextResponse.json(ok ? { success: true, field } : { success: false, error: 'Could not save' })
   }
@@ -87,13 +109,29 @@ export async function POST(req: NextRequest) {
   }
 
   if (name === 'submit_form') {
-    const ok = await update({ status: 'ready_to_submit' })
-    return NextResponse.json(ok ? { success: true } : { success: false, error: 'Could not submit' })
+    const { data: row } = await db.from('onboarding_sessions')
+      .select('first_name,last_name,preferred_name,phone,dob')
+      .eq('session_id', sessionId).maybeSingle()
+    const missing: string[] = []
+    if (!row?.first_name || !row?.last_name) missing.push('full name (first and last)')
+    if (!row?.phone) missing.push('phone number')
+    const age = row?.dob ? ageOf(String(row.dob)) : null
+    if (!row?.dob || age === null) missing.push('date of birth')
+    else if (age < MIN_AGE) missing.push(`a valid date of birth (members must be ${MIN_AGE} or older)`)
+    if (missing.length) {
+      return NextResponse.json({ success: false, missing, error: `Not ready to submit. Still needed: ${missing.join(', ')}. Ask the member, save each answer with capture_field, then call submit_form again. Do not end the call yet.` })
+    }
+    const patch: Record<string, unknown> = { status: 'ready_to_submit' }
+    if (!row.preferred_name) patch.preferred_name = row.first_name
+    const ok = await update(patch)
+    return NextResponse.json(ok
+      ? { success: true, message: 'Everything is saved. You may now say goodbye.' }
+      : { success: false, error: `Could not submit. Try once more, then give the support line ${SUPPORT_PHONE}.` })
   }
 
   if (name === 'flag_error') {
     await update({ status: 'error', error_type: String(args.error_type ?? 'save_failed') })
-    return NextResponse.json({ success: true, recovery_options: ['fill_manually', 'try_again', 'call_in'] })
+    return NextResponse.json({ success: true, recovery_options: ['fill_manually', 'try_again', 'call_in'], support_phone: SUPPORT_PHONE })
   }
 
   return NextResponse.json({ success: false, error: `Unknown tool: ${name}` })

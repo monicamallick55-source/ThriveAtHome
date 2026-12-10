@@ -100,6 +100,7 @@ export default function QuinnCallCard({ sessionId, sessionError, onBack }: {
         </>
       )}
       <div><button style={link} onClick={onBack}>Fill in by typing instead</button></div>
+      <p style={{ ...p, fontSize: 13, margin: '12px 0 0' }}>Prefer to talk to a person? Call <strong>(650) 760-9680</strong></p>
     </div>
   )
 }
