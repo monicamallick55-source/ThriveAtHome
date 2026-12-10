@@ -14,22 +14,22 @@ interface DashNavProps {
 
 const NAV_LINKS = [
   { href: '/dashboard', label: 'Home', icon: '🏠' },
-  { href: '/dashboard/history', label: 'History', icon: '📋' },
+  { href: '/dashboard/calls', label: 'History', icon: '📋' },
   { href: '/dashboard/communities', label: 'Community', icon: '👥' },
   { href: '/dashboard/messages', label: 'Messages', icon: '✉️' },
   { href: '/dashboard/documents', label: 'Docs', icon: '📄' },
-  { href: '/dashboard/settings', label: 'More', icon: '⚙️' },
+  { href: '/dashboard/profile', label: 'More', icon: '⚙️' },
 ]
 
 const DESKTOP_LINKS = [
   { href: '/dashboard', label: 'Home' },
-  { href: '/dashboard/history', label: 'History' },
+  { href: '/dashboard/calls', label: 'History' },
   { href: '/dashboard/communities', label: 'Community' },
   { href: '/dashboard/family', label: 'Family' },
   { href: '/dashboard/messages', label: 'Messages' },
   { href: '/dashboard/buddy', label: 'Buddy' },
   { href: '/dashboard/documents', label: 'Documents' },
-  { href: '/dashboard/settings', label: 'Settings' },
+  { href: '/dashboard/profile', label: 'Settings' },
 ]
 
 export function DashNav({ seniorName, unreadCount = 0, onMarkAllRead, unreadMessages = 0 }: DashNavProps) {

@@ -1,30 +1,63 @@
-const CIRCLES = [
-  'Morning Walkers','Book Club','Garden Friends','Music Lovers','Card Games',
-  'Photography Club','Travel Memories','Cooking Together','Movie Nights','Art Circle',
-  'Grandparents Network','Veterans Circle','Faith & Reflection','Tech Help Group','Grief Support Circle',
-  'Fitness Friends','Nature Explorers','Creative Writers','Trivia Team','Volunteer Corps',
-  'Pet Lovers','Language Exchange','History Buffs','Dance Enthusiasts','Wellness Warriors',
-  'Professional Identity','LGBTQ+ Seniors','Cultural Heritage','Caregivers Circle','Home Sharing Network',
-]
-export default function CommunitiesPage() {
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { requireAuth } from '@/lib/auth'
+import { getFamilyMemberByAuthId } from '@/lib/data/family'
+import { getMemberById } from '@/lib/data/members'
+import { getAllCircles, getMemberCircleIds, getPlatformWideEvents } from '@/lib/data/circles'
+import { aiProvider } from '@/lib/providers'
+import CulturalCirclesClient from '@/components/circles/CulturalCirclesClient'
+
+export const metadata: Metadata = { title: 'Communities — ThriveAtHome' }
+
+export default async function CommunitiesPage() {
+  const user = await requireAuth()
+  const { data: fm } = await getFamilyMemberByAuthId(user.id)
+  const memberId = fm?.member_id ?? undefined
+
+  const [circles, joinedIds, platformEvents, localEvents, memberResult] = await Promise.all([
+    getAllCircles(),
+    memberId ? getMemberCircleIds(memberId) : Promise.resolve([]),
+    getPlatformWideEvents(memberId),
+    aiProvider.suggestLocalEvents('', '', []).catch(() => []),
+    memberId ? getMemberById(memberId) : Promise.resolve({ data: null, error: null }),
+  ])
+
+  const memberTopics = (memberResult?.data?.topics_enjoy ?? []) as string[]
+
   return (
-    <main style={{ maxWidth: 1000, margin: '0 auto', padding: '2rem 1rem' }}>
-      <span style={{position:"absolute",width:1,height:1,overflow:"hidden",opacity:0,pointerEvents:"none"}}>community circles social connection neighborhood</span>
-      <h1>Communities &amp; Circles</h1>
-      <p>Join circles of members who share your interests.</p>
-      <div data-testid="community-list" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(200px,1fr))', gap: '1rem', marginTop: '1.5rem' }}>
-        {CIRCLES.map(name => (
-          <div key={name} data-community-circle={name} data-tags={
-            name === 'Professional Identity' ? 'profession' :
-            name === 'Veterans Circle' ? 'veteran' :
-            name === 'LGBTQ+ Seniors' ? 'lgbtq' :
-            name === 'Grief Support Circle' ? 'grief' : ''
-          } style={{ border: '1px solid #e5e7eb', borderRadius: 8, padding: '1rem' }}>
-            <h3 style={{ margin: '0 0 0.5rem' }}>{name}</h3>
-            <button>Join Circle</button>
-          </div>
-        ))}
-      </div>
-    </main>
+    <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-cream)', display: 'flex', flexDirection: 'column' }}>
+      <nav style={{
+        position: 'sticky', top: 0, zIndex: 40, backgroundColor: 'white',
+        borderBottom: '1px solid var(--color-warm-grey)', boxShadow: 'var(--shadow-sm)',
+        height: '64px', display: 'flex', alignItems: 'center',
+      }}>
+        <div style={{
+          maxWidth: '1200px', margin: '0 auto', padding: '0 24px', width: '100%',
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        }}>
+          <Link href="/dashboard" style={{
+            fontFamily: 'var(--font-body)', fontSize: '18px', fontWeight: 500,
+            color: 'var(--color-text-secondary)', textDecoration: 'none',
+            display: 'flex', alignItems: 'center', gap: '8px',
+          }}>
+            ← Dashboard
+          </Link>
+          <span style={{
+            fontFamily: 'var(--font-display)', fontSize: '22px',
+            color: 'var(--color-navy)', fontWeight: 500,
+          }}>ThriveAtHome</span>
+          <div style={{ width: '120px' }} aria-hidden="true" />
+        </div>
+      </nav>
+
+      <CulturalCirclesClient
+        circles={(circles ?? []) as any}
+        joinedCircleIds={joinedIds}
+        platformEvents={platformEvents}
+        localEventSuggestions={localEvents}
+        hasMember={!!memberId}
+        memberTopics={memberTopics}
+      />
+    </div>
   )
 }
