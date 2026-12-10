@@ -350,15 +350,17 @@ export function OnboardingForm({ isSelf = false }: { isSelf?: boolean }) {
           }}
           className="onboarding-card"
         >
-          {step === 1 && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
+          {(mode === 'voice' || step === 1) && (
             <Step1BasicInfo data={formData} onChange={handleChange} errors={errors} isSelf={isSelf} />
           )}
-          {step === 2 && (
+          {(mode === 'voice' || step === 2) && (
             <Step2Preferences data={formData} onChange={handleChange} errors={errors} isSelf={isSelf} />
           )}
-          {step === 3 && (
+          {(mode === 'voice' || step === 3) && (
             <Step3Safety data={formData} onChange={handleChange} errors={errors} isSelf={isSelf} />
           )}
+          </div>
 
           {submitError && (
             <p
@@ -406,7 +408,7 @@ export function OnboardingForm({ isSelf = false }: { isSelf?: boolean }) {
               </button>
             )}
 
-            {step < TOTAL_STEPS ? (
+            {step < TOTAL_STEPS && mode !== 'voice' ? (
               <button
                 type="button"
                 onClick={handleNext}
