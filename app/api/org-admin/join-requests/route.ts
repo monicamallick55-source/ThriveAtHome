@@ -93,8 +93,8 @@ export async function POST(req: NextRequest) {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          to: [{ email: joinReq.email, name: joinReq.full_name }],
-          from: { email: fromEmail, name: 'ThriveAtHome' },
+          to: [joinReq.email],
+          from: 'ThriveAtHome <support@thriveathome.app>',
           subject: 'Update on your ThriveAtHome membership request',
           html: `
             <div style="font-family:sans-serif;max-width:560px;margin:0 auto;">
@@ -106,7 +106,7 @@ export async function POST(req: NextRequest) {
             </div>
           `,
         }),
-      }).catch(err => console.error('[join-requests] SendGrid deny email error', err))
+      }).catch(err => console.error('[join-requests] Resend deny email error', err))
     }
 
     return NextResponse.json({ ok: true, status: 'denied' })
@@ -173,14 +173,14 @@ export async function POST(req: NextRequest) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        to: [{ email: joinReq.email, name: joinReq.full_name }],
-        from: { email: fromEmail, name: 'ThriveAtHome' },
+        to: [joinReq.email],
+        from: 'ThriveAtHome <welcome@thriveathome.app>',
         subject: `Welcome to ThriveAtHome${org?.org_name ? ` — invitation from ${org.org_name}` : ''}!`,
         html: `
           <div style="font-family:sans-serif;max-width:560px;margin:0 auto;">
             <h2 style="color:#2d6a4f;">Welcome, ${joinReq.full_name}!</h2>
             <p>Your membership request has been approved.</p>
-            <a href="${process.env.NEXT_PUBLIC_APP_URL || 'https://thrive-at-home-pied.vercel.app'}/signup?email=${encodeURIComponent(joinReq.email)}&org=${encodeURIComponent(org_id)}"
+            <a href="${process.env.NEXT_PUBLIC_APP_URL || 'https://thriveathome.app'}/signup?email=${encodeURIComponent(joinReq.email)}&org=${encodeURIComponent(org_id)}"
                style="display:inline-block;background:#2d6a4f;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;margin:16px 0;">
               Set Up Your Account →
             </a>

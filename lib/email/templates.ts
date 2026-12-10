@@ -332,7 +332,7 @@ export async function sendEmail(params: {
   template: EmailTemplate
 }): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY
-  const fromEmail = process.env.RESEND_FROM_EMAIL || 'hello@thriveathome.com'
+  const fromEmail = process.env.RESEND_FROM_EMAIL || 'welcome@thriveathome.app'
   const fromName = process.env.RESEND_FROM_NAME || 'ThriveAtHome'
 
   if (!apiKey) {
@@ -347,23 +347,17 @@ export async function sendEmail(params: {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      personalizations: [
-        {
-          to: [{ email: params.to, name: params.toName }],
-          subject: params.template.subject,
-        },
-      ],
-      from: { email: fromEmail, name: fromName },
-      content: [
-        { type: 'text/plain', value: params.template.text },
-        { type: 'text/html', value: params.template.html },
-      ],
+      from: `${fromName} <${fromEmail}>`,
+      to: [params.to],
+      subject: params.template.subject,
+      html: params.template.html,
+      text: params.template.text,
     }),
   })
 
   if (!res.ok) {
     const body = await res.text()
-    console.error('[sendEmail] SendGrid error:', res.status, body)
-    throw new Error(`SendGrid error ${res.status}`)
+    console.error('[sendEmail] Resend error:', res.status, body)
+    throw new Error(`Resend error ${res.status}`)
   }
 }
