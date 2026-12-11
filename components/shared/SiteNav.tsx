@@ -162,12 +162,12 @@ export default function SiteNav() {
           ))}
           <div style={{ width:'1px',height:'20px',backgroundColor:'var(--color-warm-grey,#e8e4dc)',margin:'0 8px',flexShrink:0 }} aria-hidden="true" />
           <Link href="/donate" style={{ ...linkStyle,color:'var(--color-teal,#0d9488)',fontWeight:700 }}>♥ Donate</Link>
-          <Link href="/login" style={{ ...linkStyle,color:'var(--color-navy,#1e3a5f)',fontWeight:500 }}>Sign in</Link>
-          <Link href="/signup" className="inline-flex" style={{ ...getStartedStyle, marginLeft:'6px' }}>Get started</Link>
+          {!isSignedIn && <Link href="/login" style={{ ...linkStyle,color:'var(--color-navy,#1e3a5f)',fontWeight:500 }}>Sign in</Link>}
+          <Link href={isSignedIn ? '/dashboard' : '/signup'} className="inline-flex" style={{ ...getStartedStyle, marginLeft:'6px' }}>{isSignedIn ? 'Open dashboard' : 'Get started'}</Link>
         </nav>
 
         <div className="flex lg:hidden" style={{ alignItems:'center',gap:'8px' }}>
-          <Link href="/signup" className="inline-flex max-[379px]:hidden" style={{ ...getStartedStyle, fontSize:'14px', padding:'10px 14px' }}>Get started</Link>
+          <Link href={isSignedIn ? '/dashboard' : '/signup'} className="inline-flex max-[379px]:hidden" style={{ ...getStartedStyle, fontSize:'14px', padding:'10px 14px' }}>{isSignedIn ? 'Open dashboard' : 'Get started'}</Link>
           <button
             type="button"
             onClick={() => setOpen(o => !o)}
@@ -202,8 +202,8 @@ export default function SiteNav() {
             ))}
             <div style={{ height:'8px' }} />
             <Link href="/donate" style={{ ...mobileLinkStyle,color:'var(--color-teal,#0d9488)',fontWeight:700 }} onClick={() => setOpenOn(null)}>♥ Donate</Link>
-            <Link href="/login" style={{ ...mobileLinkStyle,fontWeight:600 }} onClick={() => setOpenOn(null)}>Sign in</Link>
-            <Link href="/signup" className="flex" style={{ ...getStartedStyle, minHeight:'52px', fontSize:'17px', marginTop:'16px' }} onClick={() => setOpenOn(null)}>Get started</Link>
+            {!isSignedIn && <Link href="/login" style={{ ...mobileLinkStyle,fontWeight:600 }} onClick={() => setOpenOn(null)}>Sign in</Link>}
+            <Link href={isSignedIn ? '/dashboard' : '/signup'} className="flex" style={{ ...getStartedStyle, minHeight:'52px', fontSize:'17px', marginTop:'16px' }} onClick={() => setOpenOn(null)}>{isSignedIn ? 'Open dashboard' : 'Get started'}</Link>
           </nav>
         </div>
       )}
