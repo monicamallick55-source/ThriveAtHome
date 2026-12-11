@@ -18,5 +18,5 @@ export default async function OnboardingPage() {
   const { data: fm } = await getFamilyMemberByAuthId(user.id)
   const isSelf = fm?.relationship === 'self'
 
-  return <OnboardingForm isSelf={isSelf} />
+  return <OnboardingForm isSelf={isSelf} userId={user.id} />
 }

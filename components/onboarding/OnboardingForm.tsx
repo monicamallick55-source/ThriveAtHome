@@ -72,8 +72,9 @@ function CheckIcon() {
   )
 }
 
-export function OnboardingForm({ isSelf = false }: { isSelf?: boolean }) {
+export function OnboardingForm({ isSelf = false, userId }: { isSelf?: boolean; userId?: string }) {
   const STEP_LABELS = stepLabels(isSelf)
+  const storageKey = userId ? `${STORAGE_KEY}:${userId}` : STORAGE_KEY
   const [step, setStep] = useState(1)
   const [mode, setMode] = useState<'choose' | 'form' | 'voice'>('choose')
   const [formData, setFormData] = useState<OnboardingFormData>(EMPTY_FORM)
@@ -83,12 +84,19 @@ export function OnboardingForm({ isSelf = false }: { isSelf?: boolean }) {
   const [confirmedName, setConfirmedName] = useState<string | null>(null)
   const [hydrated, setHydrated] = useState(false)
   const submitRef = useRef<() => void>(() => {})
+  const savedRef = useRef(false)
+  const callEndedRef = useRef(false)
+  useEffect(() => {
+    const f = () => { callEndedRef.current = true }
+    window.addEventListener('quinn-call-ended', f)
+    return () => window.removeEventListener('quinn-call-ended', f)
+  }, [])
   const quinn = useQuinnSession(
     mode === 'voice',
     (patch) => {
       setFormData((prev) => {
         const next = { ...prev, ...patch }
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)) } catch { /* ignore */ }
+        try { localStorage.setItem(storageKey, JSON.stringify(next)) } catch { /* ignore */ }
         return next
       })
     },
@@ -97,7 +105,7 @@ export function OnboardingForm({ isSelf = false }: { isSelf?: boolean }) {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY)
+      const saved = localStorage.getItem(storageKey)
       if (saved) {
         const parsed = JSON.parse(saved) as Partial<OnboardingFormData>
         setFormData((prev) => ({ ...prev, ...parsed }))
@@ -112,7 +120,7 @@ export function OnboardingForm({ isSelf = false }: { isSelf?: boolean }) {
     setFormData((prev) => {
       const next = { ...prev, [field]: value }
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+        localStorage.setItem(storageKey, JSON.stringify(next))
       } catch {
         // ignore
       }
@@ -146,6 +154,7 @@ export function OnboardingForm({ isSelf = false }: { isSelf?: boolean }) {
   }
 
   async function handleSubmit() {
+    if (savedRef.current) return
     const errs = validators[step - 1](formData, isSelf)
     if (Object.keys(errs).length > 0) {
       setErrors(errs)
@@ -172,8 +181,16 @@ export function OnboardingForm({ isSelf = false }: { isSelf?: boolean }) {
         return
       }
 
-      try { localStorage.removeItem(STORAGE_KEY) } catch { /* ignore */ }
-      setConfirmedName(data.preferred_name ?? formData.preferred_name)
+      try { localStorage.removeItem(storageKey) } catch { /* ignore */ }
+      savedRef.current = true
+      const doneName = data.preferred_name ?? formData.preferred_name
+      if (mode === 'voice' && !callEndedRef.current) {
+        const show = () => setConfirmedName(doneName)
+        const timer = setTimeout(show, 20000)
+        window.addEventListener('quinn-call-ended', () => { clearTimeout(timer); setTimeout(show, 1500) }, { once: true })
+      } else {
+        setConfirmedName(doneName)
+      }
     } catch (err) {
       console.error('[OnboardingForm] Unexpected error:', err)
       setSubmitError('Something went wrong. Please try again.')

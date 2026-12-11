@@ -39,7 +39,7 @@ export default function QuinnCallCard({ sessionId, sessionError, onBack }: {
       const client = new RWC()
       clientRef.current = client
       client.on('call_started', () => setState('active'))
-      client.on('call_ended', () => setState('ended'))
+      client.on('call_ended', () => { setState('ended'); window.dispatchEvent(new Event('quinn-call-ended')) })
       client.on('error', (err: unknown) => {
         console.error('[QuinnCallCard]', err)
         setState('error')
