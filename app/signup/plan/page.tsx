@@ -84,7 +84,7 @@ export default function ChoosePlanPage() {
           <button key={b} onClick={() => setBilling(b)} aria-pressed={billing === b} style={{
             padding: '12px 26px', fontSize: 18, borderRadius: 999, cursor: 'pointer',
             border: `2px solid ${GREEN}`, background: billing === b ? GREEN : '#fff', color: billing === b ? '#fff' : GREEN,
-          }}>{b === 'monthly' ? 'Monthly' : 'Annual (save about 10%)'}</button>
+          }}>{b === 'monthly' ? 'Monthly' : 'Annual (save 10%)'}</button>
         ))}
       </div>
 
@@ -97,7 +97,7 @@ export default function ChoosePlanPage() {
             <h2 style={{ fontSize: 28, margin: 0 }}>{p.name}</h2>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, margin: '14px 0 12px' }}>
               <span style={{ fontSize: 44, fontWeight: 700, lineHeight: 1 }}>${billing === 'monthly' ? p.monthly : p.annual}</span>
-              <span style={{ fontSize: 18, color: '#555' }}>{billing === 'monthly' ? 'per month' : 'per year'}</span>
+              <span style={{ fontSize: 18, color: '#555' }}>{billing === 'monthly' ? 'per month' : `per year (save $${p.monthly * 12 - p.annual})`}</span>
             </div>
             <p style={{ fontSize: 18, color: '#444', lineHeight: 1.5, margin: '0 0 20px', minHeight: '3em' }}>{p.tagline}</p>
             <div style={{ height: 1, background: '#e3efe7', marginBottom: 20 }} />
