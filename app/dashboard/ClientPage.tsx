@@ -47,7 +47,7 @@ export default async function DashboardPage() {
     { href: '/dashboard/messages', emoji: '✉️', label: 'Messages', available: true },
     { href: '/dashboard/home-safety', emoji: '🏠', label: 'Home Safety', available: true },
     { href: '/services', emoji: '🛎️', label: 'Book Services', available: isComplete },
-    { href: '/community', emoji: '🌍', label: 'Community', available: true },
+    { href: '/dashboard/communities', emoji: '🌍', label: 'Community', available: true },
   ]
 
   return (
