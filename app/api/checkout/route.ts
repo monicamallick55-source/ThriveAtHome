@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
         mode: 'subscription',
         payment_method_types: ['card'],
         line_items: [{ price: priceId, quantity: 1 }],
-        customer_email: email || undefined,
+        customer_email: authUser.email || email || undefined,
         success_url: `${appUrl}/onboarding?paid=1&plan=${plan}`,
         cancel_url: `${appUrl}/signup/plan?billing=${billing}&cancelled=1`,
         subscription_data: { metadata: { plan, billing: billing!, auth_user_id: authUser.id, source: 'signup_wizard' } },

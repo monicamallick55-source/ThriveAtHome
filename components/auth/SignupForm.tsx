@@ -144,19 +144,8 @@ export function SignupForm({ referralCode }: { referralCode?: string }) {
       }
 
       const qs = new URLSearchParams(window.location.search)
-      let chosen = qs.get('plan')
-      if (chosen === 'basic') chosen = 'basics'
       const chosenBilling = qs.get('billing') === 'annual' ? 'annual' : 'monthly'
-      if (chosen === 'basics' || chosen === 'complete') {
-        const r = await fetch('/api/checkout', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ plan: chosen, billing: chosenBilling }),
-        })
-        const j = (await r.json().catch(() => ({}))) as { url?: string }
-        if (j.url) { window.location.href = j.url; return }
-      }
-      router.push('/signup/plan')
+      router.push(`/signup/plan?billing=${chosenBilling}`)
     } catch (err) {
       console.error('[SignupForm] Unexpected error:', err)
       setError('Something went wrong. Please try again.')
