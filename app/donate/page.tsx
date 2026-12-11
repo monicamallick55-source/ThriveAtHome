@@ -21,7 +21,7 @@ export default function DonatePage() {
   return (
     <main className="min-h-screen bg-gray-50 py-12 px-4">
       <div className="max-w-lg mx-auto bg-white rounded-2xl shadow p-8">
-        <h1 className="text-3xl font-bold mb-2 text-gray-900">Support Thrive@Home</h1>
+        <h1 className="text-3xl font-bold mb-2 text-gray-900">Support ThriveAtHome</h1>
         <p className="text-gray-600 mb-6">Your donation helps seniors live independently and with dignity.</p>
 
         {submitted ? (
@@ -77,7 +77,7 @@ export default function DonatePage() {
             </button>
 
             <p className="mt-4 text-xs text-gray-500 text-center">
-              Thrive@Home is a for-profit company. Donations are <strong>not tax-deductible</strong>.
+              ThriveAtHome is a for-profit company. Donations are <strong>not tax-deductible</strong>.
             </p>
           </form>
         )}

@@ -12,7 +12,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     key: 'welcome',
     title: 'Welcome to Thrive',
-    description: 'You joined the Thrive@Home community.',
+    description: 'You joined the ThriveAtHome community.',
     icon: '🌟',
   },
   {
@@ -60,19 +60,19 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     key: 'month_3',
     title: '3 Months Strong',
-    description: '3 months as a Thrive@Home member.',
+    description: '3 months as a ThriveAtHome member.',
     icon: '🥉',
   },
   {
     key: 'month_6',
     title: '6 Months Thriving',
-    description: '6 months as a Thrive@Home member.',
+    description: '6 months as a ThriveAtHome member.',
     icon: '🥈',
   },
   {
     key: 'month_12',
     title: 'One Year!',
-    description: 'One full year with Thrive@Home.',
+    description: 'One full year with ThriveAtHome.',
     icon: '🥇',
   },
   {

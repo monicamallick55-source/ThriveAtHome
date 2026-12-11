@@ -89,7 +89,7 @@ async function buildSummary(memberId: string): Promise<string> {
   }
 
   // 5. Footer
-  lines.push(`\nQuestions? Reply STOP to unsubscribe. — Thrive@Home`)
+  lines.push(`\nQuestions? Reply STOP to unsubscribe. — ThriveAtHome`)
 
   return lines.join('\n')
 }

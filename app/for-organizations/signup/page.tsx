@@ -197,7 +197,7 @@ export default function B2BSignupPage() {
     <div style={{ minHeight: '100vh', background: '#f7faf7', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '40px 16px' }}>
       <Link href="/" style={{ textDecoration: 'none', marginBottom: '32px' }}>
         <div style={{ fontSize: '22px', fontWeight: 800, color: '#2d6a4f' }}>
-          Thrive<span style={{ color: '#52b788' }}>@Home</span>
+          Thrive<span style={{ color: '#52b788' }}>At</span>Home
           <span style={{ fontSize: '13px', fontWeight: 500, color: '#888', marginLeft: '8px' }}>for Organizations</span>
         </div>
       </Link>

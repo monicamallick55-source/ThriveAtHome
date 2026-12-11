@@ -46,7 +46,7 @@ export default async function CulturalFestivalsPage() {
           </h2>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'var(--color-text-secondary)', margin: '0 0 16px' }}>
             Live results from local event listings, filtered for relevance. Tap &quot;I&apos;m going&quot;
-            to let other Thrive@Home families know you&apos;ll be there.
+            to let other ThriveAtHome families know you&apos;ll be there.
           </p>
           <LiveEventSearch category="festival" initialZip={zip} />
         </section>

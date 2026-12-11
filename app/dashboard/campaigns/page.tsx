@@ -114,7 +114,7 @@ export default function MemberCampaignsPage() {
         )}
       </div>
       <p className="text-sm text-gray-500 mb-8">
-        Need a hand from your Thrive@Home community? Share your situation and we'll help coordinate support — with complete dignity and privacy.
+        Need a hand from your ThriveAtHome community? Share your situation and we'll help coordinate support — with complete dignity and privacy.
       </p>
 
       {success && (

@@ -137,7 +137,7 @@ export default function MemberPlanCard() {
             )
           })}
         </div>
-        <p className="text-xs text-gray-400 mt-3">To change your plan, contact your Thrive@Home navigator.</p>
+        <p className="text-xs text-gray-400 mt-3">To change your plan, contact your ThriveAtHome navigator.</p>
       </section>
 
       {/* Active add-ons */}

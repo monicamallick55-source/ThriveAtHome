@@ -13,7 +13,7 @@ export default function PathChoice({ onSelf, onVoice }: PathChoiceProps) {
           <a href="/" style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 500, color: 'var(--color-text-secondary)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}>
             ← Home
           </a>
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: '24px', color: 'var(--color-navy)', fontWeight: 500, margin: 0 }}>Thrive@Home</p>
+          <p style={{ fontFamily: 'var(--font-display)', fontSize: '24px', color: 'var(--color-navy)', fontWeight: 500, margin: 0 }}>ThriveAtHome</p>
         </div>
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '32px', color: 'var(--color-navy)', fontWeight: 600, margin: '0 0 12px' }}>

@@ -17,7 +17,7 @@ const FACILITY_MOVE_TEMPLATE = [
   { week: 4, title: 'Family coordination meeting', description: 'Confirm who is helping on moving day. Assign roles: packing, transport, set-up.' },
   { week: 4, title: 'Sort belongings', description: 'Help member decide what to keep, store, donate, or pass to family. Sensitive items to safe keeping.' },
   { week: 5, title: 'Moving day plan', description: 'Confirm moving company or volunteer helpers. Create a room-by-room checklist for the new space.' },
-  { week: 5, title: 'Update addresses and services', description: 'Update: Medicare/Medi-Cal, Social Security, bank, prescriptions, care team, Thrive@Home.' },
+  { week: 5, title: 'Update addresses and services', description: 'Update: Medicare/Medi-Cal, Social Security, bank, prescriptions, care team, ThriveAtHome.' },
   { week: 6, title: 'Post-move check-in (Day 3)', description: 'Grace call to check in on how the member is settling in.' },
   { week: 6, title: 'Post-move check-in (Day 14)', description: 'Navigator call: how are they adjusting? Any concerns or unmet needs?' },
 ]

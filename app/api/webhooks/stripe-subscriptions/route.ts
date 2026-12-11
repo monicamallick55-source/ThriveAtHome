@@ -83,7 +83,7 @@ async function sendWelcomeEmail(email: string, firstName: string, plan: string) 
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: 'Thrive@Home <welcome@thriveathome.app>',
+        from: 'ThriveAtHome <welcome@thriveathome.app>',
         to: [email],
         subject: `Welcome to ThriveAtHome, ${firstName}! 🌿`,
         html,

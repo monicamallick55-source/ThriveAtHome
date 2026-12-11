@@ -41,7 +41,7 @@ export default function EmployerAdminClient() {
 
       <section style={{ marginTop: '2rem' }}>
         <h2>Invite Employees</h2>
-        <p>Send invitations to enroll employees in the Thrive@Home program.</p>
+        <p>Send invitations to enroll employees in the ThriveAtHome program.</p>
         <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.75rem' }}>
           <input type="email" placeholder="employee@company.com" style={{ flex: 1, padding: '0.5rem', border: '1px solid #d1d5db', borderRadius: '6px' }} />
           <button style={{ padding: '0.5rem 1rem', background: '#7c3aed', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>

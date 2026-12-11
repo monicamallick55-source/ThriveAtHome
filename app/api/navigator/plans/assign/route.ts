@@ -64,7 +64,7 @@ export async function POST(req: Request) {
     await db.from('realtime_notifications').insert({
       type: 'plan_assigned',
       title: '✨ Your plan has been updated',
-      body: 'Your Thrive@Home plan has been assigned or changed.',
+      body: 'Your ThriveAtHome plan has been assigned or changed.',
       severity: 'info',
       member_id,
     }).then(({error: _e}: {error: unknown}) => { if (_e) console.warn(_e) })
