@@ -34,7 +34,7 @@ function priceIdToPlan(priceId: string | null | undefined): 'basics' | 'complete
 
 async function sendWelcomeEmail(email: string, firstName: string, plan: string) {
   const RESEND_API_KEY = process.env.RESEND_API_KEY
-  const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'hello@thriveathome.com'
+  const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'hello@thriveathome.app'
 
   if (!RESEND_API_KEY) {
     console.warn('[welcome-email] RESEND_API_KEY not set — skipping email')
@@ -58,8 +58,8 @@ async function sendWelcomeEmail(email: string, firstName: string, plan: string) 
         <div style="background: #fff; border-radius: 12px; padding: 24px; margin: 24px 0; border: 1px solid #e0ede8;">
           <h2 style="font-size: 16px; color: #2d6a4f; margin-top: 0;">What to expect next</h2>
           <ul style="padding-left: 20px; margin: 0; color: #555; font-size: 14px; line-height: 2;">
-            <li>Quinn, your AI concierge, will call to introduce herself within <strong>24 hours</strong></li>
-            <li>Your daily Aria check-in calls will begin <strong>tomorrow morning</strong></li>
+            <li>Next, set up your profile with Quinn, your AI concierge. It takes a few minutes</li>
+            <li>Aria check-in calls start once you choose to turn them on</li>
             <li>Your family portal is ready — invite loved ones to stay connected</li>
           </ul>
         </div>
@@ -69,7 +69,7 @@ async function sendWelcomeEmail(email: string, firstName: string, plan: string) 
           </a>
         </div>
         <p style="font-size: 12px; color: #aaa; text-align: center; margin-top: 32px;">
-          Questions? Reply to this email or call <strong>1-800-THRIVE1</strong>
+          Questions? Reply to this email or call <strong>(650) 760-9680</strong>
         </p>
       </div>
     </div>
@@ -100,140 +100,115 @@ async function sendWelcomeEmail(email: string, firstName: string, plan: string) 
   }
 }
 
+function periodEnd(sub: Stripe.Subscription): string | null {
+  const t = (sub as any).current_period_end ?? (sub.items.data[0] as any)?.current_period_end
+  return t ? new Date(t * 1000).toISOString() : null
+}
+
 async function provisionMember(session: Stripe.Checkout.Session) {
-  // Get subscription to extract price info
+  const authUserId = session.metadata?.auth_user_id || session.client_reference_id || null
+  if (!authUserId) {
+    console.warn('[provision] No auth_user_id on session, cannot link payment:', session.id)
+    return
+  }
+
   let plan: 'basics' | 'complete' | null = null
-  let stripeSubscriptionId: string | null = null
-  let stripeCustomerId: string | null = null
+  let status = 'active'
+  let currentPeriodEnd: string | null = null
+  const stripeSubscriptionId = typeof session.subscription === 'string' ? session.subscription : session.subscription?.id ?? null
+  const stripeCustomerId = typeof session.customer === 'string' ? session.customer : session.customer?.id ?? null
 
-  if (session.subscription) {
-    stripeSubscriptionId = typeof session.subscription === 'string'
-      ? session.subscription
-      : session.subscription.id
-    stripeCustomerId = typeof session.customer === 'string'
-      ? session.customer
-      : session.customer?.id ?? null
-
+  if (stripeSubscriptionId) {
     try {
       const sub = await stripe.subscriptions.retrieve(stripeSubscriptionId)
-      const priceId = sub.items.data[0]?.price?.id
-      plan = priceIdToPlan(priceId)
+      plan = priceIdToPlan(sub.items.data[0]?.price?.id)
+      status = sub.status
+      currentPeriodEnd = periodEnd(sub)
     } catch (err) {
       console.error('[provision] Failed to retrieve subscription:', err)
     }
   }
+  if (!plan) plan = (session.metadata?.plan as 'basics' | 'complete') || 'basics'
+  const billing = session.metadata?.billing === 'annual' ? 'annual' : 'monthly'
+  const email = session.customer_details?.email || session.customer_email || null
+  const firstName = (session.customer_details?.name || '').split(' ')[0] || 'Friend'
 
-  // Fallback: read from metadata
-  if (!plan) {
-    plan = (session.metadata?.plan as 'basics' | 'complete') || 'basics'
-  }
-
-  const email = session.customer_details?.email
-  const name = session.customer_details?.name || ''
-  const [firstName, ...rest] = name.split(' ')
-  const lastName = rest.join(' ')
-
-  if (!email) {
-    console.warn('[provision] No customer email in session')
-    return
-  }
-
-  // Upsert member record
-  const { error: upsertError } = await supabaseAdmin
-    .from('members')
+  const { error: subError } = await supabaseAdmin
+    .from('member_subscriptions')
     .upsert(
       {
+        auth_user_id: authUserId,
         email,
-        first_name: firstName || '',
-        last_name: lastName || '',
-        plan,
-        subscription_status: 'active',
+        plan_tier: plan,
+        billing_interval: billing,
+        status,
         stripe_customer_id: stripeCustomerId,
         stripe_subscription_id: stripeSubscriptionId,
-        onboarded_at: new Date().toISOString(),
+        current_period_end: currentPeriodEnd,
+        updated_at: new Date().toISOString(),
       },
-      { onConflict: 'email', ignoreDuplicates: false }
+      { onConflict: 'auth_user_id' }
     )
-
-  if (upsertError) {
-    console.error('[provision] DB upsert error:', upsertError)
-  } else {
-    console.log(`[provision] Member provisioned: ${email} → ${plan}`)
-    await sendWelcomeEmail(email, firstName || 'Friend', plan)
+  if (subError) {
+    console.error('[provision] member_subscriptions upsert error:', subError)
+    throw subError
   }
+
+  // If the member record already exists, keep it in step. Otherwise the DB trigger copies this at onboarding.
+  await supabaseAdmin
+    .from('members')
+    .update({ plan_tier: plan, stripe_customer_id: stripeCustomerId, stripe_subscription_id: stripeSubscriptionId })
+    .eq('supabase_auth_id', authUserId)
+
+  console.log(`[provision] Subscription recorded: ${authUserId} -> ${plan} (${status})`)
+  if (email) await sendWelcomeEmail(email, firstName, plan)
 }
 
 async function handleSubscriptionUpdated(sub: Stripe.Subscription) {
-  const priceId = sub.items.data[0]?.price?.id
-  const plan = priceIdToPlan(priceId)
-  const status = sub.status // active, past_due, canceled, etc.
+  const plan = priceIdToPlan(sub.items.data[0]?.price?.id)
   const stripeCustomerId = typeof sub.customer === 'string' ? sub.customer : sub.customer.id
 
   const updates: Record<string, unknown> = {
-    subscription_status: status,
+    status: sub.status,
     stripe_subscription_id: sub.id,
+    current_period_end: periodEnd(sub),
     updated_at: new Date().toISOString(),
   }
-  if (plan) updates.plan = plan
+  if (plan) updates.plan_tier = plan
 
-  const { error } = await supabaseAdmin
-    .from('members')
-    .update(updates)
-    .eq('stripe_customer_id', stripeCustomerId ?? "")
-
-  if (error) {
-    console.error('[subscription-updated] DB error:', error)
-  } else {
-    console.log(`[subscription-updated] Updated member for customer ${stripeCustomerId}: plan=${plan}, status=${status}`)
-  }
+  const { error } = await supabaseAdmin.from('member_subscriptions').update(updates).eq('stripe_customer_id', stripeCustomerId)
+  if (error) { console.error('[subscription-updated] DB error:', error); throw error }
+  if (plan) await supabaseAdmin.from('members').update({ plan_tier: plan }).eq('stripe_customer_id', stripeCustomerId)
+  console.log(`[subscription-updated] ${stripeCustomerId}: plan=${plan}, status=${sub.status}`)
 }
 
 async function handleSubscriptionDeleted(sub: Stripe.Subscription) {
   const stripeCustomerId = typeof sub.customer === 'string' ? sub.customer : sub.customer.id
-
   const { error } = await supabaseAdmin
-    .from('members')
-    .update({
-      subscription_status: 'canceled',
-      plan: null,
-      updated_at: new Date().toISOString(),
-    })
-    .eq('stripe_customer_id', stripeCustomerId ?? "")
-
-  if (error) {
-    console.error('[subscription-deleted] DB error:', error)
-  } else {
-    console.log(`[subscription-deleted] Canceled member for customer ${stripeCustomerId}`)
-  }
+    .from('member_subscriptions')
+    .update({ status: 'canceled', updated_at: new Date().toISOString() })
+    .eq('stripe_customer_id', stripeCustomerId)
+  if (error) { console.error('[subscription-deleted] DB error:', error); throw error }
+  console.log(`[subscription-deleted] Canceled ${stripeCustomerId}`)
 }
 
 async function handlePaymentFailed(invoice: Stripe.Invoice) {
   const stripeCustomerId = typeof invoice.customer === 'string' ? invoice.customer : invoice.customer?.id
-
   if (!stripeCustomerId) return
 
   const { error } = await supabaseAdmin
-    .from('members')
-    .update({
-      subscription_status: 'past_due',
-      updated_at: new Date().toISOString(),
-    })
-    .eq('stripe_customer_id', stripeCustomerId ?? "")
+    .from('member_subscriptions')
+    .update({ status: 'past_due', updated_at: new Date().toISOString() })
+    .eq('stripe_customer_id', stripeCustomerId)
+  if (error) { console.error('[payment-failed] DB error:', error); throw error }
 
-  if (error) {
-    console.error('[payment-failed] DB error:', error)
-  } else {
-    console.log(`[payment-failed] Marked member past_due for customer ${stripeCustomerId}`)
-  }
-
-  // Alert care team
   try {
     await fetch(`${process.env.NEXT_PUBLIC_APP_URL}/api/internal/notify`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-cron-secret': process.env.CRON_SECRET! },
       body: JSON.stringify({
         type: 'payment_failed',
-        subject: `Payment failed — member ${stripeCustomerId}`,
+        subject: `Payment failed - customer ${stripeCustomerId}`,
         body: `Invoice ${invoice.id} failed for Stripe customer ${stripeCustomerId}. Amount: $${((invoice.amount_due ?? 0) / 100).toFixed(2)}.`,
       }),
     })

@@ -3,6 +3,7 @@
 //           b2b_enrollment = $3,300 one-time B2B enrollment fee
 import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
+import { getCurrentUser } from '@/lib/auth'
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: '2026-04-22.dahlia' as any })
 
@@ -61,7 +62,7 @@ export async function POST(req: NextRequest) {
     )
   }
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://thriveathome.vercel.app'
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://thriveathome.app'
 
   try {
     let session: Stripe.Checkout.Session
@@ -79,15 +80,18 @@ export async function POST(req: NextRequest) {
       })
     } else {
       // B2C: subscription mode
+      const authUser = await getCurrentUser()
+      if (!authUser) return NextResponse.json({ error: 'Please sign in to continue.' }, { status: 401 })
       session = await stripe.checkout.sessions.create({
         mode: 'subscription',
         payment_method_types: ['card'],
         line_items: [{ price: priceId, quantity: 1 }],
         customer_email: email || undefined,
-        success_url: `${appUrl}/signup/success?session_id={CHECKOUT_SESSION_ID}&plan=${plan}&billing=${billing}`,
-        cancel_url: `${appUrl}/signup?plan=${plan}&billing=${billing}&cancelled=1`,
-        subscription_data: { metadata: { plan, billing: billing!, source: 'signup_wizard' } },
-        metadata: { plan, billing: billing! },
+        success_url: `${appUrl}/onboarding?paid=1&plan=${plan}`,
+        cancel_url: `${appUrl}/signup/plan?billing=${billing}&cancelled=1`,
+        subscription_data: { metadata: { plan, billing: billing!, auth_user_id: authUser.id, source: 'signup_wizard' } },
+        metadata: { plan, billing: billing!, auth_user_id: authUser.id },
+        client_reference_id: authUser.id,
         allow_promotion_codes: true,
       })
     }
