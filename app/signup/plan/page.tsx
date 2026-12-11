@@ -1,6 +1,8 @@
 'use client'
 import { useEffect, useState } from 'react'
 
+const GREEN = '#2d6a4f'
+
 const PLANS = [
   {
     key: 'basics', name: 'Basic', monthly: 39, annual: 421,
@@ -25,6 +27,15 @@ const PLANS = [
     ],
   },
 ]
+
+function Check() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style={{ flex: '0 0 22px', marginTop: 3 }}>
+      <circle cx="11" cy="11" r="11" fill="#d4edda" />
+      <path d="M6 11.5l3.2 3.2L16 7.8" fill="none" stroke={GREEN} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
 
 export default function ChoosePlanPage() {
   const [billing, setBilling] = useState<'monthly' | 'annual'>('monthly')
@@ -57,41 +68,56 @@ export default function ChoosePlanPage() {
   }
 
   return (
-    <main style={{ maxWidth: 920, margin: '0 auto', padding: '40px 20px', fontFamily: 'Georgia, serif', color: '#1a1a1a' }}>
-      <h1 style={{ fontSize: 34, textAlign: 'center', marginBottom: 8 }}>Choose your plan</h1>
-      <p style={{ textAlign: 'center', fontSize: 18, color: '#555', marginTop: 0 }}>
+    <main style={{ maxWidth: 960, margin: '0 auto', padding: '48px 20px 64px', color: '#1a1a1a' }}>
+      <h1 style={{ fontSize: 38, textAlign: 'center', margin: '0 0 10px' }}>Choose your plan</h1>
+      <p style={{ textAlign: 'center', fontSize: 19, color: '#555', margin: 0 }}>
         Family members you invite join free. Cancel any time.
       </p>
-      {cancelled && <p style={{ textAlign: 'center', color: '#8a5a00', fontSize: 16 }}>Payment was not completed. You can pick a plan again below.</p>}
-      <div style={{ display: 'flex', justifyContent: 'center', gap: 8, margin: '24px 0' }}>
+      {cancelled && (
+        <p style={{ textAlign: 'center', color: '#8a5a00', fontSize: 17, marginTop: 16 }}>
+          Payment was not completed. You can pick a plan again below.
+        </p>
+      )}
+
+      <div role="group" aria-label="Billing period" style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 10, margin: '28px 0 32px' }}>
         {(['monthly', 'annual'] as const).map(b => (
-          <button key={b} onClick={() => setBilling(b)} style={{
-            padding: '10px 22px', fontSize: 17, borderRadius: 999, cursor: 'pointer',
-            border: '2px solid #2d6a4f', background: billing === b ? '#2d6a4f' : '#fff', color: billing === b ? '#fff' : '#2d6a4f',
+          <button key={b} onClick={() => setBilling(b)} aria-pressed={billing === b} style={{
+            padding: '12px 26px', fontSize: 18, borderRadius: 999, cursor: 'pointer',
+            border: `2px solid ${GREEN}`, background: billing === b ? GREEN : '#fff', color: billing === b ? '#fff' : GREEN,
           }}>{b === 'monthly' ? 'Monthly' : 'Annual (save about 10%)'}</button>
         ))}
       </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 28, alignItems: 'stretch' }}>
         {PLANS.map(p => (
-          <section key={p.key} style={{ flex: '1 1 340px', border: '2px solid #d4edda', borderRadius: 16, padding: 28, background: '#f7faf7' }}>
-            <h2 style={{ fontSize: 26, margin: 0 }}>{p.name}</h2>
-            <p style={{ fontSize: 34, margin: '8px 0' }}>
-              ${billing === 'monthly' ? p.monthly : p.annual}
-              <span style={{ fontSize: 17, color: '#555' }}>{billing === 'monthly' ? ' / month' : ' / year'}</span>
-            </p>
-            <p style={{ fontSize: 17, color: '#444' }}>{p.tagline}</p>
-            <ul style={{ paddingLeft: 22, fontSize: 17, lineHeight: 1.7 }}>
-              {p.features.map(f => <li key={f}>{f}</li>)}
+          <section key={p.key} style={{
+            display: 'flex', flexDirection: 'column', border: '2px solid #d4edda', borderRadius: 18,
+            padding: '32px 30px', background: '#fff', boxShadow: '0 2px 10px rgba(45,106,79,0.07)',
+          }}>
+            <h2 style={{ fontSize: 28, margin: 0 }}>{p.name}</h2>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, margin: '14px 0 12px' }}>
+              <span style={{ fontSize: 44, fontWeight: 700, lineHeight: 1 }}>${billing === 'monthly' ? p.monthly : p.annual}</span>
+              <span style={{ fontSize: 18, color: '#555' }}>{billing === 'monthly' ? 'per month' : 'per year'}</span>
+            </div>
+            <p style={{ fontSize: 18, color: '#444', lineHeight: 1.5, margin: '0 0 20px', minHeight: '3em' }}>{p.tagline}</p>
+            <div style={{ height: 1, background: '#e3efe7', marginBottom: 20 }} />
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 14, flex: 1 }}>
+              {p.features.map(f => (
+                <li key={f} style={{ display: 'flex', gap: 12, fontSize: 18, lineHeight: 1.45 }}>
+                  <Check /><span>{f}</span>
+                </li>
+              ))}
             </ul>
             <button onClick={() => choose(p.key)} disabled={!!busy} style={{
-              width: '100%', padding: '16px', fontSize: 19, fontWeight: 700, borderRadius: 10, border: 'none',
-              background: '#2d6a4f', color: '#fff', cursor: busy ? 'wait' : 'pointer', opacity: busy && busy !== p.key ? 0.5 : 1,
+              marginTop: 30, width: '100%', padding: '18px', fontSize: 20, fontWeight: 700, borderRadius: 12, border: 'none',
+              background: GREEN, color: '#fff', cursor: busy ? 'wait' : 'pointer', opacity: busy && busy !== p.key ? 0.5 : 1,
             }}>{busy === p.key ? 'Opening secure checkout…' : `Continue with ${p.name}`}</button>
           </section>
         ))}
       </div>
-      {error && <p style={{ color: '#b00020', textAlign: 'center', fontSize: 17, marginTop: 20 }}>{error}</p>}
-      <p style={{ textAlign: 'center', fontSize: 15, color: '#666', marginTop: 28 }}>
+
+      {error && <p role="alert" style={{ color: '#b00020', textAlign: 'center', fontSize: 18, marginTop: 24 }}>{error}</p>}
+      <p style={{ textAlign: 'center', fontSize: 16, color: '#666', marginTop: 32 }}>
         Questions? Call (650) 760-9680.
       </p>
     </main>
