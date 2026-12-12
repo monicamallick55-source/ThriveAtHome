@@ -28,7 +28,7 @@ export default function MemberSupportPage() {
     <div style={{ maxWidth: 560, margin: '0 auto', padding: '48px 16px', textAlign: 'center', fontFamily: 'var(--font-body)' }}>
       <div style={{ fontSize: '3rem', marginBottom: 16 }}>✅</div>
       <h1 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--color-navy)', margin: '0 0 12px' }}>Request received</h1>
-      <p style={{ color: '#6b7280', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: 24 }}>We'll follow up within 24 hours. For urgent help call Quinn 24/7: <strong>{process.env.NEXT_PUBLIC_PHONE_QUINN ?? '1-800-TAH-24HR'}</strong>.</p>
+      <p style={{ color: '#6b7280', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: 24 }}>We'll follow up within 24 hours. For urgent help call us at <strong>{'(650) 760-9680'}</strong>.</p>
       <a href="/dashboard" style={{ display: 'inline-block', padding: '10px 24px', background: 'var(--color-teal)', color: '#fff', borderRadius: 8, fontWeight: 700, textDecoration: 'none' }}>Back to dashboard</a>
     </div>
   )
@@ -36,7 +36,7 @@ export default function MemberSupportPage() {
     <div style={{ maxWidth: 560, margin: '0 auto', padding: '32px 16px', fontFamily: 'var(--font-body)' }}>
       <a href="/dashboard" style={{ fontSize: '0.82rem', color: '#6b7280', textDecoration: 'none', marginBottom: 24, display: 'inline-block' }}>← Back to dashboard</a>
       <h1 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--color-navy)', margin: '0 0 6px' }}>Submit a request</h1>
-      <p style={{ color: '#6b7280', fontSize: '0.875rem', margin: '0 0 28px' }}>We'll respond within 24 hours. <a href="/dashboard/support/faq" style={{ color: 'var(--color-teal)', fontWeight: 600 }}>Browse FAQ →</a><br/>Need help now? <a href={`tel:${(process.env.NEXT_PUBLIC_PHONE_QUINN ?? '').replace(/[^0-9+]/g,'')}`} style={{ color: 'var(--color-teal)', fontWeight: 700 }}>Call Quinn 24/7</a></p>
+      <p style={{ color: '#6b7280', fontSize: '0.875rem', margin: '0 0 28px' }}>We'll respond within 24 hours. <a href="/dashboard/support/faq" style={{ color: 'var(--color-teal)', fontWeight: 600 }}>Browse FAQ →</a><br/>Need help now? <a href={`tel:${'+16507609680'}`} style={{ color: 'var(--color-teal)', fontWeight: 700 }}>Call us now</a></p>
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div>
           <label style={{ display: 'block', fontWeight: 600, fontSize: '0.85rem', color: '#374151', marginBottom: 8 }}>What's this about?</label>
