@@ -1,7 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { createBrowserClient } from '@supabase/ssr'
 
 const PLANS = [
   {
@@ -67,16 +66,10 @@ export default function ChoosePlanPage() {
     setBusy(null)
   }
 
-  async function signOut() {
-    const sb = createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!)
-    await sb.auth.signOut()
-    window.location.href = '/'
-  }
-
   return (
     <div style={{ minHeight: '100vh', background: 'var(--color-cream, #FAFAF5)', color: 'var(--color-text-primary, #1A1814)' }}>
       <header style={{
-        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+        display: 'flex', justifyContent: 'center', alignItems: 'center',
         padding: '20px max(20px, env(safe-area-inset-right)) 20px max(20px, env(safe-area-inset-left))',
         borderBottom: '1px solid var(--color-warm-grey, #E8E6DF)', background: '#fff',
       }}>
@@ -86,10 +79,6 @@ export default function ChoosePlanPage() {
         }}>
           Thrive<span style={{ color: 'var(--color-teal, #1A7A6A)' }}>At</span>Home
         </Link>
-        <button type="button" onClick={signOut} style={{
-          background: 'none', border: 'none', cursor: 'pointer', fontSize: 16,
-          color: 'var(--color-text-secondary, #4A4640)', textDecoration: 'underline',
-        }}>Sign out</button>
       </header>
 
       <main style={{ maxWidth: 980, margin: '0 auto', padding: '48px 20px 64px' }}>
