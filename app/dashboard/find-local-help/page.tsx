@@ -22,7 +22,7 @@ export default async function FindLocalHelpPage() {
     {
       label: 'Home Safety Program',
       icon: '🏠',
-      desc: 'Free home safety inspection, grab bars, smoke alarms, earthquake prep — done by trained volunteers.',
+      desc: 'Home safety help: inspection, grab bars, smoke alarms and earthquake prep, arranged through our local partners.',
       href: '/dashboard/home-safety',
       cta: 'Enroll in program',
       color: 'border-teal-300 bg-teal-50',
