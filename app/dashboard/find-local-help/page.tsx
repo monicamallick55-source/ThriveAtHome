@@ -24,7 +24,7 @@ export default async function FindLocalHelpPage() {
       icon: '🏠',
       desc: 'Home safety help: inspection, grab bars, smoke alarms and earthquake prep, arranged through our local partners.',
       href: '/dashboard/home-safety',
-      cta: 'Enroll in program',
+      cta: 'Start the checklist',
       color: 'border-teal-300 bg-teal-50',
     },
     {
@@ -69,28 +69,54 @@ export default async function FindLocalHelpPage() {
     },
   ]
 
+  g6Services.push({
+    label: 'Request a Service',
+    icon: '🛎️',
+    desc: 'Rides, home help and more, arranged through our vetted partners. Tell us what you need and we will set it up for you to review.',
+    href: '/member-portal#services',
+    cta: 'Request a service',
+    color: 'border-teal-300 bg-teal-50',
+  })
+
   return (
     <main className="max-w-4xl mx-auto px-4 py-10">
       <Link href="/dashboard" className="text-sm text-teal-600 hover:text-teal-800 mb-6 inline-block">← Dashboard</Link>
       <h1 className="text-2xl font-bold text-gray-900 mb-2">Find Local Help</h1>
       <p className="text-gray-600 mb-8">Programs and services ThriveAtHome has vetted for you — warm referrals, navigator support, and community help.</p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
-        {g6Services.map(svc => (
-          <Link
-            key={svc.label}
-            href={svc.href}
-            className={`flex flex-col gap-2 border rounded-xl p-5 hover:shadow-md transition-all ${svc.color}`}
-          >
-            <div className="flex items-center gap-3">
-              <span className="text-3xl">{svc.icon}</span>
-              <span className="font-semibold text-gray-900">{svc.label}</span>
+      {[
+          {
+            title: 'Services Marketplace',
+            blurb: 'Help from our vetted partners. Services are included with the Complete plan. You can browse them on any plan, and you can call (650) 760-9680 to talk about upgrading.',
+            labels: ['Request a Service', 'Home Safety Program', 'Partner Directory'],
+          },
+          {
+            title: 'Resources',
+            blurb: 'Free information and programs to help you find what is available near you.',
+            labels: ['Home Sharing', 'Encore Careers', 'Community Campaigns', 'Resources by State'],
+          },
+        ].map(section => (
+          <section key={section.title} className="mb-10">
+            <h2 className="text-xl font-semibold text-gray-900 mb-1">{section.title}</h2>
+            <p className="text-sm text-gray-600 mb-4">{section.blurb}</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {g6Services.filter(svc => section.labels.includes(svc.label)).map(svc => (
+                <Link
+                  key={svc.label}
+                  href={svc.href}
+                  className={`flex flex-col gap-2 border rounded-xl p-5 hover:shadow-md transition-all ${svc.color}`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="text-3xl">{svc.icon}</span>
+                    <span className="font-semibold text-gray-900">{svc.label}</span>
+                  </div>
+                  <p className="text-sm text-gray-600">{svc.desc}</p>
+                  <span className="text-sm font-medium text-teal-700 mt-auto">{svc.cta} →</span>
+                </Link>
+              ))}
             </div>
-            <p className="text-sm text-gray-600">{svc.desc}</p>
-            <span className="text-sm font-medium text-teal-700 mt-auto">{svc.cta} →</span>
-          </Link>
+          </section>
         ))}
-      </div>
       <NationalResources />
     </main>
   )
