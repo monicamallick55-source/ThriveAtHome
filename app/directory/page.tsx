@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic'
 interface SearchParams { q?: string; category?: string; state?: string }
 
 export default async function DirectoryPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  const supabase = createClient()
+  const supabase = await createClient()
   const params = await searchParams
   const q = params.q?.trim() ?? ''
   const category = params.category ?? ''
