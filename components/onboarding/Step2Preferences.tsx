@@ -27,7 +27,7 @@ const FREQUENCIES = [
 const ARIA_OPT_IN_CHOICES = [
   { value: 'daily', label: 'Yes, call me daily', desc: 'A friendly morning catch-up every day' },
   { value: 'less_often', label: 'Yes, but less often', desc: 'Choose how often below' },
-  { value: 'no', label: 'No thank you, I prefer human contact only', desc: 'Your care navigator and buddy still call — you can turn Aria on any time' },
+  { value: 'no', label: 'No thank you, I prefer human contact only', desc: 'You can turn Aria on any time' },
 ]
 
 const TOPICS = [
@@ -69,8 +69,12 @@ const hintStyle: React.CSSProperties = {
   margin: '0 0 16px',
 }
 
+import { usePlanTier } from '@/lib/hooks/usePlanTier'
+
 export function Step2Preferences({ data, onChange, isSelf = false }: Props) {
   const [showBuddyQuestions, setShowBuddyQuestions] = useState(false)
+  const planTier = usePlanTier()
+  const hideBuddy = planTier !== 'complete' && planTier !== 'premier'
   const who = data.preferred_name || (isSelf ? 'you' : 'the senior')
   const whoPossessive = data.preferred_name || (isSelf ? 'you' : 'they')
 
@@ -192,8 +196,7 @@ export function Step2Preferences({ data, onChange, isSelf = false }: Props) {
             : `Would you like Aria to call ${who} each morning for a friendly check-in?`}
         </legend>
         <p style={hintStyle}>
-          Aria is our AI companion. Many members start with navigator and buddy calls first, then
-          add Aria later — it&apos;s entirely your choice, and you can change this any time.
+          Aria is our AI companion. It&apos;s entirely your choice, and you can change this any time.
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           {ARIA_OPT_IN_CHOICES.map((option: any) => {
@@ -380,7 +383,7 @@ export function Step2Preferences({ data, onChange, isSelf = false }: Props) {
       </div>
 
       {/* Human Buddy matching questions */}
-      <div style={{ borderRadius: 'var(--radius-lg)', border: '1.5px solid #99d8d8', backgroundColor: '#f0fafa', padding: '24px' }}>
+      <div hidden={hideBuddy} style={{ borderRadius: 'var(--radius-lg)', border: '1.5px solid #99d8d8', backgroundColor: '#f0fafa', padding: '24px' }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', marginBottom: '16px' }}>
           <span style={{ fontSize: '28px', flexShrink: 0 }}>🤝</span>
           <div>
@@ -388,7 +391,7 @@ export function Step2Preferences({ data, onChange, isSelf = false }: Props) {
               Human Buddy Programme (optional)
             </p>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: '#2d7a7a', margin: 0 }}>
-              On Connect, Complete, and Premier plans, we match seniors with a real volunteer who calls regularly — a friendly face beyond our regular check-ins. Answer these questions to help us find the best match.
+              On the Complete plan, we match seniors with a real volunteer who calls regularly — a friendly face beyond our regular check-ins. Answer these questions to help us find the best match.
             </p>
           </div>
         </div>

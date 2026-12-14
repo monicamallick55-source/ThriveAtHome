@@ -322,7 +322,7 @@ export function Step3Safety({ data, onChange, isSelf = false }: Props) {
             : `Has ${subject} recently lost someone important?`}
         </p>
         <p style={{ fontSize: '15px', color: 'var(--color-text-muted)', fontFamily: 'var(--font-body)', margin: 0 }}>
-          If so, we will prioritise a daily check-in and aim to connect {isSelf && !data.preferred_name ? 'you' : subjectThey} with a buddy within 48 hours.
+          If so, we will prioritise a daily check-in and a member of our team will be in touch personally.
         </p>
         <div
           style={{
@@ -379,8 +379,7 @@ export function Step3Safety({ data, onChange, isSelf = false }: Props) {
             }}
           >
             <p style={{ fontSize: '16px', color: '#6B21A8', fontFamily: 'var(--font-body)', margin: 0, lineHeight: 1.5 }}>
-              We&rsquo;re so sorry for your loss. We&rsquo;ll match {isSelf && !data.preferred_name ? 'you' : subjectThey} with a
-              compassionate buddy within 48 hours, and a navigator will be in touch personally.
+              We&rsquo;re so sorry for your loss. Our team will be in touch personally.
             </p>
             <div>
               <label htmlFor="grief_loss_type" style={{ ...labelStyle, display: 'block', marginBottom: '8px' }}>

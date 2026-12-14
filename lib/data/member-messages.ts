@@ -77,7 +77,7 @@ export async function getConversations(
     // Fetch member display info
     const { data: members } = await db
       .from('members')
-      .select('id, first_name, last_name, avatar_url')
+      .select('id, full_name, preferred_name')
       .in('id', otherIds)
 
     const memberMap = new Map<string, { first_name: string; last_name: string; avatar_url: string | null }>(
@@ -90,9 +90,7 @@ export async function getConversations(
       return {
         conversation_key: msg.conversation_key,
         other_member_id: otherId,
-        other_member_name: other
-          ? `${other.first_name} ${other.last_name}`.trim()
-          : 'Unknown Member',
+        other_member_name: other ? (((other as any).preferred_name || (other as any).full_name || 'Member') as string) : 'Unknown Member',
         other_member_avatar: other?.avatar_url ?? null,
         last_message: msg.body,
         last_message_at: msg.sent_at,
