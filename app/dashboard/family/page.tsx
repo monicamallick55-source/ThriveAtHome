@@ -11,6 +11,7 @@ import { FamilyTaskBoard } from '@/components/dashboard/FamilyTaskBoard'
 import { FamilyChat } from '@/components/dashboard/FamilyChat'
 import { ToastProvider } from '@/components/ui/Toast'
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary'
+import { FamilyAccess } from '@/components/family/FamilyAccess'
 
 export const metadata: Metadata = { title: 'Family Coordination — ThriveAtHome' }
 
@@ -168,6 +169,8 @@ export default async function FamilyPage() {
                 />
               </ErrorBoundary>
             </div>
+
+            <FamilyAccess />
 
             {/* Link to documents */}
             <div style={{ textAlign: 'center', paddingTop: '8px' }}>

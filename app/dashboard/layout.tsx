@@ -4,6 +4,7 @@ import { getUnreadCount } from '@/lib/data/member-messages'
 import { DashNavClient } from '@/components/dashboard/DashNavClient'
 import HelpDock from '@/components/shared/HelpDock'
 import { redirect } from 'next/navigation'
+import { cookies } from 'next/headers'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 export default async function DashboardLayout({
@@ -27,7 +28,10 @@ export default async function DashboardLayout({
         const { data: mem } = memberId
           ? await db.from('members').select('corporate_account_id, stripe_subscription_id').eq('id', memberId).maybeSingle()
           : { data: null }
-        if (!mem?.corporate_account_id && !mem?.stripe_subscription_id) redirect('/signup/plan')
+        if (!mem?.corporate_account_id && !mem?.stripe_subscription_id) {
+          if ((await cookies()).get('tah_invite')) redirect('/api/family/invite/claim')
+          redirect('/signup/plan')
+        }
       }
     }
   }
