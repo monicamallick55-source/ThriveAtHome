@@ -39,7 +39,7 @@ const FORMAT_LABELS: Record<string, string> = {
 
 const STATUS_COLORS: Record<string, string> = {
   forming: '#f59e0b',
-  active:  '#10b981',
+  active:  '#1A7A6A',
   paused:  '#6b7280',
   closed:  '#ef4444',
 }
@@ -124,12 +124,12 @@ export default function GriefCirclesPage() {
                 </div>
 
                 {memberStatus === 'invited' && (
-                  <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 8, padding: '10px 14px', fontSize: '0.875rem', color: '#1d4ed8' }}>
+                  <div style={{ background: '#E9EEF6', border: '1px solid #C9D6E8', borderRadius: 8, padding: '10px 14px', fontSize: '0.875rem', color: '#1B3A6B' }}>
                     💌 You've been invited. Contact your navigator to confirm your participation.
                   </div>
                 )}
                 {memberStatus === 'active' && myMembership?.joined_at && (
-                  <div style={{ fontSize: '0.8rem', color: '#10b981', marginTop: 4 }}>
+                  <div style={{ fontSize: '0.8rem', color: '#1A7A6A', marginTop: 4 }}>
                     ✓ Active member since {new Date(myMembership.joined_at).toLocaleDateString()}
                   </div>
                 )}

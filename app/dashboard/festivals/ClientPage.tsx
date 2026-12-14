@@ -28,16 +28,16 @@ const MONTH_NAMES = ['January','February','March','April','May','June','July','A
 const CULTURE_COLORS: Record<string, { bg: string; color: string }> = {
   Chinese:    { bg: '#fee2e2', color: '#991b1b' },
   Indian:     { bg: '#fef3c7', color: '#92400e' },
-  Mexican:    { bg: '#d1fae5', color: '#065f46' },
+  Mexican:    { bg: '#E8F5F4', color: '#13665A' },
   Japanese:   { bg: '#fce7f3', color: '#be185d' },
   African:    { bg: '#E8F5F4', color: '#1A7A6A' },
-  Filipino:   { bg: '#dbeafe', color: '#1e40af' },
-  Korean:     { bg: '#e0f2fe', color: '#075985' },
-  Vietnamese: { bg: '#d1fae5', color: '#065f46' },
+  Filipino:   { bg: '#E9EEF6', color: '#122848' },
+  Korean:     { bg: '#E9EEF6', color: '#075985' },
+  Vietnamese: { bg: '#E8F5F4', color: '#13665A' },
   Jewish:     { bg: '#fefce8', color: '#854d0e' },
-  Irish:      { bg: '#dcfce7', color: '#166534' },
+  Irish:      { bg: '#E8F5F4', color: '#13665A' },
   Italian:    { bg: '#fff7ed', color: '#9a3412' },
-  Greek:      { bg: '#eff6ff', color: '#1e3a8a' },
+  Greek:      { bg: '#E9EEF6', color: '#122848' },
 }
 
 function cultureStyle(culture: string | null): { bg: string; color: string } {
@@ -134,7 +134,7 @@ export default function ClientPage() {
               <span style={{ fontSize: '0.7rem', background: cs.bg, color: cs.color, padding: '1px 8px', borderRadius: 99, fontWeight: 700, flexShrink: 0 }}>{f.culture}</span>
             )}
             {f.is_free ? (
-              <span style={{ fontSize: '0.7rem', background: '#d1fae5', color: '#065f46', padding: '1px 8px', borderRadius: 99, fontWeight: 700 }}>Free</span>
+              <span style={{ fontSize: '0.7rem', background: '#E8F5F4', color: '#13665A', padding: '1px 8px', borderRadius: 99, fontWeight: 700 }}>Free</span>
             ) : f.ticket_price ? (
               <span style={{ fontSize: '0.7rem', color: '#6b7280' }}>💰 {f.ticket_price}</span>
             ) : null}
@@ -153,9 +153,9 @@ export default function ClientPage() {
             disabled={rsvping === f.id}
             style={{
               padding: compact ? '5px 12px' : '7px 16px',
-              background: f.is_attending ? '#d1fae5' : 'var(--color-teal)',
-              color: f.is_attending ? '#065f46' : '#fff',
-              border: f.is_attending ? '1px solid #6ee7b7' : 'none',
+              background: f.is_attending ? '#E8F5F4' : 'var(--color-teal)',
+              color: f.is_attending ? '#13665A' : '#fff',
+              border: f.is_attending ? '1px solid #BFE3DE' : 'none',
               borderRadius: 8, fontWeight: 700, fontSize: '0.78rem', cursor: rsvping === f.id ? 'default' : 'pointer',
               whiteSpace: 'nowrap',
             }}>
@@ -310,7 +310,7 @@ export default function ClientPage() {
                       {f.time_start && <span style={{ fontSize: '0.78rem', color: '#6b7280' }}>⏰ {f.time_start}</span>}
                       {f.location && <span style={{ fontSize: '0.78rem', color: '#6b7280' }}>📍 {f.location}</span>}
                     </div>
-                    <span style={{ display: 'inline-block', marginTop: 8, fontSize: '0.72rem', background: '#d1fae5', color: '#065f46', padding: '1px 8px', borderRadius: 99, fontWeight: 700 }}>✓ Going</span>
+                    <span style={{ display: 'inline-block', marginTop: 8, fontSize: '0.72rem', background: '#E8F5F4', color: '#13665A', padding: '1px 8px', borderRadius: 99, fontWeight: 700 }}>✓ Going</span>
                   </div>
                 )
               })}

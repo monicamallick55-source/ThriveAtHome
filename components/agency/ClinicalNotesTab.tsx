@@ -22,13 +22,13 @@ type SubTab = 'soap' | 'care-plans'
 
 const STATUS_BADGE: Record<string, { bg: string; color: string; label: string }> = {
   draft:    { bg: '#FEF3C7', color: '#92400E', label: 'Draft' },
-  signed:   { bg: '#D1FAE5', color: '#065F46', label: 'Signed' },
+  signed:   { bg: '#E8F5F4', color: '#13665A', label: 'Signed' },
   locked:   { bg: '#F3F4F6', color: '#4B5563', label: 'Locked' },
 }
 
 const PLAN_STATUS_BADGE: Record<string, { bg: string; color: string; label: string }> = {
   draft:      { bg: '#FEF3C7', color: '#92400E', label: 'Draft' },
-  active:     { bg: '#D1FAE5', color: '#065F46', label: 'Active' },
+  active:     { bg: '#E8F5F4', color: '#13665A', label: 'Active' },
   superseded: { bg: '#F3F4F6', color: '#4B5563', label: 'Superseded' },
 }
 
@@ -310,7 +310,7 @@ export default function ClinicalNotesTab({ agencyId, members, signerName }: Clin
                           ))}
 
                           {note.signed_by_name && (
-                            <div style={{ marginTop: '16px', padding: '10px 14px', borderRadius: '8px', backgroundColor: '#F0FDF4', fontFamily: 'var(--font-body)', fontSize: '13px', color: '#065F46' }}>
+                            <div style={{ marginTop: '16px', padding: '10px 14px', borderRadius: '8px', backgroundColor: '#E8F5F4', fontFamily: 'var(--font-body)', fontSize: '13px', color: '#13665A' }}>
                               ✓ Signed by {note.signed_by_name} on {formatDate(note.signed_at)}
                               {note.locked_at && ` · Locked ${formatDate(note.locked_at)}`}
                             </div>
@@ -368,7 +368,7 @@ export default function ClinicalNotesTab({ agencyId, members, signerName }: Clin
                 {plans.map((plan: any) => {
                   const badge = PLAN_STATUS_BADGE[plan.status] ?? PLAN_STATUS_BADGE.draft
                   return (
-                    <div key={plan.id} style={{ border: '1px solid #E5E7EB', borderRadius: '10px', padding: '20px', marginBottom: '12px', backgroundColor: plan.status === 'active' ? '#F0FDF4' : '#fff' }}>
+                    <div key={plan.id} style={{ border: '1px solid #E5E7EB', borderRadius: '10px', padding: '20px', marginBottom: '12px', backgroundColor: plan.status === 'active' ? '#E8F5F4' : '#fff' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
                         <div>
                           <span style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 600, color: 'var(--color-navy)' }}>
@@ -405,7 +405,7 @@ export default function ClinicalNotesTab({ agencyId, members, signerName }: Clin
                       )}
 
                       {plan.approved_by_name && (
-                        <div style={{ marginTop: '12px', padding: '8px 12px', borderRadius: '6px', backgroundColor: '#F0FDF4', fontFamily: 'var(--font-body)', fontSize: '13px', color: '#065F46' }}>
+                        <div style={{ marginTop: '12px', padding: '8px 12px', borderRadius: '6px', backgroundColor: '#E8F5F4', fontFamily: 'var(--font-body)', fontSize: '13px', color: '#13665A' }}>
                           ✓ Approved by {plan.approved_by_name} on {formatDate(plan.approved_at)}
                         </div>
                       )}
@@ -559,10 +559,10 @@ function SoapNoteForm({ memberId, agencyId, onSave, onCancel }: SoapNoteFormProp
             {form.billing_codes.map((code: any) => {
               const ref = HOME_HEALTH_BILLING_CODES.find(c => c.code === code)
               return (
-                <span key={code} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 10px', borderRadius: '999px', backgroundColor: '#DBEAFE', color: '#1E40AF', fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600 }}>
+                <span key={code} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 10px', borderRadius: '999px', backgroundColor: '#E9EEF6', color: '#122848', fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600 }}>
                   {code}
                   {ref && <span style={{ fontWeight: 400 }}>· {ref.description.substring(0, 30)}{ref.description.length > 30 ? '…' : ''}</span>}
-                  <button onClick={() => toggleCode(code)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#1E40AF', padding: '0 2px', lineHeight: 1 }}>×</button>
+                  <button onClick={() => toggleCode(code)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#122848', padding: '0 2px', lineHeight: 1 }}>×</button>
                 </span>
               )
             })}
@@ -589,7 +589,7 @@ function SoapNoteForm({ memberId, agencyId, onSave, onCancel }: SoapNoteFormProp
                   onClick={() => toggleCode(ref.code)}
                   style={{
                     width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                    padding: '10px 14px', background: form.billing_codes.includes(ref.code) ? '#EFF6FF' : '#fff',
+                    padding: '10px 14px', background: form.billing_codes.includes(ref.code) ? '#E9EEF6' : '#fff',
                     border: 'none', borderBottom: '1px solid #F3F4F6', cursor: 'pointer', textAlign: 'left',
                   }}
                 >

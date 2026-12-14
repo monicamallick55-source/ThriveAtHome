@@ -12,7 +12,7 @@ interface MoodInfo {
 
 export function getMoodEmoji(score: number | null): MoodInfo {
   if (score === null) return { emoji: '—', label: 'No check-in yet', bgClass: 'bg-[var(--color-warm-grey)]', textClass: 'text-[var(--color-warm-mid)]' }
-  if (score >= 8)  return { emoji: '😊', label: 'Feeling great',    bgClass: 'bg-green-50',               textClass: 'text-green-800' }
+  if (score >= 8)  return { emoji: '😊', label: 'Feeling great',    bgClass: 'bg-[#E8F5F4]',               textClass: 'text-[#13665A]' }
   if (score >= 6)  return { emoji: '🙂', label: 'Feeling well',     bgClass: 'bg-[var(--color-teal-muted)]', textClass: 'text-[var(--color-teal)]' }
   if (score >= 4)  return { emoji: '😐', label: 'Feeling okay',     bgClass: 'bg-amber-50',               textClass: 'text-amber-700' }
   if (score >= 2)  return { emoji: '😔', label: 'Feeling low',      bgClass: 'bg-orange-50',              textClass: 'text-orange-700' }

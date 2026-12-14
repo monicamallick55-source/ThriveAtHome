@@ -68,14 +68,14 @@ interface Props {
 }
 
 const STATUS_LABELS: Record<string, { label: string; color: string }> = {
-  applied: { label: 'Application Received', color: 'bg-blue-100 text-blue-800' },
+  applied: { label: 'Application Received', color: 'bg-[#E9EEF6] text-[#122848]' },
   waitlisted: { label: 'Waitlisted', color: 'bg-yellow-100 text-yellow-800' },
-  enrolled: { label: 'Enrolled', color: 'bg-green-100 text-green-800' },
+  enrolled: { label: 'Enrolled', color: 'bg-[#E8F5F4] text-[#13665A]' },
   training_scheduled: { label: 'Training Scheduled', color: 'bg-[#E8F5F4] text-[#1B3A6B]' },
   inspected: { label: 'Home Inspection Complete', color: 'bg-[#E8F5F4] text-[#1B3A6B]' },
   proposal_sent: { label: 'Proposal Ready', color: 'bg-orange-100 text-orange-800' },
-  work_in_progress: { label: 'Work In Progress', color: 'bg-teal-100 text-teal-800' },
-  complete: { label: 'Complete ✓', color: 'bg-green-100 text-green-800' },
+  work_in_progress: { label: 'Work In Progress', color: 'bg-[#E8F5F4] text-[#13665A]' },
+  complete: { label: 'Complete ✓', color: 'bg-[#E8F5F4] text-[#13665A]' },
   declined: { label: 'Declined', color: 'bg-gray-100 text-gray-600' },
   withdrawn: { label: 'Withdrawn', color: 'bg-gray-100 text-gray-600' },
 }
@@ -87,10 +87,10 @@ function formatCents(cents: number) {
 
 function CostBadge({ line }: { line: ProposalLine }) {
   if (line.member_cost_cents === 0 && line.subsidy_cents === 0) {
-    return <span className="text-xs font-medium text-green-700 bg-green-50 px-2 py-0.5 rounded-full">Free</span>
+    return <span className="text-xs font-medium text-[#13665A] bg-[#E8F5F4] px-2 py-0.5 rounded-full">Free</span>
   }
   if (line.member_cost_cents === 0 && line.subsidy_cents > 0) {
-    return <span className="text-xs font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full">Covered by program</span>
+    return <span className="text-xs font-medium text-[#122848] bg-[#E9EEF6] px-2 py-0.5 rounded-full">Covered by program</span>
   }
   return <span className="text-xs font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">Your cost: {formatCents(line.member_cost_cents)}</span>
 }
@@ -168,7 +168,7 @@ export default function HomeSafetyMemberClient({ programs, enrollment, proposal,
                 <p className="text-xs text-gray-500">Your Safety Volunteer</p>
                 <p className="font-medium text-gray-800">{enrollment.volunteer.preferred_name ?? enrollment.volunteer.full_name}</p>
                 {enrollment.volunteer.phone && (
-                  <a href={`tel:${enrollment.volunteer.phone}`} className="text-sm text-teal-600">{enrollment.volunteer.phone}</a>
+                  <a href={`tel:${enrollment.volunteer.phone}`} className="text-sm text-[#1A7A6A]">{enrollment.volunteer.phone}</a>
                 )}
               </div>
             )}
@@ -186,10 +186,10 @@ export default function HomeSafetyMemberClient({ programs, enrollment, proposal,
                 return (
                   <div key={s} className="flex items-center gap-1 shrink-0">
                     <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold
-                      ${done ? 'bg-teal-500 text-white' : active ? 'bg-teal-600 text-white ring-2 ring-teal-200' : 'bg-gray-100 text-gray-400'}`}>
+                      ${done ? 'bg-[#1A7A6A] text-white' : active ? 'bg-[#1A7A6A] text-white ring-2 ring-[#BFE3DE]' : 'bg-gray-100 text-gray-400'}`}>
                       {done ? '✓' : i + 1}
                     </div>
-                    {i < 6 && <div className={`w-8 h-0.5 ${done ? 'bg-teal-400' : 'bg-gray-200'}`} />}
+                    {i < 6 && <div className={`w-8 h-0.5 ${done ? 'bg-[#2A9D8F]' : 'bg-gray-200'}`} />}
                   </div>
                 )
               })}
@@ -199,8 +199,8 @@ export default function HomeSafetyMemberClient({ programs, enrollment, proposal,
 
         {/* Upcoming check */}
         {checks.length > 0 && checks[0].status !== 'completed' && (
-          <div className="rounded-xl border border-blue-100 bg-blue-50 p-4">
-            <p className="text-sm font-medium text-blue-800">
+          <div className="rounded-xl border border-[#E9EEF6] bg-[#E9EEF6] p-4">
+            <p className="text-sm font-medium text-[#122848]">
               Home inspection: {checks[0].mode === 'virtual' ? 'Video call' : 'In-person visit'}
               {checks[0].scheduled_at && ` · ${new Date(checks[0].scheduled_at).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`}
             </p>
@@ -233,7 +233,7 @@ export default function HomeSafetyMemberClient({ programs, enrollment, proposal,
                     <button
                       onClick={() => setLineDecisions(d => ({ ...d, [line.id]: true }))}
                       className={`text-xs px-3 py-1.5 rounded-lg border font-medium transition-colors
-                        ${lineDecisions[line.id] === true ? 'bg-teal-600 text-white border-teal-600' : 'border-gray-300 text-gray-600 hover:border-teal-400'}`}
+                        ${lineDecisions[line.id] === true ? 'bg-[#1A7A6A] text-white border-[#1A7A6A]' : 'border-gray-300 text-gray-600 hover:border-[#2A9D8F]'}`}
                     >Yes</button>
                     <button
                       onClick={() => setLineDecisions(d => ({ ...d, [line.id]: false }))}
@@ -247,14 +247,14 @@ export default function HomeSafetyMemberClient({ programs, enrollment, proposal,
 
             <div className="flex items-center justify-between pt-2 border-t border-gray-100">
               <div className="text-sm text-gray-600">
-                <span className="text-green-700 font-medium">{formatCents(proposal.total_free_cents)} free</span>
-                {proposal.total_subsidy_cents > 0 && <span className="ml-2 text-blue-700">· {formatCents(proposal.total_subsidy_cents)} covered</span>}
+                <span className="text-[#13665A] font-medium">{formatCents(proposal.total_free_cents)} free</span>
+                {proposal.total_subsidy_cents > 0 && <span className="ml-2 text-[#122848]">· {formatCents(proposal.total_subsidy_cents)} covered</span>}
                 {proposal.total_member_cents > 0 && <span className="ml-2 text-amber-700">· {formatCents(proposal.total_member_cents)} your cost</span>}
               </div>
               <button
                 onClick={handleProposalResponse}
                 disabled={submittingProposal || Object.keys(lineDecisions).length < proposal.lines.length}
-                className="px-4 py-2 bg-teal-600 text-white rounded-lg text-sm font-medium disabled:opacity-50"
+                className="px-4 py-2 bg-[#1A7A6A] text-white rounded-lg text-sm font-medium disabled:opacity-50"
               >
                 {submittingProposal ? 'Saving…' : 'Submit response'}
               </button>
@@ -272,10 +272,10 @@ export default function HomeSafetyMemberClient({ programs, enrollment, proposal,
                   <span className="text-gray-700">{line.description}</span>
                   <div className="flex items-center gap-2">
                     <CostBadge line={line} />
-                    <span className={`text-xs font-medium ${line.accepted ? 'text-green-700' : line.accepted === false ? 'text-gray-400 line-through' : 'text-gray-500'}`}>
+                    <span className={`text-xs font-medium ${line.accepted ? 'text-[#13665A]' : line.accepted === false ? 'text-gray-400 line-through' : 'text-gray-500'}`}>
                       {line.accepted ? '✓ Accepted' : line.accepted === false ? 'Declined' : 'Pending'}
                     </span>
-                    {line.work_order_status === 'verified' && <span className="text-xs text-teal-700">· Done ✓</span>}
+                    {line.work_order_status === 'verified' && <span className="text-xs text-[#13665A]">· Done ✓</span>}
                   </div>
                 </div>
               ))}
@@ -313,7 +313,7 @@ export default function HomeSafetyMemberClient({ programs, enrollment, proposal,
                   href={magnet.generated_pdf_path}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-teal-600 hover:underline font-medium"
+                  className="text-sm text-[#1A7A6A] hover:underline font-medium"
                 >
                   View PDF
                 </a>
@@ -323,7 +323,7 @@ export default function HomeSafetyMemberClient({ programs, enrollment, proposal,
         )}
 
         {error && <p className="text-sm text-red-600 bg-red-50 rounded-lg p-3">{error}</p>}
-        {success && <p className="text-sm text-green-700 bg-green-50 rounded-lg p-3">{success}</p>}
+        {success && <p className="text-sm text-[#13665A] bg-[#E8F5F4] rounded-lg p-3">{success}</p>}
       </div>
     )
   }
@@ -339,7 +339,7 @@ export default function HomeSafetyMemberClient({ programs, enrollment, proposal,
       </div>
 
       {success && (
-        <div className="rounded-xl bg-green-50 border border-green-200 p-4 text-green-800">{success}</div>
+        <div className="rounded-xl bg-[#E8F5F4] border border-[#BFE3DE] p-4 text-[#13665A]">{success}</div>
       )}
 
       {activeProgram ? (
@@ -350,7 +350,7 @@ export default function HomeSafetyMemberClient({ programs, enrollment, proposal,
                 <h2 className="font-semibold text-gray-900">{activeProgram.name} · {activeProgram.program_year}</h2>
                 {activeProgram.description && <p className="text-sm text-gray-600 mt-1">{activeProgram.description}</p>}
               </div>
-              <span className="shrink-0 text-xs bg-green-100 text-green-700 px-2.5 py-1 rounded-full font-medium">Enrolling now</span>
+              <span className="shrink-0 text-xs bg-[#E8F5F4] text-[#13665A] px-2.5 py-1 rounded-full font-medium">Enrolling now</span>
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-sm">
@@ -397,7 +397,7 @@ export default function HomeSafetyMemberClient({ programs, enrollment, proposal,
             {!showSignUp && !success && (
               <button
                 onClick={() => setShowSignUp(true)}
-                className="w-full py-2.5 bg-teal-600 text-white rounded-xl font-medium hover:bg-teal-700 transition-colors"
+                className="w-full py-2.5 bg-[#1A7A6A] text-white rounded-xl font-medium hover:bg-[#13665A] transition-colors"
               >
                 Apply for this program
               </button>
@@ -479,7 +479,7 @@ export default function HomeSafetyMemberClient({ programs, enrollment, proposal,
                   type="submit"
                   disabled={saving}
                   onClick={() => setForm(f => ({ ...f, program_id: activeProgram.id }))}
-                  className="flex-1 py-2.5 bg-teal-600 text-white rounded-xl font-medium hover:bg-teal-700 transition-colors disabled:opacity-50"
+                  className="flex-1 py-2.5 bg-[#1A7A6A] text-white rounded-xl font-medium hover:bg-[#13665A] transition-colors disabled:opacity-50"
                 >
                   {saving ? 'Submitting…' : 'Submit application'}
                 </button>
@@ -495,9 +495,9 @@ export default function HomeSafetyMemberClient({ programs, enrollment, proposal,
       )}
 
       {/* Safety content */}
-      <div className="rounded-xl border border-blue-100 bg-blue-50 p-4">
-        <p className="text-xs font-medium text-blue-800 mb-1">What happens during the visit</p>
-        <p className="text-xs text-blue-700">
+      <div className="rounded-xl border border-[#E9EEF6] bg-[#E9EEF6] p-4">
+        <p className="text-xs font-medium text-[#122848] mb-1">What happens during the visit</p>
+        <p className="text-xs text-[#122848]">
           A trained volunteer walks through your home with you using a room-by-room checklist. They note any hazards but take no action without your approval. You receive a written proposal for any recommended work — you choose what gets done.
         </p>
       </div>

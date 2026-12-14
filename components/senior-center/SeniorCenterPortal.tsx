@@ -261,7 +261,7 @@ export default function SeniorCenterPortal({ center, initialDropins, initialActi
   const btnPrimary: React.CSSProperties = { height: '44px', padding: '0 20px', backgroundColor: 'var(--color-navy)', color: 'var(--color-cream)', border: 'none', borderRadius: '8px', fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }
   const btnSecondary: React.CSSProperties = { height: '44px', padding: '0 20px', backgroundColor: 'transparent', color: 'var(--color-navy)', border: '1.5px solid var(--color-navy)', borderRadius: '8px', fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }
   const cardStyle: React.CSSProperties = { backgroundColor: 'var(--color-warm-white)', border: '1px solid var(--color-warm-grey)', borderRadius: '12px', padding: '16px 20px', marginBottom: '12px' }
-  const successBanner: React.CSSProperties = { backgroundColor: '#D1FAE5', border: '1px solid #6EE7B7', borderRadius: '8px', padding: '12px 16px', marginBottom: '16px', color: '#065F46', fontFamily: 'var(--font-body)', fontSize: '15px' }
+  const successBanner: React.CSSProperties = { backgroundColor: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: '8px', padding: '12px 16px', marginBottom: '16px', color: '#13665A', fontFamily: 'var(--font-body)', fontSize: '15px' }
   const errorBanner: React.CSSProperties = { backgroundColor: '#FEE2E2', border: '1px solid #FCA5A5', borderRadius: '8px', padding: '12px 16px', marginBottom: '16px', color: '#991B1B', fontFamily: 'var(--font-body)', fontSize: '15px' }
 
   return (
@@ -550,7 +550,7 @@ export default function SeniorCenterPortal({ center, initialDropins, initialActi
                       </div>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ fontSize: '12px', padding: '3px 10px', borderRadius: '12px', fontWeight: 600, backgroundColor: r.status === 'confirmed' ? '#D1FAE5' : '#FEE2E2', color: r.status === 'confirmed' ? '#065F46' : '#991B1B' }}>{r.status}</span>
+                      <span style={{ fontSize: '12px', padding: '3px 10px', borderRadius: '12px', fontWeight: 600, backgroundColor: r.status === 'confirmed' ? '#E8F5F4' : '#FEE2E2', color: r.status === 'confirmed' ? '#13665A' : '#991B1B' }}>{r.status}</span>
                       {r.status === 'confirmed' && (
                         <button onClick={() => handleCancelRoom(r.id)} style={{ ...btnSecondary, height: '32px', padding: '0 12px', fontSize: '13px', borderColor: '#EF4444', color: '#DC2626' }}>Cancel</button>
                       )}
@@ -570,7 +570,7 @@ export default function SeniorCenterPortal({ center, initialDropins, initialActi
               <button style={btnPrimary} onClick={() => setShowMealForm(v => !v)}>+ Log a Meal</button>
             </div>
 
-            <div style={{ backgroundColor: '#EFF6FF', border: '1px solid #93C5FD', borderRadius: '10px', padding: '14px 18px', marginBottom: '20px', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#1E40AF' }}>
+            <div style={{ backgroundColor: '#E9EEF6', border: '1px solid #C9D6E8', borderRadius: '10px', padding: '14px 18px', marginBottom: '20px', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#122848' }}>
               Track daily congregate meal attendance for OAA Title III-C1 (congregate nutrition) reporting. Each entry represents one meal service for a given date.
             </div>
 

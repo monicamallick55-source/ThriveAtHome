@@ -17,7 +17,7 @@ export default async function VolunteerOpportunitiesPage() {
 
   return (
     <div style={{ maxWidth: '720px', margin: '0 auto', padding: '32px 20px', fontFamily: 'var(--font-body)' }}>
-      <Link href="/dashboard" style={{ fontSize: '14px', color: '#2d6a4f', textDecoration: 'none' }}>← Dashboard</Link>
+      <Link href="/dashboard" style={{ fontSize: '14px', color: '#13665A', textDecoration: 'none' }}>← Dashboard</Link>
       <h1 style={{ fontSize: '28px', fontWeight: 700, color: '#1a1a1a', margin: '16px 0 8px' }}>Volunteer Opportunities</h1>
       <p style={{ color: '#555', marginBottom: '32px' }}>Give back to your community and stay connected through volunteering.</p>
       <div style={{ display: 'grid', gap: '16px' }}>
@@ -32,9 +32,9 @@ export default async function VolunteerOpportunitiesPage() {
             <div style={{ flex: 1 }}>
               <div style={{ fontWeight: 600, color: '#111', marginBottom: '4px' }}>{item.label}</div>
               <div style={{ fontSize: '13px', color: '#666', marginBottom: '8px' }}>{item.desc}</div>
-              <div style={{ fontSize: '12px', color: '#2d6a4f', fontWeight: 500 }}>⏱ {item.time}</div>
+              <div style={{ fontSize: '12px', color: '#13665A', fontWeight: 500 }}>⏱ {item.time}</div>
             </div>
-            <button style={{ padding: '8px 16px', background: '#2d6a4f', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '13px' }}>
+            <button style={{ padding: '8px 16px', background: '#13665A', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '13px' }}>
               Sign up
             </button>
           </div>

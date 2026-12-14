@@ -448,7 +448,7 @@ export default function VolunteerApplyPage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: form.is_neighbor_volunteer ? '16px' : '0' }}>
                 <button type="button"
                   onClick={() => setField('is_neighbor_volunteer', !form.is_neighbor_volunteer)}
-                  style={{ width: '48px', height: '28px', borderRadius: '14px', border: 'none', cursor: 'pointer', position: 'relative', transition: 'background 0.2s', backgroundColor: form.is_neighbor_volunteer ? '#16A34A' : 'var(--color-warm-grey)' }}
+                  style={{ width: '48px', height: '28px', borderRadius: '14px', border: 'none', cursor: 'pointer', position: 'relative', transition: 'background 0.2s', backgroundColor: form.is_neighbor_volunteer ? '#1A7A6A' : 'var(--color-warm-grey)' }}
                   aria-label="Neighbor volunteer?"
                 >
                   <span style={{ position: 'absolute', top: '4px', left: form.is_neighbor_volunteer ? '24px' : '4px', width: '20px', height: '20px', borderRadius: '50%', backgroundColor: 'white', transition: 'left 0.2s' }} />
@@ -456,8 +456,8 @@ export default function VolunteerApplyPage() {
                 <span style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'var(--color-text)', fontWeight: 500 }}>🏠 I want to volunteer as a neighbour for seniors near me</span>
               </div>
               {form.is_neighbor_volunteer && (
-                <div style={{ padding: '16px 20px', backgroundColor: '#F0FDF4', borderRadius: '10px', border: '1.5px solid #BBF7D0' }}>
-                  <label style={{ ...labelStyle, color: '#166534' }} htmlFor="vol-zip">Your zip code (for local matching)</label>
+                <div style={{ padding: '16px 20px', backgroundColor: '#E8F5F4', borderRadius: '10px', border: '1.5px solid #BFE3DE' }}>
+                  <label style={{ ...labelStyle, color: '#13665A' }} htmlFor="vol-zip">Your zip code (for local matching)</label>
                   <input id="vol-zip" type="text" maxLength={5}
                     value={form.zip_code}
                     onChange={e => setField('zip_code', e.target.value)}

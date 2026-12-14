@@ -88,7 +88,7 @@ export default function PlanCelebrationPage() {
         {tier !== 'digital' && (
           <p className="text-gray-500 text-sm mb-6">Your navigator will reach out to coordinate the details.</p>
         )}
-        <a href="/dashboard/celebrations" className="inline-block bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
+        <a href="/dashboard/celebrations" className="inline-block bg-[#1B3A6B] text-white px-6 py-2 rounded-lg hover:bg-[#122848]">
           View All Celebrations
         </a>
       </div>
@@ -98,7 +98,7 @@ export default function PlanCelebrationPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
       <div className="mb-6">
-        <a href="/dashboard/celebrations" className="text-sm text-blue-600 hover:underline">← Back to Celebrations</a>
+        <a href="/dashboard/celebrations" className="text-sm text-[#1B3A6B] hover:underline">← Back to Celebrations</a>
       </div>
       <h1 className="text-2xl font-bold mb-1">Plan a Celebration</h1>
       <p className="text-gray-500 mb-8">Create a special moment for your loved one.</p>
@@ -106,7 +106,7 @@ export default function PlanCelebrationPage() {
       {/* Step indicators */}
       <div className="flex gap-2 mb-8">
         {[1, 2, 3].map(s => (
-          <div key={s} className={`flex-1 h-1.5 rounded-full ${step >= s ? 'bg-blue-500' : 'bg-gray-200'}`} />
+          <div key={s} className={`flex-1 h-1.5 rounded-full ${step >= s ? 'bg-[#1B3A6B]' : 'bg-gray-200'}`} />
         ))}
       </div>
 
@@ -121,7 +121,7 @@ export default function PlanCelebrationPage() {
                 type="button"
                 onClick={() => setTier(t.id)}
                 className={`w-full text-left border rounded-xl p-5 transition-all ${
-                  tier === t.id ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-200' : 'border-gray-200 hover:border-gray-300'
+                  tier === t.id ? 'border-[#1B3A6B] bg-[#E9EEF6] ring-2 ring-[#C9D6E8]' : 'border-gray-200 hover:border-gray-300'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1">
@@ -129,13 +129,13 @@ export default function PlanCelebrationPage() {
                     <span className="text-xl">{t.emoji}</span>
                     <span className="font-semibold">{t.label}</span>
                   </div>
-                  <span className="font-bold text-blue-600">{t.price === 0 ? 'Free' : `$${t.price}`}</span>
+                  <span className="font-bold text-[#1B3A6B]">{t.price === 0 ? 'Free' : `$${t.price}`}</span>
                 </div>
                 <p className="text-sm text-gray-600 mb-2">{t.desc}</p>
                 <ul className="space-y-1">
                   {t.perks.map(p => (
                     <li key={p} className="text-xs text-gray-500 flex items-center gap-1.5">
-                      <span className="text-green-500">✓</span> {p}
+                      <span className="text-[#1A7A6A]">✓</span> {p}
                     </li>
                   ))}
                 </ul>
@@ -145,7 +145,7 @@ export default function PlanCelebrationPage() {
           <button
             disabled={!tier}
             onClick={() => setStep(2)}
-            className="w-full bg-blue-600 text-white py-3 rounded-xl font-medium hover:bg-blue-700 disabled:opacity-50"
+            className="w-full bg-[#1B3A6B] text-white py-3 rounded-xl font-medium hover:bg-[#122848] disabled:opacity-50"
           >
             Continue
           </button>
@@ -196,7 +196,7 @@ export default function PlanCelebrationPage() {
             <button
               disabled={!occasion || !occasionDate}
               onClick={() => setStep(3)}
-              className="flex-1 bg-blue-600 text-white py-3 rounded-xl font-medium hover:bg-blue-700 disabled:opacity-50"
+              className="flex-1 bg-[#1B3A6B] text-white py-3 rounded-xl font-medium hover:bg-[#122848] disabled:opacity-50"
             >
               Continue
             </button>
@@ -215,7 +215,7 @@ export default function PlanCelebrationPage() {
             {title && <div className="flex justify-between"><span className="text-gray-500">Name</span><span className="font-medium">{title}</span></div>}
             <div className="border-t pt-3 flex justify-between font-semibold">
               <span>Total</span>
-              <span className="text-blue-600">{selectedTier?.price === 0 ? 'Free' : `$${selectedTier?.price}`}</span>
+              <span className="text-[#1B3A6B]">{selectedTier?.price === 0 ? 'Free' : `$${selectedTier?.price}`}</span>
             </div>
           </div>
 
@@ -240,7 +240,7 @@ export default function PlanCelebrationPage() {
             <button
               onClick={handleSubmit}
               disabled={status === 'submitting'}
-              className="flex-1 bg-blue-600 text-white py-3 rounded-xl font-medium hover:bg-blue-700 disabled:opacity-50"
+              className="flex-1 bg-[#1B3A6B] text-white py-3 rounded-xl font-medium hover:bg-[#122848] disabled:opacity-50"
             >
               {status === 'submitting' ? 'Creating…' : selectedTier?.price === 0 ? 'Create Celebration' : `Pay $${selectedTier?.price} & Create`}
             </button>

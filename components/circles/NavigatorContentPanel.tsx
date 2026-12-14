@@ -145,7 +145,7 @@ export default function NavigatorContentPanel({ circles }: Props) {
       </div>
 
       {successMsg && (
-        <div className="rounded-xl bg-green-50 border border-green-200 px-4 py-3 text-sm text-green-800">
+        <div className="rounded-xl bg-[#E8F5F4] border border-[#BFE3DE] px-4 py-3 text-sm text-[#13665A]">
           {successMsg}
         </div>
       )}

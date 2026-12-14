@@ -39,7 +39,7 @@ export default async function ChecklistPage({ params }: { params: Promise<{ slug
         <div className="bg-white rounded-2xl border border-gray-200 p-8 mb-8">
           <div className="flex items-center gap-3 mb-2">
             <span className="text-4xl">{checklist.icon}</span>
-            <span className="text-sm font-medium text-[var(--color-teal)] bg-teal-50 px-3 py-1 rounded-full">
+            <span className="text-sm font-medium text-[var(--color-teal)] bg-[#E8F5F4] px-3 py-1 rounded-full">
               {checklist.category}
             </span>
           </div>
@@ -73,11 +73,11 @@ export default async function ChecklistPage({ params }: { params: Promise<{ slug
 
             {/* Tips */}
             {checklist.tips && checklist.tips.length > 0 && (
-              <div className="bg-teal-50 border border-teal-200 rounded-2xl p-6 mt-6">
-                <h3 className="font-bold text-teal-800 mb-3">💡 Pro Tips</h3>
+              <div className="bg-[#E8F5F4] border border-[#BFE3DE] rounded-2xl p-6 mt-6">
+                <h3 className="font-bold text-[#13665A] mb-3">💡 Pro Tips</h3>
                 <ul className="space-y-2">
                   {checklist.tips.map((tip, i) => (
-                    <li key={i} className="text-teal-700 text-sm flex gap-2">
+                    <li key={i} className="text-[#13665A] text-sm flex gap-2">
                       <span className="flex-shrink-0">•</span>
                       <span>{tip}</span>
                     </li>
@@ -113,8 +113,8 @@ export default async function ChecklistPage({ params }: { params: Promise<{ slug
             {/* Find local help */}
             <div className="bg-[var(--color-navy)] text-white rounded-2xl p-6">
               <h3 className="font-bold mb-2">Need local help?</h3>
-              <p className="text-blue-100 text-sm mb-4">Find vetted senior service providers in your area.</p>
-              <Link href="/directory" className="block text-center bg-[var(--color-teal)] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-teal-600 transition-colors">
+              <p className="text-[#E9EEF6] text-sm mb-4">Find vetted senior service providers in your area.</p>
+              <Link href="/directory" className="block text-center bg-[var(--color-teal)] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#1A7A6A] transition-colors">
                 Browse Directory
               </Link>
             </div>

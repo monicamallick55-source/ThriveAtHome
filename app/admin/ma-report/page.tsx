@@ -31,7 +31,7 @@ function PctBar({ label, pct }: { label: string; pct: number | null }) {
       <div className="h-2 bg-gray-100 rounded-full" />
     </div>
   )
-  const color = pct > 20 ? 'bg-red-400' : 'bg-teal-500'
+  const color = pct > 20 ? 'bg-red-400' : 'bg-[#1A7A6A]'
   return (
     <div className="mb-3">
       <div className="flex justify-between text-sm mb-1">
@@ -88,15 +88,15 @@ export default function MAReportPage() {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Start date</label>
             <input type="date" value={start} onChange={e => setStart(e.target.value)}
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400" />
+              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]" />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">End date</label>
             <input type="date" value={end} onChange={e => setEnd(e.target.value)}
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400" />
+              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]" />
           </div>
           <button onClick={load} disabled={loading}
-            className="bg-teal-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-teal-700 transition-colors disabled:opacity-50">
+            className="bg-[#1A7A6A] text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-[#13665A] transition-colors disabled:opacity-50">
             {loading ? 'Loading…' : 'Generate Report'}
           </button>
           {report && !report.suppressed && (
@@ -121,7 +121,7 @@ export default function MAReportPage() {
         <>
           {/* Data quality banner */}
           <div className={`rounded-xl p-4 mb-6 flex items-center gap-3 ${
-            report.data_quality.coverage_pct >= 80 ? 'bg-teal-50 border border-teal-200' : 'bg-yellow-50 border border-yellow-200'
+            report.data_quality.coverage_pct >= 80 ? 'bg-[#E8F5F4] border border-[#BFE3DE]' : 'bg-yellow-50 border border-yellow-200'
           }`}>
             <span className="text-lg">{report.data_quality.coverage_pct >= 80 ? '✅' : '⚠️'}</span>
             <div className="text-sm">

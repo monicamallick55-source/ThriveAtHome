@@ -102,7 +102,7 @@ export default function NavigatorBirthdayPanel() {
       </div>
 
       {successMsg && (
-        <div className="rounded-xl bg-green-50 border border-green-200 px-4 py-3 text-sm text-green-800">
+        <div className="rounded-xl bg-[#E8F5F4] border border-[#BFE3DE] px-4 py-3 text-sm text-[#13665A]">
           {successMsg}
         </div>
       )}
@@ -205,7 +205,7 @@ function BirthdayCard({
         </div>
         <div className="flex-shrink-0">
           {entry.message_sent_this_year ? (
-            <span className="inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-800">
+            <span className="inline-flex items-center rounded-full bg-[#E8F5F4] px-3 py-1 text-xs font-medium text-[#13665A]">
               ✓ Sent
             </span>
           ) : (

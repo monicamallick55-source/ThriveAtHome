@@ -41,7 +41,7 @@ const CATEGORIES = [
 ]
 
 const STATUS_STYLES: Record<string, string> = {
-  active:               'bg-green-100 text-green-700',
+  active:               'bg-[#E8F5F4] text-[#13665A]',
   pending_confirmation: 'bg-amber-100 text-amber-700',
   inactive:             'bg-gray-100 text-gray-500',
 }
@@ -395,7 +395,7 @@ function PartnerDetail({
           <h3 className="font-semibold text-brand-navy text-[18px]">Refer a member</h3>
 
           {referralDone && (
-            <div className="bg-green-50 border border-green-200 rounded-xl px-4 py-3 text-green-700 text-[16px]">
+            <div className="bg-[#E8F5F4] border border-[#BFE3DE] rounded-xl px-4 py-3 text-[#13665A] text-[16px]">
               ✓ Referral sent — member has been notified.
             </div>
           )}

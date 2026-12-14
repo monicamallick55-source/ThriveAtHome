@@ -184,7 +184,7 @@ export function AdminVolunteerMatching({ pendingMembers }: Props) {
                       Score: {m.score}
                     </span>
                     {m.volunteer.has_drivers_license && m.volunteer.insurance_provider && (
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '3px 10px', backgroundColor: '#EFF6FF', border: '1px solid #BFDBFE', color: '#1D4ED8', borderRadius: '999px', fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 500 }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '3px 10px', backgroundColor: '#E9EEF6', border: '1px solid #C9D6E8', color: '#1B3A6B', borderRadius: '999px', fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 500 }}>
                         ✓ Driver verified
                       </span>
                     )}

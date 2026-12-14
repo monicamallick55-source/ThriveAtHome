@@ -21,7 +21,7 @@ export default function BuddyMatchingQuestions({ memberName, planTier, data, onC
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-800 mb-3">What does {name} most enjoy talking about? <span className="text-gray-400 font-normal">Pick up to 3</span></label>
         <div className="flex flex-wrap gap-2">
-          {TOPICS.map(topic => { const sel = (data.buddy_match_topics ?? []).includes(topic); const maxed = (data.buddy_match_topics ?? []).length >= 3 && !sel; return <button key={topic} type="button" onClick={() => toggleTopic(topic)} disabled={maxed} className={`px-3 py-1.5 rounded-full text-sm border transition ${sel ? 'bg-[#2A9D8F] text-white border-[#2A9D8F]' : maxed ? 'bg-gray-50 text-gray-300 border-gray-200 cursor-not-allowed' : 'bg-white text-gray-700 border-gray-300 hover:border-teal-400'}`}>{topic}</button> })}
+          {TOPICS.map(topic => { const sel = (data.buddy_match_topics ?? []).includes(topic); const maxed = (data.buddy_match_topics ?? []).length >= 3 && !sel; return <button key={topic} type="button" onClick={() => toggleTopic(topic)} disabled={maxed} className={`px-3 py-1.5 rounded-full text-sm border transition ${sel ? 'bg-[#2A9D8F] text-white border-[#2A9D8F]' : maxed ? 'bg-gray-50 text-gray-300 border-gray-200 cursor-not-allowed' : 'bg-white text-gray-700 border-gray-300 hover:border-[#2A9D8F]'}`}>{topic}</button> })}
         </div>
       </div>
       <div className="mb-6">
@@ -34,11 +34,11 @@ export default function BuddyMatchingQuestions({ memberName, planTier, data, onC
       </div>
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-800 mb-1">Is there anything you'd want their buddy to know before the first call? <span className="text-gray-400 font-normal">(optional)</span></label>
-        <textarea rows={2} value={data.buddy_intro_note ?? ''} onChange={e => onChange({ ...data, buddy_intro_note: e.target.value })} placeholder="e.g. She's shy at first but opens up quickly. He loves dad jokes." className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm mt-1 focus:outline-none focus:ring-2 focus:ring-teal-400" />
+        <textarea rows={2} value={data.buddy_intro_note ?? ''} onChange={e => onChange({ ...data, buddy_intro_note: e.target.value })} placeholder="e.g. She's shy at first but opens up quickly. He loves dad jokes." className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm mt-1 focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]" />
       </div>
       <div>
         <label className="block text-sm font-medium text-gray-800 mb-1">Any preferences for the buddy? <span className="text-gray-400 font-normal">(optional)</span></label>
-        <textarea rows={2} value={data.buddy_preferences_note ?? ''} onChange={e => onChange({ ...data, buddy_preferences_note: e.target.value })} placeholder="e.g. A woman would be best. Someone who speaks Spanish." className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm mt-1 focus:outline-none focus:ring-2 focus:ring-teal-400" />
+        <textarea rows={2} value={data.buddy_preferences_note ?? ''} onChange={e => onChange({ ...data, buddy_preferences_note: e.target.value })} placeholder="e.g. A woman would be best. Someone who speaks Spanish." className="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm mt-1 focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]" />
       </div>
     </div>
   )

@@ -58,9 +58,9 @@ export default function MemberFaqPage() {
           </div>
         </div>
       ))}
-      <div style={{ marginTop: 32, background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 12, padding: '20px 24px', textAlign: 'center' }}>
-        <p style={{ fontWeight: 700, color: '#1e40af', margin: '0 0 8px' }}>Still need help?</p>
-        <p style={{ fontSize: '0.85rem', color: '#3b82f6', margin: '0 0 16px' }}>Quinn is available 24/7 for urgent questions. Our team responds within 48 hours.</p>
+      <div style={{ marginTop: 32, background: '#E9EEF6', border: '1px solid #C9D6E8', borderRadius: 12, padding: '20px 24px', textAlign: 'center' }}>
+        <p style={{ fontWeight: 700, color: '#122848', margin: '0 0 8px' }}>Still need help?</p>
+        <p style={{ fontSize: '0.85rem', color: '#1B3A6B', margin: '0 0 16px' }}>Quinn is available 24/7 for urgent questions. Our team responds within 48 hours.</p>
         <Link href="/dashboard/support" style={{ display: 'inline-block', padding: '10px 24px', background: 'var(--color-teal)', color: '#fff', borderRadius: 8, fontWeight: 700, fontSize: '0.875rem', textDecoration: 'none' }}>Submit a Support Ticket</Link>
       </div>
     </div>

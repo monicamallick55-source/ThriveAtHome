@@ -109,8 +109,8 @@ export default function TherapistDirectory({ initialCategory = 'therapist', memb
             onClick={() => setTab(t.key)}
             style={{
               padding: '8px 16px', borderRadius: '20px', border: '1px solid', cursor: 'pointer', fontSize: '13px', fontWeight: 600,
-              borderColor: tab === t.key ? '#1e3a5f' : '#e5e7eb',
-              background: tab === t.key ? '#1e3a5f' : '#fff',
+              borderColor: tab === t.key ? '#1B3A6B' : '#e5e7eb',
+              background: tab === t.key ? '#1B3A6B' : '#fff',
               color: tab === t.key ? '#fff' : '#374151',
             }}
           >
@@ -121,7 +121,7 @@ export default function TherapistDirectory({ initialCategory = 'therapist', memb
 
       {/* Chaplain note */}
       {tab === 'chaplain' && (
-        <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '12px 16px', marginBottom: '16px', fontSize: '13px', color: '#166534' }}>
+        <div style={{ background: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: '8px', padding: '12px 16px', marginBottom: '16px', fontSize: '13px', color: '#13665A' }}>
           🕊 Spiritual care is available on request only. Our chaplains are non-proselytizing and welcome people of all faiths and no faith.
         </div>
       )}
@@ -143,7 +143,7 @@ export default function TherapistDirectory({ initialCategory = 'therapist', memb
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
                   <div style={{ flex: 1 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-                      <h3 style={{ fontSize: '17px', fontWeight: 700, color: '#1e3a5f', margin: 0 }}>{advisor.name}</h3>
+                      <h3 style={{ fontSize: '17px', fontWeight: 700, color: '#1B3A6B', margin: 0 }}>{advisor.name}</h3>
                       {tierInfo && (
                         <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '10px', background: tierInfo.bg, color: tierInfo.color }}>
                           {tierInfo.label}
@@ -161,10 +161,10 @@ export default function TherapistDirectory({ initialCategory = 'therapist', memb
 
                     <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '8px' }}>
                       {advisor.telehealth_available && (
-                        <span style={{ fontSize: '12px', padding: '3px 10px', borderRadius: '10px', background: '#dbeafe', color: '#1e40af', fontWeight: 600 }}>💻 Telehealth</span>
+                        <span style={{ fontSize: '12px', padding: '3px 10px', borderRadius: '10px', background: '#E9EEF6', color: '#122848', fontWeight: 600 }}>💻 Telehealth</span>
                       )}
                       {advisor.non_proselytizing && (
-                        <span style={{ fontSize: '12px', padding: '3px 10px', borderRadius: '10px', background: '#f0fdf4', color: '#166534', fontWeight: 600 }}>All faiths welcome</span>
+                        <span style={{ fontSize: '12px', padding: '3px 10px', borderRadius: '10px', background: '#E8F5F4', color: '#13665A', fontWeight: 600 }}>All faiths welcome</span>
                       )}
                     </div>
 
@@ -177,8 +177,8 @@ export default function TherapistDirectory({ initialCategory = 'therapist', memb
                     style={{
                       padding: '8px 18px', borderRadius: '8px', border: 'none', cursor: isRequested ? 'default' : 'pointer',
                       fontSize: '13px', fontWeight: 600, flexShrink: 0,
-                      background: isRequested ? '#dcfce7' : '#1e3a5f',
-                      color: isRequested ? '#166534' : '#fff',
+                      background: isRequested ? '#E8F5F4' : '#1B3A6B',
+                      color: isRequested ? '#13665A' : '#fff',
                     }}
                   >
                     {requesting === advisor.id ? 'Requesting…' : isRequested ? '✓ Requested' : 'Request introduction'}

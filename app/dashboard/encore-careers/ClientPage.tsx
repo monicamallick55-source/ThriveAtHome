@@ -37,11 +37,11 @@ type Application = {
 }
 
 const TYPE_LABELS: Record<string, { label: string; color: string; bg: string }> = {
-  part_time:    { label: 'Part-Time', color: '#1d4ed8', bg: '#dbeafe' },
+  part_time:    { label: 'Part-Time', color: '#1B3A6B', bg: '#E9EEF6' },
   consulting:   { label: 'Consulting', color: '#1A7A6A', bg: '#E8F5F4' },
-  board:        { label: 'Board Role', color: '#065f46', bg: '#d1fae5' },
+  board:        { label: 'Board Role', color: '#13665A', bg: '#E8F5F4' },
   volunteer_pro:{ label: 'Pro Bono', color: '#92400e', bg: '#fef3c7' },
-  flex:         { label: 'Flexible', color: '#1e40af', bg: '#E8F5F4' },
+  flex:         { label: 'Flexible', color: '#122848', bg: '#E8F5F4' },
   full_time:    { label: 'Full-Time', color: '#be185d', bg: '#fce7f3' },
 }
 
@@ -49,7 +49,7 @@ const APP_STATUS: Record<string, { label: string; color: string }> = {
   submitted:  { label: 'Submitted', color: '#6b7280' },
   reviewed:   { label: 'Under Review', color: '#d97706' },
   interview:  { label: 'Interview', color: '#1A7A6A' },
-  offered:    { label: 'Offered', color: '#059669' },
+  offered:    { label: 'Offered', color: '#1A7A6A' },
   declined:   { label: 'Not Selected', color: '#dc2626' },
   withdrawn:  { label: 'Withdrawn', color: '#9ca3af' },
 }
@@ -190,7 +190,7 @@ export default function ClientPage() {
               </button>
             ))}
             <button onClick={() => setFilterRemote(r => !r)}
-              style={{ padding: '4px 14px', borderRadius: 99, border: `1px solid ${filterRemote ? '#059669' : '#e5e7eb'}`, background: filterRemote ? '#d1fae5' : '#fff', color: filterRemote ? '#065f46' : '#6b7280', fontSize: '0.78rem', fontWeight: 600, cursor: 'pointer' }}>
+              style={{ padding: '4px 14px', borderRadius: 99, border: `1px solid ${filterRemote ? '#1A7A6A' : '#e5e7eb'}`, background: filterRemote ? '#E8F5F4' : '#fff', color: filterRemote ? '#13665A' : '#6b7280', fontSize: '0.78rem', fontWeight: 600, cursor: 'pointer' }}>
               🌐 Remote Only
             </button>
           </div>
@@ -220,7 +220,7 @@ export default function ClientPage() {
                             <span style={{ fontSize: '0.72rem', background: typeMeta.bg, color: typeMeta.color, padding: '2px 10px', borderRadius: 99, fontWeight: 700 }}>{typeMeta.label}</span>
                           )}
                           {opp.remote_ok && (
-                            <span style={{ fontSize: '0.72rem', background: '#d1fae5', color: '#065f46', padding: '2px 10px', borderRadius: 99, fontWeight: 700 }}>🌐 Remote OK</span>
+                            <span style={{ fontSize: '0.72rem', background: '#E8F5F4', color: '#13665A', padding: '2px 10px', borderRadius: 99, fontWeight: 700 }}>🌐 Remote OK</span>
                           )}
                           {opp.location && !opp.remote_ok && (
                             <span style={{ fontSize: '0.72rem', color: '#6b7280' }}>📍 {opp.location}</span>
@@ -248,7 +248,7 @@ export default function ClientPage() {
                       </div>
                       <div style={{ flexShrink: 0 }}>
                         {applied ? (
-                          <span style={{ fontSize: '0.8rem', color: '#059669', fontWeight: 700, background: '#d1fae5', padding: '6px 14px', borderRadius: 8, display: 'block' }}>✓ Applied</span>
+                          <span style={{ fontSize: '0.8rem', color: '#1A7A6A', fontWeight: 700, background: '#E8F5F4', padding: '6px 14px', borderRadius: 8, display: 'block' }}>✓ Applied</span>
                         ) : !isExpired ? (
                           <button onClick={() => setApplyingTo(opp)}
                             style={{ padding: '8px 18px', background: 'var(--color-teal)', color: '#fff', border: 'none', borderRadius: 9, fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', whiteSpace: 'nowrap' }}>

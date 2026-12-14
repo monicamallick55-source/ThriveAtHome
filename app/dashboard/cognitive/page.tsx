@@ -50,9 +50,9 @@ const BRAIN_ACTIVITIES = [
 
 const CATEGORY_COLORS: Record<string, string> = {
   memory: 'bg-[#E8F5F4] text-[#1B3A6B] border-[#E8F5F4]',
-  attention: 'bg-blue-50 text-blue-700 border-blue-200',
+  attention: 'bg-[#E9EEF6] text-[#122848] border-[#C9D6E8]',
   reasoning: 'bg-orange-50 text-orange-700 border-orange-200',
-  language: 'bg-green-50 text-green-700 border-green-200',
+  language: 'bg-[#E8F5F4] text-[#13665A] border-[#BFE3DE]',
 }
 
 export default function CognitivePage() {
@@ -80,7 +80,7 @@ export default function CognitivePage() {
                 <p className="text-sm text-gray-600">{activity.description}</p>
                 <p className="text-xs text-gray-400 mt-1">{activity.durationMinutes} min</p>
               </div>
-              <button className="shrink-0 bg-teal-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-teal-700 transition-colors">
+              <button className="shrink-0 bg-[#1A7A6A] text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-[#13665A] transition-colors">
                 Start
               </button>
             </div>
@@ -95,22 +95,22 @@ export default function CognitivePage() {
           <div className="border border-gray-200 rounded-xl p-5">
             <h3 className="font-semibold text-gray-900 mb-2">Understanding Memory Changes</h3>
             <p className="text-sm text-gray-600 mb-3">Learn which memory changes are normal aging vs. signs to discuss with a doctor.</p>
-            <Link href="/resources/daily-living" className="text-sm font-medium text-teal-600 hover:text-teal-800">Read guide →</Link>
+            <Link href="/resources/daily-living" className="text-sm font-medium text-[#1A7A6A] hover:text-[#13665A]">Read guide →</Link>
           </div>
           <div className="border border-gray-200 rounded-xl p-5">
             <h3 className="font-semibold text-gray-900 mb-2">Dementia Caregiver Support</h3>
             <p className="text-sm text-gray-600 mb-3">Resources for families supporting a loved one with memory concerns.</p>
-            <Link href="/for-families" className="text-sm font-medium text-teal-600 hover:text-teal-800">Family resources →</Link>
+            <Link href="/for-families" className="text-sm font-medium text-[#1A7A6A] hover:text-[#13665A]">Family resources →</Link>
           </div>
           <div className="border border-gray-200 rounded-xl p-5">
             <h3 className="font-semibold text-gray-900 mb-2">Wandering Prevention Plan</h3>
             <p className="text-sm text-gray-600 mb-3">Safety planning tools and local resources for families concerned about wandering.</p>
-            <Link href="/dashboard" className="text-sm font-medium text-teal-600 hover:text-teal-800">Talk to a Navigator →</Link>
+            <Link href="/dashboard" className="text-sm font-medium text-[#1A7A6A] hover:text-[#13665A]">Talk to a Navigator →</Link>
           </div>
           <div className="border border-gray-200 rounded-xl p-5">
             <h3 className="font-semibold text-gray-900 mb-2">Brain-Healthy Lifestyle</h3>
             <p className="text-sm text-gray-600 mb-3">Sleep, exercise, nutrition, and social connection — all proven to support brain health.</p>
-            <Link href="/resources/senior-fitness" className="text-sm font-medium text-teal-600 hover:text-teal-800">Explore fitness →</Link>
+            <Link href="/resources/senior-fitness" className="text-sm font-medium text-[#1A7A6A] hover:text-[#13665A]">Explore fitness →</Link>
           </div>
         </div>
       </section>

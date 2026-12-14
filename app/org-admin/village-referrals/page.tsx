@@ -40,9 +40,9 @@ type VillageReferral = {
 
 const STATUS_COLORS: Record<string, { bg: string; color: string; label: string }> = {
   pending:   { bg: '#fef3c7', color: '#92400e', label: '⏳ Pending' },
-  accepted:  { bg: '#d1fae5', color: '#065f46', label: '✅ Accepted' },
+  accepted:  { bg: '#E8F5F4', color: '#13665A', label: '✅ Accepted' },
   declined:  { bg: '#fee2e2', color: '#991b1b', label: '❌ Declined' },
-  completed: { bg: '#dbeafe', color: '#1e40af', label: '🏁 Transferred' },
+  completed: { bg: '#E9EEF6', color: '#122848', label: '🏁 Transferred' },
   cancelled: { bg: '#f3f4f6', color: '#6b7280', label: 'Cancelled' },
 }
 
@@ -163,7 +163,7 @@ export default function VillageReferralsPage() {
           <div style={{ display: 'flex', gap: 10, marginTop: 12 }}>
             <button onClick={() => respondToReferral(r.id, 'accept')}
               disabled={responding === r.id}
-              style={{ padding: '8px 20px', border: 'none', borderRadius: 8, background: '#10b981', color: '#fff', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer' }}>
+              style={{ padding: '8px 20px', border: 'none', borderRadius: 8, background: '#1A7A6A', color: '#fff', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer' }}>
               {responding === r.id ? '…' : 'Accept Member'}
             </button>
             <button onClick={() => respondToReferral(r.id, 'decline')}
@@ -175,7 +175,7 @@ export default function VillageReferralsPage() {
         )}
 
         {r.transfer_date && (
-          <div style={{ fontSize: '0.75rem', color: '#10b981', marginTop: 8, fontWeight: 600 }}>
+          <div style={{ fontSize: '0.75rem', color: '#1A7A6A', marginTop: 8, fontWeight: 600 }}>
             🏁 Transfer completed {new Date(r.transfer_date).toLocaleDateString()}
           </div>
         )}

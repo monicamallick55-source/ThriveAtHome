@@ -76,7 +76,7 @@ export default function DevicePage() {
 
   if (status === 'loading') {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f0f9ff' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#E9EEF6' }}>
         <p style={{ fontSize: '1.5rem', color: '#6b7280' }}>Starting up…</p>
       </div>
     )
@@ -84,7 +84,7 @@ export default function DevicePage() {
 
   if (status === 'pending') {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#f0f9ff', padding: 32 }}>
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#E9EEF6', padding: 32 }}>
         <div style={{ fontSize: '4rem', marginBottom: 24 }}>⏳</div>
         <h1 style={{ fontSize: '2rem', fontWeight: 700, marginBottom: 12, textAlign: 'center' }}>Device not yet activated</h1>
         <p style={{ fontSize: '1.1rem', color: '#6b7280', textAlign: 'center', maxWidth: 400 }}>
@@ -111,14 +111,14 @@ export default function DevicePage() {
   // Active kiosk UI
   return (
     <div style={{
-      minHeight: '100vh', background: 'linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%)',
+      minHeight: '100vh', background: 'linear-gradient(135deg, #E9EEF6 0%, #E8F5F4 100%)',
       display: 'flex', flexDirection: 'column', alignItems: 'center',
       padding: '40px 24px', fontFamily: 'system-ui, sans-serif',
     }}>
       {/* Header */}
       <div style={{ textAlign: 'center', marginBottom: 48 }}>
         <div style={{ fontSize: '1.1rem', color: '#6b7280', marginBottom: 4 }}>{dateStr}</div>
-        <div style={{ fontSize: '4rem', fontWeight: 700, color: '#1e3a5f', lineHeight: 1 }}>{timeStr}</div>
+        <div style={{ fontSize: '4rem', fontWeight: 700, color: '#1B3A6B', lineHeight: 1 }}>{timeStr}</div>
         {device?.label && (
           <div style={{ fontSize: '0.9rem', color: '#9ca3af', marginTop: 8 }}>{device.label}</div>
         )}
@@ -142,9 +142,9 @@ export default function DevicePage() {
       {/* Main action buttons */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 20, width: '100%', maxWidth: 560, marginBottom: 32 }}>
         {[
-          { emoji: '🗓', label: 'My Schedule', sublabel: 'Today\'s activities', color: '#10b981', href: '/dashboard/calendar' },
+          { emoji: '🗓', label: 'My Schedule', sublabel: 'Today\'s activities', color: '#1A7A6A', href: '/dashboard/calendar' },
           { emoji: '💊', label: 'Medications', sublabel: 'Reminders & tracking', color: '#f59e0b', href: '/dashboard/health' },
-          { emoji: '👥', label: 'My Buddy', sublabel: 'Connect with your buddy', color: '#3b82f6', href: '/dashboard/buddy' },
+          { emoji: '👥', label: 'My Buddy', sublabel: 'Connect with your buddy', color: '#1B3A6B', href: '/dashboard/buddy' },
           { emoji: '🆘', label: 'Need Help', sublabel: 'Contact navigator', color: '#ef4444', href: '/dashboard/help' },
         ].map((btn) => (
           <a

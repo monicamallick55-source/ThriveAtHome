@@ -25,11 +25,11 @@ interface Props {
 }
 
 const TYPE_META: Record<string, { label: string; icon: string; bg: string; text: string }> = {
-  article:      { label: 'Article',      icon: '📰', bg: 'bg-blue-100',   text: 'text-blue-700' },
+  article:      { label: 'Article',      icon: '📰', bg: 'bg-[#E9EEF6]',   text: 'text-[#122848]' },
   video:        { label: 'Video',        icon: '🎬', bg: 'bg-[#E8F5F4]', text: 'text-[#1B3A6B]' },
   recipe:       { label: 'Recipe',       icon: '🍽️', bg: 'bg-amber-100',  text: 'text-amber-700' },
   spotlight:    { label: 'Spotlight',    icon: '✨', bg: 'bg-yellow-100', text: 'text-yellow-700' },
-  announcement: { label: 'Announcement', icon: '📢', bg: 'bg-green-100',  text: 'text-green-700' },
+  announcement: { label: 'Announcement', icon: '📢', bg: 'bg-[#E8F5F4]',  text: 'text-[#13665A]' },
   event_recap:  { label: 'Event Recap',  icon: '🎉', bg: 'bg-rose-100',   text: 'text-rose-700' },
 }
 

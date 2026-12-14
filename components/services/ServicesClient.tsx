@@ -245,15 +245,15 @@ function BookingDetailPanel({ booking }: { booking: ServiceBooking }) {
         </div>
       )}
       {booking.status === 'confirmed' && !d.assigned_volunteer && !d.assigned_provider && (
-        <div style={{ marginBottom: '14px', backgroundColor: '#eff6ff', borderRadius: 'var(--radius-md)', padding: '10px 14px' }}>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#1e40af', margin: 0 }}>
+        <div style={{ marginBottom: '14px', backgroundColor: '#E9EEF6', borderRadius: 'var(--radius-md)', padding: '10px 14px' }}>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#122848', margin: 0 }}>
             {statusEntry?.description ?? 'Confirmed — your navigator will reach out with full details.'}
           </p>
         </div>
       )}
       {d.assigned_volunteer && (
-        <div style={{ marginBottom: '14px', backgroundColor: '#f0fdf4', borderRadius: 'var(--radius-md)', padding: '10px 14px' }}>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#065f46', margin: 0, fontWeight: 500 }}>
+        <div style={{ marginBottom: '14px', backgroundColor: '#E8F5F4', borderRadius: 'var(--radius-md)', padding: '10px 14px' }}>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A', margin: 0, fontWeight: 500 }}>
             👤 {d.assigned_volunteer} has been assigned to help you.
           </p>
         </div>
@@ -475,7 +475,7 @@ function BookingCard({ booking, onCancelled }: { booking: ServiceBooking; onCanc
       {expanded && booking.service_type === 'companion' && booking.status === 'completed' && (
         <div style={{ borderTop: '1px solid var(--color-warm-grey)', padding: '16px 24px', backgroundColor: '#fafaf8' }}>
           {ratingSubmitted ? (
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: '#065f46', fontWeight: 500, margin: 0 }}>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: '#13665A', fontWeight: 500, margin: 0 }}>
               ✓ Thank you for your feedback — it helps us match the best companions.
             </p>
           ) : (
@@ -712,7 +712,7 @@ function MealsForm({ onSuccess }: { onSuccess: (b: ServiceBooking) => void }) {
           Generate suggested grocery list
         </button>
         {groceryList && (
-          <pre style={{ marginTop: '10px', backgroundColor: '#f0fdf4', border: '1px solid #86efac', borderRadius: 'var(--radius-md)', padding: '12px 14px', fontFamily: 'var(--font-body)', fontSize: '13px', color: '#1a4d3a', lineHeight: 1.65, whiteSpace: 'pre-wrap', margin: '10px 0 0' }}>
+          <pre style={{ marginTop: '10px', backgroundColor: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: 'var(--radius-md)', padding: '12px 14px', fontFamily: 'var(--font-body)', fontSize: '13px', color: '#1a4d3a', lineHeight: 1.65, whiteSpace: 'pre-wrap', margin: '10px 0 0' }}>
             {groceryList}
           </pre>
         )}
@@ -830,18 +830,18 @@ function TechHelpForm({ onSuccess }: { onSuccess: (b: ServiceBooking) => void })
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       {/* Tech helpline banner */}
-      <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #86efac', borderRadius: 'var(--radius-lg)', padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
+      <div style={{ backgroundColor: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: 'var(--radius-lg)', padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
         <div>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 600, color: '#065f46', margin: '0 0 2px' }}>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 600, color: '#13665A', margin: '0 0 2px' }}>
             📞 Need help right now?
           </p>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#047857', margin: 0 }}>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A', margin: 0 }}>
             Call our Tech Helpline: <strong>(555) 987-6543</strong> — Mon–Fri 9am–5pm
           </p>
         </div>
         <a
           href="/dashboard/tech-tutorials"
-          style={{ fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600, color: '#2b9348', textDecoration: 'none', whiteSpace: 'nowrap', padding: '8px 16px', backgroundColor: 'white', border: '1.5px solid #86efac', borderRadius: 'var(--radius-md)' }}
+          style={{ fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600, color: '#2b9348', textDecoration: 'none', whiteSpace: 'nowrap', padding: '8px 16px', backgroundColor: 'white', border: '1.5px solid #BFE3DE', borderRadius: 'var(--radius-md)' }}
         >
           📚 Video tutorials →
         </a>
@@ -1049,7 +1049,7 @@ function TravelAssistanceForm({ onSuccess }: { onSuccess: (b: ServiceBooking) =>
 
   return (
     <div>
-      <div style={{ backgroundColor: '#e0f2fe', borderRadius: 'var(--radius-md)', padding: '14px 16px', marginBottom: '20px' }}>
+      <div style={{ backgroundColor: '#E9EEF6', borderRadius: 'var(--radius-md)', padding: '14px 16px', marginBottom: '20px' }}>
         <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: '#075985', margin: 0, lineHeight: 1.65 }}>
           <strong>Your navigator coordinates travel.</strong> For bookings, they connect you with a vetted travel agent or help your family book directly. Travel companion requests are matched with volunteers or paid companions willing to travel.
         </p>
@@ -1063,8 +1063,8 @@ function TravelAssistanceForm({ onSuccess }: { onSuccess: (b: ServiceBooking) =>
           </select>
         </div>
         {isTravelCompanion && (
-          <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #86efac', borderRadius: 'var(--radius-md)', padding: '12px 14px' }}>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#065f46', margin: 0, lineHeight: 1.6 }}>
+          <div style={{ backgroundColor: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: 'var(--radius-md)', padding: '12px 14px' }}>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A', margin: 0, lineHeight: 1.6 }}>
               We will match you with a volunteer or paid companion willing to travel. Your navigator will confirm availability before finalising.
             </p>
           </div>
@@ -1176,15 +1176,15 @@ function RoadsideForm({ onSuccess }: { onSuccess: (b: ServiceBooking) => void })
     <div>
       {/* Pre-fill banners — emergency roadside only */}
       {!isCarRepair && aaaPrefill && (
-        <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #86efac', borderRadius: 'var(--radius-md)', padding: '12px 14px', marginBottom: '12px' }}>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#065f46', margin: 0, lineHeight: 1.6 }}>
+        <div style={{ backgroundColor: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: 'var(--radius-md)', padding: '12px 14px', marginBottom: '12px' }}>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A', margin: 0, lineHeight: 1.6 }}>
             🛣️ <strong>AAA membership on file:</strong> {aaaPrefill} — your navigator will use this.
           </p>
         </div>
       )}
       {!isCarRepair && insurancePrefill && (
-        <div style={{ backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 'var(--radius-md)', padding: '12px 14px', marginBottom: '12px' }}>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#1e40af', margin: 0, lineHeight: 1.6 }}>
+        <div style={{ backgroundColor: '#E9EEF6', border: '1px solid #C9D6E8', borderRadius: 'var(--radius-md)', padding: '12px 14px', marginBottom: '12px' }}>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#122848', margin: 0, lineHeight: 1.6 }}>
             🚗 <strong>Car insurance on file:</strong> {insurancePrefill} — may include roadside coverage.
           </p>
         </div>
@@ -1403,7 +1403,7 @@ function CompanionCard({ companion, onBooked }: { companion: Companion; onBooked
             </span>
           ))}
           {companion.languages.filter(l => l !== 'english').map(lang => (
-            <span key={lang} style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 500, color: '#1d4ed8', backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '20px', padding: '3px 10px' }}>
+            <span key={lang} style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 500, color: '#1B3A6B', backgroundColor: '#E9EEF6', border: '1px solid #C9D6E8', borderRadius: '20px', padding: '3px 10px' }}>
               {lang.charAt(0).toUpperCase() + lang.slice(1)} speaker
             </span>
           ))}
@@ -1584,7 +1584,7 @@ export default function ServicesClient({ initialBookings }: Props) {
       <main style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 24px' }}>
         {/* Success banner */}
         {successMessage && (
-          <div role="status" style={{ backgroundColor: '#d1fae5', border: '1.5px solid #43aa8b', borderRadius: 'var(--radius-xl)', padding: '16px 20px', marginTop: '32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
+          <div role="status" style={{ backgroundColor: '#E8F5F4', border: '1.5px solid #43aa8b', borderRadius: 'var(--radius-xl)', padding: '16px 20px', marginTop: '32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: '#1a4d3a', margin: 0, fontWeight: 500 }}>✓ {successMessage}</p>
             <button onClick={() => setSuccessMessage(null)} aria-label="Dismiss" style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '20px', color: '#1a4d3a', padding: '4px', lineHeight: 1, flexShrink: 0 }}>×</button>
           </div>

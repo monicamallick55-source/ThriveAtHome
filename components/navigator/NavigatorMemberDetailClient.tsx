@@ -66,7 +66,7 @@ function formatDate(iso: string): string {
 function statusBadge(status: string) {
   const map: Record<string, string> = {
     pending: 'bg-amber-100 text-amber-700',
-    accepted: 'bg-green-100 text-green-700',
+    accepted: 'bg-[#E8F5F4] text-[#13665A]',
     declined: 'bg-red-100 text-red-700',
     blocked: 'bg-gray-200 text-gray-600',
   }
@@ -76,7 +76,7 @@ function statusBadge(status: string) {
 function riskBadge(risk: string | null) {
   if (!risk) return null
   const map: Record<string, string> = {
-    low: 'bg-green-100 text-green-700',
+    low: 'bg-[#E8F5F4] text-[#13665A]',
     medium: 'bg-amber-100 text-amber-700',
     high: 'bg-red-100 text-red-700',
     critical: 'bg-red-200 text-red-800 font-bold',
@@ -155,7 +155,7 @@ export default function NavigatorMemberDetailClient({ member, introductions }: P
           <dd className="text-gray-700 capitalize">{member.subscription_tier ?? '—'}</dd>
 
           <dt className="text-gray-400 font-medium">Aria calls</dt>
-          <dd className={member.aria_call_opted_in ? 'text-green-600' : 'text-gray-400'}>
+          <dd className={member.aria_call_opted_in ? 'text-[#1A7A6A]' : 'text-gray-400'}>
             {member.aria_call_opted_in ? 'Opted in' : 'Not opted in'}
           </dd>
 
@@ -250,10 +250,10 @@ export default function NavigatorMemberDetailClient({ member, introductions }: P
                   {/* Dual-accept progress */}
                   {intro.status === 'pending' && (
                     <div className="flex gap-4 pl-12 text-[15px]">
-                      <span className={memberAccepted ? 'text-green-600' : 'text-gray-400'}>
+                      <span className={memberAccepted ? 'text-[#1A7A6A]' : 'text-gray-400'}>
                         {memberAccepted ? '✓' : '○'} {memberName.split(' ')[0]}
                       </span>
-                      <span className={otherAccepted ? 'text-green-600' : 'text-gray-400'}>
+                      <span className={otherAccepted ? 'text-[#1A7A6A]' : 'text-gray-400'}>
                         {otherAccepted ? '✓' : '○'} {displayName(otherParty).split(' ')[0]}
                       </span>
                     </div>

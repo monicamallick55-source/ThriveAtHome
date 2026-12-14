@@ -87,13 +87,13 @@ export default function RetiredProfessionalCard({ professional, memberId, onRefe
           <div style={{ fontSize: 11, color: '#9ca3af', marginTop: 1 }}>Available via {specialty.hub}</div>
         </div>
         {sent ? (
-          <span style={{ fontSize: 12, color: '#059669', fontWeight: 700 }}>✅ Referral sent</span>
+          <span style={{ fontSize: 12, color: '#1A7A6A', fontWeight: 700 }}>✅ Referral sent</span>
         ) : (
           <button
             onClick={() => setShowReferral(!showReferral)}
             style={{
-              padding: '6px 12px', background: '#f0fdf4', color: '#166534',
-              border: '1px solid #bbf7d0', borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: 'pointer',
+              padding: '6px 12px', background: '#E8F5F4', color: '#13665A',
+              border: '1px solid #BFE3DE', borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: 'pointer',
             }}
           >Refer member</button>
         )}
@@ -119,7 +119,7 @@ export default function RetiredProfessionalCard({ professional, memberId, onRefe
             <button
               onClick={handleReferral} disabled={!referralNote.trim() || submitting}
               style={{
-                padding: '6px 12px', background: '#166534', color: '#fff',
+                padding: '6px 12px', background: '#13665A', color: '#fff',
                 border: 'none', borderRadius: 6, fontSize: 12, fontWeight: 600,
                 cursor: submitting ? 'not-allowed' : 'pointer', opacity: submitting ? 0.6 : 1,
               }}

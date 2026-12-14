@@ -262,8 +262,8 @@ export function SignupForm({ referralCode }: { referralCode?: string }) {
           </p>
 
           {referralCode && (
-            <div style={{ backgroundColor: '#F0FDF4', border: '1px solid #86EFAC', borderRadius: '10px', padding: '12px 16px', marginBottom: '20px' }}>
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#065F46', margin: 0 }}>
+            <div style={{ backgroundColor: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: '10px', padding: '12px 16px', marginBottom: '20px' }}>
+              <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A', margin: 0 }}>
                 ✓ Referred by your care agency
               </p>
             </div>

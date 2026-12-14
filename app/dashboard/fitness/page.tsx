@@ -6,10 +6,10 @@ export const metadata = {
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
-  balance: 'bg-blue-50 border-blue-200 text-blue-800',
+  balance: 'bg-[#E9EEF6] border-[#C9D6E8] text-[#122848]',
   strength: 'bg-orange-50 border-orange-200 text-orange-800',
   cardio: 'bg-red-50 border-red-200 text-red-800',
-  flexibility: 'bg-green-50 border-green-200 text-green-800',
+  flexibility: 'bg-[#E8F5F4] border-[#BFE3DE] text-[#13665A]',
 }
 
 const CATEGORY_ICONS: Record<string, string> = {
@@ -30,15 +30,15 @@ export default function FitnessPage() {
       </div>
 
       {/* PT Referral Banner */}
-      <div className="bg-teal-50 border border-teal-200 rounded-xl p-5 mb-8 flex items-start gap-4">
+      <div className="bg-[#E8F5F4] border border-[#BFE3DE] rounded-xl p-5 mb-8 flex items-start gap-4">
         <span className="text-2xl">🏥</span>
         <div className="flex-1">
-          <h2 className="font-semibold text-teal-900 mb-1">Want a physical therapist evaluation?</h2>
-          <p className="text-sm text-teal-800">Our Care Navigators can connect you with a licensed PT for a personalized plan.</p>
+          <h2 className="font-semibold text-[#13665A] mb-1">Want a physical therapist evaluation?</h2>
+          <p className="text-sm text-[#13665A]">Our Care Navigators can connect you with a licensed PT for a personalized plan.</p>
         </div>
         <a
           href="/dashboard"
-          className="shrink-0 bg-teal-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-teal-700 transition-colors"
+          className="shrink-0 bg-[#1A7A6A] text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-[#13665A] transition-colors"
         >
           Request PT Referral
         </a>
@@ -81,13 +81,13 @@ export default function FitnessPage() {
             <ol className="space-y-1">
               {ex.instructions.map((step, i) => (
                 <li key={i} className="text-sm text-gray-700 flex gap-2">
-                  <span className="text-teal-600 font-medium shrink-0">{i + 1}.</span>
+                  <span className="text-[#1A7A6A] font-medium shrink-0">{i + 1}.</span>
                   {step}
                 </li>
               ))}
             </ol>
             <div className="mt-4 pt-3 border-t border-gray-100">
-              <button className="text-sm font-medium text-teal-600 hover:text-teal-800 transition-colors">
+              <button className="text-sm font-medium text-[#1A7A6A] hover:text-[#13665A] transition-colors">
                 + Log this exercise
               </button>
             </div>
@@ -101,7 +101,7 @@ export default function FitnessPage() {
         <p className="text-sm text-gray-600 mb-4">Log your workouts to build healthy habits and share progress with your care team.</p>
         <a
           href="/dashboard"
-          className="inline-block bg-teal-600 text-white text-sm font-medium px-6 py-2 rounded-lg hover:bg-teal-700 transition-colors"
+          className="inline-block bg-[#1A7A6A] text-white text-sm font-medium px-6 py-2 rounded-lg hover:bg-[#13665A] transition-colors"
         >
           View My Fitness Log
         </a>

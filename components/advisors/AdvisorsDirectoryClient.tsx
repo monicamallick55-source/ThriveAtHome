@@ -247,7 +247,7 @@ export default function AdvisorsDirectoryClient({ initialAdvisors, initialConnec
                 {a.thrive_verified && <Tag color="#2b9348">✓ Verified</Tag>}
                 {a.listing_tier !== 'standard' && <Tag color="#9d4edd">{a.listing_tier === 'premier' ? 'Premier' : 'Featured'}</Tag>}
                 {a.offers_free_consult && <Tag color="#4361ee">Free first consult</Tag>}
-                {a.sliding_scale && <Tag color="#0369a1">Sliding scale</Tag>}
+                {a.sliding_scale && <Tag color="#1B3A6B">Sliding scale</Tag>}
               </div>
               {a.bio && (
                 <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'var(--color-text-secondary)', margin: '2px 0' }}>{a.bio}</p>

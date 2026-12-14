@@ -89,7 +89,7 @@ export default async function BuddyPage() {
                 <p className="text-xs font-semibold text-gray-500 uppercase mb-1">Shared Interests</p>
                 <div className="flex flex-wrap gap-2">
                   {volunteer.interests.map((i: string) => (
-                    <span key={i} className="bg-[#f0fdf4] text-[#166534] text-xs px-2 py-1 rounded-full">{i}</span>
+                    <span key={i} className="bg-[#E8F5F4] text-[#13665A] text-xs px-2 py-1 rounded-full">{i}</span>
                   ))}
                 </div>
               </div>

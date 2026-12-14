@@ -4,7 +4,7 @@ import Link from 'next/link'
 export default function TechHelpPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
-      <Link href="/dashboard/services" className="text-sm text-blue-600 hover:underline mb-6 inline-block">
+      <Link href="/dashboard/services" className="text-sm text-[#1B3A6B] hover:underline mb-6 inline-block">
         ← Back to Services
       </Link>
       <ServiceBookingForm

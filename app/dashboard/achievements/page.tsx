@@ -15,7 +15,7 @@ export default function AchievementsPage() {
             <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>{a.icon}</div>
             <h2 style={{ fontSize: '1rem', fontWeight: 600 }}>{a.title}</h2>
             <p style={{ fontSize: '0.8rem', color: '#64748b' }}>{a.desc}</p>
-            {a.earned && <span style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 600 }}>✓ Earned</span>}
+            {a.earned && <span style={{ fontSize: '0.75rem', color: '#1A7A6A', fontWeight: 600 }}>✓ Earned</span>}
           </div>
         ))}
       </div>

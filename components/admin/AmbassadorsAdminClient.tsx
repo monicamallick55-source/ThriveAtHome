@@ -52,7 +52,7 @@ export function AmbassadorsAdminClient({ ambassadors: initial }: Props) {
 
   const statusBadge = (status: string) => {
     const colors: Record<string, { bg: string; color: string }> = {
-      active: { bg: '#D1FAE5', color: '#065F46' },
+      active: { bg: '#E8F5F4', color: '#13665A' },
       paused: { bg: '#FEF3C7', color: '#92400E' },
       ended: { bg: '#F3F4F6', color: '#6B7280' },
     }
@@ -149,7 +149,7 @@ export function AmbassadorsAdminClient({ ambassadors: initial }: Props) {
             </button>
 
             {nomResult && (
-              <p style={{ color: nomResult.startsWith('Error') ? '#DC2626' : '#065F46', fontFamily: 'var(--font-body)', fontSize: '14px', margin: 0 }}>
+              <p style={{ color: nomResult.startsWith('Error') ? '#DC2626' : '#13665A', fontFamily: 'var(--font-body)', fontSize: '14px', margin: 0 }}>
                 {nomResult}
               </p>
             )}

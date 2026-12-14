@@ -62,17 +62,17 @@ export function NeighborVolunteersClient() {
         {/* Search neighbors in my zip code */}
         <div
           style={{
-            backgroundColor: '#F0FDF4',
-            border: '1.5px solid #BBF7D0',
+            backgroundColor: '#E8F5F4',
+            border: '1.5px solid #BFE3DE',
             borderRadius: '12px',
             padding: '24px',
             marginBottom: '32px',
           }}
         >
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 500, color: '#166534', margin: '0 0 8px' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 500, color: '#13665A', margin: '0 0 8px' }}>
             Are there neighbors volunteering near you?
           </h2>
-          <p style={{ color: '#15803D', fontFamily: 'var(--font-body)', fontSize: '15px', margin: '0 0 16px' }}>
+          <p style={{ color: '#13665A', fontFamily: 'var(--font-body)', fontSize: '15px', margin: '0 0 16px' }}>
             Enter your zip code to see available neighbor volunteers in your area.
           </p>
           <form onSubmit={handleSearch} style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
@@ -85,7 +85,7 @@ export function NeighborVolunteersClient() {
               style={{
                 height: '48px',
                 width: '200px',
-                border: '1.5px solid #BBF7D0',
+                border: '1.5px solid #BFE3DE',
                 borderRadius: '8px',
                 padding: '0 14px',
                 fontSize: '16px',
@@ -99,7 +99,7 @@ export function NeighborVolunteersClient() {
               style={{
                 height: '48px',
                 padding: '0 24px',
-                backgroundColor: '#16A34A',
+                backgroundColor: '#1A7A6A',
                 color: 'white',
                 border: 'none',
                 borderRadius: '8px',
@@ -114,7 +114,7 @@ export function NeighborVolunteersClient() {
           </form>
 
           {searched && (
-            <div style={{ marginTop: '16px', padding: '14px 18px', backgroundColor: 'white', borderRadius: '8px', fontFamily: 'var(--font-body)', color: '#166534', fontSize: '14px' }}>
+            <div style={{ marginTop: '16px', padding: '14px 18px', backgroundColor: 'white', borderRadius: '8px', fontFamily: 'var(--font-body)', color: '#13665A', fontSize: '14px' }}>
               {zipCode
                 ? `We'll show available neighbor volunteers near ${zipCode} once our navigator sets up local matching. In the meantime, sign up to volunteer yourself!`
                 : 'Please enter a zip code to search.'}
@@ -131,7 +131,7 @@ export function NeighborVolunteersClient() {
             href="/volunteer/apply?track=neighbor"
             style={{
               display: 'inline-block',
-              backgroundColor: '#16A34A',
+              backgroundColor: '#1A7A6A',
               color: 'white',
               padding: '14px 32px',
               borderRadius: '8px',

@@ -55,10 +55,10 @@ export function NationalResources() {
           placeholder="Enter zip code"
           value={zip}
           onChange={e => setZip(e.target.value.replace(/\D/g, ''))}
-          className="border border-gray-300 rounded-lg px-3 py-2 text-sm w-36 focus:outline-none focus:border-teal-400"
+          className="border border-gray-300 rounded-lg px-3 py-2 text-sm w-36 focus:outline-none focus:border-[#2A9D8F]"
         />
         {zip.length === 5 && (
-          <span className="text-teal-600 text-sm self-center">✓ Links updated</span>
+          <span className="text-[#1A7A6A] text-sm self-center">✓ Links updated</span>
         )}
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
@@ -68,13 +68,13 @@ export function NationalResources() {
             href={r.getUrl(zip)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-start gap-2 p-3 bg-white rounded-lg border border-gray-200 hover:border-teal-300 transition-colors"
+            className="flex items-start gap-2 p-3 bg-white rounded-lg border border-gray-200 hover:border-[#2A9D8F] transition-colors"
           >
             <div>
-              <p className="font-medium text-teal-700">{r.name}</p>
+              <p className="font-medium text-[#13665A]">{r.name}</p>
               <p className="text-gray-500 text-xs">{r.desc}</p>
               {zip.length === 5 && r.getUrl(zip) !== r.getUrl('') && (
-                <p className="text-teal-500 text-xs mt-0.5">Searching near {zip} →</p>
+                <p className="text-[#1A7A6A] text-xs mt-0.5">Searching near {zip} →</p>
               )}
             </div>
           </a>

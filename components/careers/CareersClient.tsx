@@ -13,10 +13,10 @@ const WORK_TYPE_LABELS: Record<WorkType, string> = {
 }
 
 const WORK_TYPE_COLORS: Record<WorkType, string> = {
-  full_time: 'bg-blue-100 text-blue-700',
-  part_time: 'bg-teal-100 text-teal-700',
+  full_time: 'bg-[#E9EEF6] text-[#122848]',
+  part_time: 'bg-[#E8F5F4] text-[#13665A]',
   contract: 'bg-[#E8F5F4] text-[#1B3A6B]',
-  volunteer: 'bg-green-100 text-green-700',
+  volunteer: 'bg-[#E8F5F4] text-[#13665A]',
   consulting: 'bg-orange-100 text-orange-700',
   flexible: 'bg-gray-100 text-gray-600',
 }
@@ -55,9 +55,9 @@ function TagInput({ value, onChange, placeholder }: { value: string[]; onChange:
   return (
     <div className="flex flex-wrap gap-1.5 border border-gray-300 rounded-lg px-2 py-1.5 min-h-[40px]">
       {value.map(tag => (
-        <span key={tag} className="flex items-center gap-1 bg-teal-100 text-teal-800 text-xs px-2 py-0.5 rounded-full">
+        <span key={tag} className="flex items-center gap-1 bg-[#E8F5F4] text-[#13665A] text-xs px-2 py-0.5 rounded-full">
           {tag}
-          <button onClick={() => onChange(value.filter(v => v !== tag))} className="text-teal-500 hover:text-teal-700">×</button>
+          <button onClick={() => onChange(value.filter(v => v !== tag))} className="text-[#1A7A6A] hover:text-[#13665A]">×</button>
         </span>
       ))}
       <input
@@ -157,7 +157,7 @@ export default function CareersClient({ profile: initialProfile, opportunities, 
           <p className="text-sm text-gray-500 mt-0.5">Meaningful work, flexible opportunities, purpose-driven roles</p>
         </div>
         {profile && (
-          <span className="text-xs px-2.5 py-1 bg-green-100 text-green-700 rounded-full font-medium">Profile active</span>
+          <span className="text-xs px-2.5 py-1 bg-[#E8F5F4] text-[#13665A] rounded-full font-medium">Profile active</span>
         )}
       </div>
 
@@ -176,10 +176,10 @@ export default function CareersClient({ profile: initialProfile, opportunities, 
       {tab === 'board' && (
         <div className="space-y-4">
           {!profile && (
-            <div className="border border-teal-200 bg-teal-50 rounded-xl p-4 text-sm text-teal-800">
+            <div className="border border-[#BFE3DE] bg-[#E8F5F4] rounded-xl p-4 text-sm text-[#13665A]">
               <p className="font-medium mb-1">Create your career profile first</p>
               <p>Set up your profile so we can match you with the best opportunities and send you a weekly digest.</p>
-              <button onClick={() => setTab('profile')} className="mt-2 text-xs font-semibold text-teal-700 underline">
+              <button onClick={() => setTab('profile')} className="mt-2 text-xs font-semibold text-[#13665A] underline">
                 Set up profile →
               </button>
             </div>
@@ -250,7 +250,7 @@ export default function CareersClient({ profile: initialProfile, opportunities, 
                     />
                     <div className="flex gap-2">
                       <button onClick={() => expressInterest(opp.id)} disabled={saving}
-                        className="flex-1 py-2 bg-teal-600 text-white text-sm rounded-lg font-medium disabled:opacity-50">
+                        className="flex-1 py-2 bg-[#1A7A6A] text-white text-sm rounded-lg font-medium disabled:opacity-50">
                         {saving ? 'Sending…' : 'Confirm interest'}
                       </button>
                       <button onClick={() => { setApplyingTo(null); setApplyNote('') }}
@@ -260,12 +260,12 @@ export default function CareersClient({ profile: initialProfile, opportunities, 
                     </div>
                   </div>
                 ) : already ? (
-                  <span className="inline-flex items-center gap-1 text-xs text-green-600 font-medium">
+                  <span className="inline-flex items-center gap-1 text-xs text-[#1A7A6A] font-medium">
                     ✓ You expressed interest
                   </span>
                 ) : (
                   <button onClick={() => setApplyingTo(opp.id)}
-                    className="text-sm font-medium text-teal-600 hover:text-teal-700">
+                    className="text-sm font-medium text-[#1A7A6A] hover:text-[#13665A]">
                     Express interest →
                   </button>
                 )}
@@ -325,7 +325,7 @@ export default function CareersClient({ profile: initialProfile, opportunities, 
               {WORK_TYPES.map(wt => (
                 <button key={wt} type="button" onClick={() => toggleWorkType(wt)}
                   className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors
-                    ${form.work_types.includes(wt) ? 'bg-teal-600 text-white border-teal-600' : 'border-gray-300 text-gray-600'}`}>
+                    ${form.work_types.includes(wt) ? 'bg-[#1A7A6A] text-white border-[#1A7A6A]' : 'border-gray-300 text-gray-600'}`}>
                   {WORK_TYPE_LABELS[wt]}
                 </button>
               ))}
@@ -336,13 +336,13 @@ export default function CareersClient({ profile: initialProfile, opportunities, 
             <label className="flex items-center gap-2 cursor-pointer">
               <input type="checkbox" checked={form.remote_ok}
                 onChange={e => setForm(f => ({ ...f, remote_ok: e.target.checked }))}
-                className="h-4 w-4 rounded border-gray-300 text-teal-600" />
+                className="h-4 w-4 rounded border-gray-300 text-[#1A7A6A]" />
               <span className="text-sm text-gray-700">Open to remote</span>
             </label>
             <label className="flex items-center gap-2 cursor-pointer">
               <input type="checkbox" checked={form.in_person_ok}
                 onChange={e => setForm(f => ({ ...f, in_person_ok: e.target.checked }))}
-                className="h-4 w-4 rounded border-gray-300 text-teal-600" />
+                className="h-4 w-4 rounded border-gray-300 text-[#1A7A6A]" />
               <span className="text-sm text-gray-700">Open to in-person</span>
             </label>
           </div>
@@ -365,14 +365,14 @@ export default function CareersClient({ profile: initialProfile, opportunities, 
           <label className="flex items-center gap-3 cursor-pointer">
             <input type="checkbox" checked={form.digest_opted_in}
               onChange={e => setForm(f => ({ ...f, digest_opted_in: e.target.checked }))}
-              className="h-4 w-4 rounded border-gray-300 text-teal-600" />
+              className="h-4 w-4 rounded border-gray-300 text-[#1A7A6A]" />
             <span className="text-sm text-gray-700">Send me a weekly digest of matching opportunities</span>
           </label>
 
-          {msg && <p className={`text-sm rounded-lg p-3 ${msg.includes('saved') ? 'text-green-700 bg-green-50' : 'text-red-600 bg-red-50'}`}>{msg}</p>}
+          {msg && <p className={`text-sm rounded-lg p-3 ${msg.includes('saved') ? 'text-[#13665A] bg-[#E8F5F4]' : 'text-red-600 bg-red-50'}`}>{msg}</p>}
 
           <button type="submit" disabled={saving}
-            className="w-full py-3 bg-teal-600 text-white rounded-xl font-semibold text-sm disabled:opacity-50">
+            className="w-full py-3 bg-[#1A7A6A] text-white rounded-xl font-semibold text-sm disabled:opacity-50">
             {saving ? 'Saving…' : profile ? 'Update profile' : 'Create profile'}
           </button>
         </form>

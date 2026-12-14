@@ -13,7 +13,7 @@ const PHONE = {
 type AgentLine = { name: string; label: string; phone: string; color: string; hours: string; emoji: string }
 const AGENTS_BY_VARIANT: Record<SupportVariant, AgentLine[]> = {
   member: [
-    { name: 'Rosa', label: 'Care Line', phone: PHONE.rosa, color: '#10b981', hours: 'Mon–Fri 8am–8pm', emoji: '🌿' },
+    { name: 'Rosa', label: 'Care Line', phone: PHONE.rosa, color: '#1A7A6A', hours: 'Mon–Fri 8am–8pm', emoji: '🌿' },
     { name: 'Quinn', label: '24/7 Concierge', phone: PHONE.quinn, color: '#1A7A6A', hours: 'Always open', emoji: '✨' },
     { name: 'Hope', label: 'Crisis Support', phone: PHONE.hope, color: '#ef4444', hours: 'Always open', emoji: '🤝' },
   ],
@@ -24,11 +24,11 @@ const AGENTS_BY_VARIANT: Record<SupportVariant, AgentLine[]> = {
   ],
   b2b: [
     { name: 'Jordan', label: 'Partner Support', phone: PHONE.jordan, color: '#1A7A6A', hours: 'Mon–Fri 8am–6pm PT', emoji: '💼' },
-    { name: 'Quinn', label: '24/7 Concierge', phone: PHONE.quinn, color: '#10b981', hours: 'Always open', emoji: '✨' },
+    { name: 'Quinn', label: '24/7 Concierge', phone: PHONE.quinn, color: '#1A7A6A', hours: 'Always open', emoji: '✨' },
   ],
   navigator: [
     { name: 'Nova', label: 'Navigator Assist', phone: PHONE.nova, color: '#1A7A6A', hours: 'Mon–Fri 8am–6pm', emoji: '🔭' },
-    { name: 'Quinn', label: '24/7 Concierge', phone: PHONE.quinn, color: '#10b981', hours: 'Always open', emoji: '✨' },
+    { name: 'Quinn', label: '24/7 Concierge', phone: PHONE.quinn, color: '#1A7A6A', hours: 'Always open', emoji: '✨' },
   ],
   volunteer: [
     { name: 'Sam', label: 'Volunteer Support', phone: PHONE.sam, color: '#f59e0b', hours: 'Mon–Fri 9am–5pm', emoji: '🌟' },
@@ -48,7 +48,7 @@ export default function SupportWidget({ variant, orgName, compact = false }: Sup
   return (
     <div style={containerStyle}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-        <div style={{ width: 36, height: 36, borderRadius: '50%', background: isB2B ? '#E8F5F4' : '#ecfdf5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem' }}>
+        <div style={{ width: 36, height: 36, borderRadius: '50%', background: isB2B ? '#E8F5F4' : '#E8F5F4', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem' }}>
           {isB2B ? '💼' : '🤝'}
         </div>
         <div>

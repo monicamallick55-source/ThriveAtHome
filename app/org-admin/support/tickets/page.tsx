@@ -4,14 +4,14 @@ import Link from 'next/link'
 
 const STATUS_COLORS: Record<string, string> = {
   open: '#fef3c7',
-  in_progress: '#dbeafe',
-  resolved: '#dcfce7',
+  in_progress: '#E9EEF6',
+  resolved: '#E8F5F4',
   closed: '#f3f4f6',
 }
 const STATUS_TEXT: Record<string, string> = {
   open: '#92400e',
-  in_progress: '#1e40af',
-  resolved: '#16a34a',
+  in_progress: '#122848',
+  resolved: '#1A7A6A',
   closed: '#6b7280',
 }
 

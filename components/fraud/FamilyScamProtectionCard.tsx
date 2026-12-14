@@ -58,13 +58,13 @@ export default function FamilyScamProtectionCard({ memberId }: { memberId: strin
   if (done) {
     return (
       <div style={{
-        background: '#ecfdf5', border: '1px solid #6ee7b7', borderRadius: 10,
+        background: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: 10,
         padding: '16px 18px', display: 'flex', gap: 12, alignItems: 'flex-start',
       }}>
         <div style={{ fontSize: 24 }}>✅</div>
         <div>
-          <div style={{ fontWeight: 700, color: '#065f46' }}>Concern reported</div>
-          <div style={{ fontSize: 13, color: '#047857', marginTop: 2 }}>
+          <div style={{ fontWeight: 700, color: '#13665A' }}>Concern reported</div>
+          <div style={{ fontSize: 13, color: '#13665A', marginTop: 2 }}>
             A care navigator has been notified and will follow up with your loved one.
           </div>
         </div>
@@ -79,13 +79,13 @@ export default function FamilyScamProtectionCard({ memberId }: { memberId: strin
     }}>
       {/* Header */}
       <div style={{
-        background: 'linear-gradient(135deg, #1e40af 0%, #3b82f6 100%)',
+        background: 'linear-gradient(135deg, #122848 0%, #1B3A6B 100%)',
         padding: '14px 18px', display: 'flex', gap: 12, alignItems: 'center',
       }}>
         <div style={{ fontSize: 22 }}>🛡️</div>
         <div>
           <div style={{ color: '#fff', fontWeight: 700, fontSize: 15 }}>Scam Protection</div>
-          <div style={{ color: '#bfdbfe', fontSize: 12 }}>We monitor calls for fraud patterns automatically</div>
+          <div style={{ color: '#C9D6E8', fontSize: 12 }}>We monitor calls for fraud patterns automatically</div>
         </div>
       </div>
 
@@ -100,7 +100,7 @@ export default function FamilyScamProtectionCard({ memberId }: { memberId: strin
           <button
             onClick={() => setOpen(true)}
             style={{
-              padding: '9px 18px', background: '#1d4ed8', color: '#fff',
+              padding: '9px 18px', background: '#1B3A6B', color: '#fff',
               border: 'none', borderRadius: 7, fontSize: 13, fontWeight: 600,
               cursor: 'pointer', width: '100%',
             }}
@@ -158,9 +158,9 @@ export default function FamilyScamProtectionCard({ memberId }: { memberId: strin
                     key={v}
                     style={{
                       flex: 1, display: 'flex', alignItems: 'center', gap: 8,
-                      padding: '8px 12px', border: `2px solid ${severity === v ? '#1d4ed8' : '#e5e7eb'}`,
+                      padding: '8px 12px', border: `2px solid ${severity === v ? '#1B3A6B' : '#e5e7eb'}`,
                       borderRadius: 7, cursor: 'pointer', fontSize: 13,
-                      background: severity === v ? '#eff6ff' : '#fff',
+                      background: severity === v ? '#E9EEF6' : '#fff',
                     }}
                   >
                     <input
@@ -169,7 +169,7 @@ export default function FamilyScamProtectionCard({ memberId }: { memberId: strin
                       value={v}
                       checked={severity === v}
                       onChange={() => setSeverity(v)}
-                      style={{ accentColor: '#1d4ed8' }}
+                      style={{ accentColor: '#1B3A6B' }}
                     />
                     {v === 'concern' ? '🟡 Concerned' : '🔴 Urgent — act now'}
                   </label>
@@ -191,7 +191,7 @@ export default function FamilyScamProtectionCard({ memberId }: { memberId: strin
                 type="submit"
                 disabled={loading || !scamType}
                 style={{
-                  flex: 1, padding: '9px 0', background: severity === 'urgent' ? '#dc2626' : '#1d4ed8',
+                  flex: 1, padding: '9px 0', background: severity === 'urgent' ? '#dc2626' : '#1B3A6B',
                   color: '#fff', border: 'none', borderRadius: 7, fontSize: 13, fontWeight: 700,
                   cursor: loading ? 'wait' : 'pointer', opacity: !scamType ? 0.5 : 1,
                 }}

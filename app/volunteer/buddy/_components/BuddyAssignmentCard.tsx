@@ -25,7 +25,7 @@ export default function BuddyAssignmentCard({ assignment, volunteerId }: Props) 
             <div className="text-sm text-gray-500">{assignment.call_frequency === 'weekly' ? 'Weekly calls' : 'Bi-weekly calls'}{assignment.preferred_call_day && ` · ${assignment.preferred_call_day}s`}{assignment.preferred_call_time && ` at ${assignment.preferred_call_time}`}</div>
           </div>
         </div>
-        <span className={`px-2.5 py-1 text-xs font-medium rounded-full ${assignment.status === 'active' ? 'bg-green-100 text-green-700' : assignment.status === 'paused' ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-600'}`}>{assignment.status}</span>
+        <span className={`px-2.5 py-1 text-xs font-medium rounded-full ${assignment.status === 'active' ? 'bg-[#E8F5F4] text-[#13665A]' : assignment.status === 'paused' ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-600'}`}>{assignment.status}</span>
       </div>
       <div className="text-sm text-gray-500 mb-4">{lastCallDate ? `Last call: ${lastCallDate}` : 'No calls logged yet — say hello soon!'}{lastCall?.call_quality && <span className="ml-2">{'⭐'.repeat(lastCall.call_quality)}</span>}</div>
       {showBrief ? <div className="mb-4"><AriaBriefCard memberId={assignment.member_id} memberName={memberName} /></div> : <button onClick={() => setShowBrief(true)} className="mb-4 text-sm text-[#2A9D8F] hover:underline block">🌟 Get Aria brief before your call</button>}

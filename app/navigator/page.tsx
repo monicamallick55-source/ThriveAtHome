@@ -36,7 +36,7 @@ export default async function NavigatorPage() {
           </div>
         ))}
       </div>
-      <div style={{ background:'#f0fdf4', border:'1px solid #bbf7d0', borderRadius:12, padding:20 }}>
+      <div style={{ background:'#E8F5F4', border:'1px solid #BFE3DE', borderRadius:12, padding:20 }}>
         <h2 style={{ fontSize:16, fontWeight:600, marginBottom:8 }}>🏥 Home From Hospital</h2>
         <p style={{ fontSize:13, color:'#6b7280' }}>No pending home-from-hospital transitions.</p>
       </div>

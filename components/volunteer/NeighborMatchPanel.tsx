@@ -55,7 +55,7 @@ export default function NeighborMatchPanel({ memberId, memberZip, initialMatches
   const statusBadge = (status: string) => {
     const colors: Record<string, { bg: string; color: string }> = {
       pending: { bg: '#fef3c7', color: '#92400e' },
-      approved: { bg: '#dcfce7', color: '#166534' },
+      approved: { bg: '#E8F5F4', color: '#13665A' },
       declined: { bg: '#fee2e2', color: '#991b1b' },
       completed: { bg: '#f3f4f6', color: '#6b7280' },
     }
@@ -89,7 +89,7 @@ export default function NeighborMatchPanel({ memberId, memberZip, initialMatches
         >{submitting ? 'Creating…' : 'Request match'}</button>
       </div>
       {error && <p style={{ color: '#dc2626', fontSize: 13, marginBottom: 12 }}>{error}</p>}
-      {success && <p style={{ color: '#059669', fontSize: 13, marginBottom: 12 }}>{success}</p>}
+      {success && <p style={{ color: '#1A7A6A', fontSize: 13, marginBottom: 12 }}>{success}</p>}
 
       {/* Match list */}
       {matches.length === 0 && (
@@ -113,7 +113,7 @@ export default function NeighborMatchPanel({ memberId, memberZip, initialMatches
             <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
               <button
                 onClick={() => handleDecision(m.id, 'approved')}
-                style={{ padding: '6px 12px', background: '#059669', color: '#fff', border: 'none', borderRadius: 6, fontSize: 12, cursor: 'pointer' }}
+                style={{ padding: '6px 12px', background: '#1A7A6A', color: '#fff', border: 'none', borderRadius: 6, fontSize: 12, cursor: 'pointer' }}
               >✓ Approve</button>
               <button
                 onClick={() => handleDecision(m.id, 'declined', 'Not suitable')}

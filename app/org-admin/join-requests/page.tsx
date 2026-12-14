@@ -20,7 +20,7 @@ interface JoinRequest {
 function statusBadge(status: string) {
   const map: Record<string, { bg: string; color: string; label: string }> = {
     pending:  { bg: '#fff8e1', color: '#b45309', label: 'Pending' },
-    approved: { bg: '#e8f5e9', color: '#2d6a4f', label: 'Approved' },
+    approved: { bg: '#E8F5F4', color: '#13665A', label: 'Approved' },
     denied:   { bg: '#fce4ec', color: '#c62828', label: 'Denied' },
   }
   const s = map[status] || map.pending
@@ -92,7 +92,7 @@ function JoinRequestsContent() {
           <div style={{ fontSize: '36px', marginBottom: '12px' }}>🔒</div>
           <h2 style={{ fontSize: '18px', color: '#1a1a1a' }}>Organisation ID required</h2>
           <p style={{ color: '#666', fontSize: '14px' }}>Access this page via the org admin portal.</p>
-          <a href="/org-admin" style={{ color: '#2d6a4f', fontWeight: 600, fontSize: '14px' }}>
+          <a href="/org-admin" style={{ color: '#13665A', fontWeight: 600, fontSize: '14px' }}>
             ← Go to org admin portal
           </a>
         </div>
@@ -109,7 +109,7 @@ function JoinRequestsContent() {
   return (
     <div style={{ minHeight: '100vh', background: '#f7faf7' }}>
       {/* Header */}
-      <div style={{ background: '#2d6a4f', padding: '16px 24px' }}>
+      <div style={{ background: '#13665A', padding: '16px 24px' }}>
         <a href={`/org-admin?org_id=${orgId}`}
           style={{ color: '#a7d7b8', fontSize: '13px', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '8px' }}>
           <ArrowLeft size={14} /> Back to portal
@@ -135,10 +135,10 @@ function JoinRequestsContent() {
           {(['pending', 'all'] as const).map(f => (
             <button key={f} onClick={() => setFilter(f)}
               style={{ background: 'none', border: 'none',
-                borderBottom: filter === f ? '2px solid #2d6a4f' : '2px solid transparent',
+                borderBottom: filter === f ? '2px solid #13665A' : '2px solid transparent',
                 marginBottom: '-2px', padding: '8px 20px', fontSize: '14px',
                 fontWeight: filter === f ? 700 : 400,
-                color: filter === f ? '#2d6a4f' : '#888', cursor: 'pointer', textTransform: 'capitalize' }}>
+                color: filter === f ? '#13665A' : '#888', cursor: 'pointer', textTransform: 'capitalize' }}>
               {f === 'pending' ? `Pending (${pendingCount})` : 'All requests'}
             </button>
           ))}
@@ -146,11 +146,11 @@ function JoinRequestsContent() {
 
         {loading ? (
           <div style={{ textAlign: 'center', padding: '60px' }}>
-            <Loader2 size={28} color="#2d6a4f" style={{ animation: 'spin 1s linear infinite' }} />
+            <Loader2 size={28} color="#13665A" style={{ animation: 'spin 1s linear infinite' }} />
           </div>
         ) : displayed.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '60px', color: '#aaa' }}>
-            <Clock size={36} color="#c8e6c9" style={{ marginBottom: '12px' }} />
+            <Clock size={36} color="#BFE3DE" style={{ marginBottom: '12px' }} />
             <div style={{ fontWeight: 600, fontSize: '15px', marginBottom: '6px' }}>
               {filter === 'pending' ? 'No pending requests' : 'No join requests yet'}
             </div>
@@ -175,7 +175,7 @@ function JoinRequestsContent() {
                     {r.phone && <div style={{ fontSize: '13px', color: '#888' }}>{r.phone}</div>}
                     {r.message && (
                       <div style={{ marginTop: '10px', background: '#f9fbf9', borderRadius: '8px',
-                        padding: '10px 12px', fontSize: '13px', color: '#444', borderLeft: '3px solid #c8e6c9' }}>
+                        padding: '10px 12px', fontSize: '13px', color: '#444', borderLeft: '3px solid #BFE3DE' }}>
                         {r.message}
                       </div>
                     )}
@@ -199,7 +199,7 @@ function JoinRequestsContent() {
                       <button
                         onClick={() => decide(r.id, 'approve')}
                         disabled={actionLoading === r.id}
-                        style={{ background: '#2d6a4f', color: '#fff', border: 'none', borderRadius: '8px',
+                        style={{ background: '#13665A', color: '#fff', border: 'none', borderRadius: '8px',
                           padding: '8px 16px', fontSize: '13px', fontWeight: 600, cursor: 'pointer',
                           display: 'flex', alignItems: 'center', gap: '5px', opacity: actionLoading === r.id ? 0.6 : 1 }}>
                         {actionLoading === r.id
@@ -235,7 +235,7 @@ export default function JoinRequestsPage() {
     <Suspense fallback={
       <div style={{ minHeight: '100vh', background: '#f7faf7', display: 'flex',
         alignItems: 'center', justifyContent: 'center' }}>
-        <Loader2 size={28} color="#2d6a4f" style={{ animation: 'spin 1s linear infinite' }} />
+        <Loader2 size={28} color="#13665A" style={{ animation: 'spin 1s linear infinite' }} />
         <style>{`@keyframes spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }`}</style>
       </div>
     }>

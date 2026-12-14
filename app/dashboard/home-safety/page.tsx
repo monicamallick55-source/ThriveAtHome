@@ -26,11 +26,11 @@ type SafetyProfile = {
 }
 
 const CATEGORY_META: Record<string, { label: string; icon: string; color: string }> = {
-  fall_prevention: { label: 'Fall Prevention', icon: '🚶', color: '#3b82f6' },
+  fall_prevention: { label: 'Fall Prevention', icon: '🚶', color: '#1B3A6B' },
   emergency_prep:  { label: 'Emergency Preparedness', icon: '🎒', color: '#f59e0b' },
   earthquake:      { label: 'Earthquake Safety', icon: '🌊', color: '#ef4444' },
   fire_safety:     { label: 'Fire Safety', icon: '🔥', color: '#f97316' },
-  medical:         { label: 'Medical Readiness', icon: '💊', color: '#10b981' },
+  medical:         { label: 'Medical Readiness', icon: '💊', color: '#1A7A6A' },
 }
 
 const PRIORITY_BADGE: Record<string, { label: string; bg: string; color: string }> = {
@@ -202,7 +202,7 @@ export default function HomeSafetyPage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
               <div>
                 <div style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--color-navy)' }}>Your Safety Score</div>
-                <div style={{ fontSize: '2rem', fontWeight: 800, color: pct >= 80 ? '#10b981' : pct >= 50 ? '#f59e0b' : '#ef4444', marginTop: 4 }}>{pct}%</div>
+                <div style={{ fontSize: '2rem', fontWeight: 800, color: pct >= 80 ? '#1A7A6A' : pct >= 50 ? '#f59e0b' : '#ef4444', marginTop: 4 }}>{pct}%</div>
                 <div style={{ fontSize: '0.8rem', color: '#6b7280', marginTop: 2 }}>{done} of {total} items complete</div>
               </div>
               {highPending > 0 && (
@@ -212,7 +212,7 @@ export default function HomeSafetyPage() {
               )}
             </div>
             <div style={{ marginTop: 16, background: '#e5e7eb', borderRadius: 99, height: 10, overflow: 'hidden' }}>
-              <div style={{ height: '100%', borderRadius: 99, width: `${pct}%`, background: pct >= 80 ? '#10b981' : pct >= 50 ? '#f59e0b' : '#ef4444', transition: 'width 0.4s ease' }} />
+              <div style={{ height: '100%', borderRadius: 99, width: `${pct}%`, background: pct >= 80 ? '#1A7A6A' : pct >= 50 ? '#f59e0b' : '#ef4444', transition: 'width 0.4s ease' }} />
             </div>
           </div>
 
@@ -239,30 +239,30 @@ export default function HomeSafetyPage() {
               return (
                 <div key={item.id} style={{
                   border: '1px solid #e5e7eb', borderRadius: 12, padding: '14px 16px',
-                  background: item.completed ? '#f0fdf4' : '#fff',
-                  borderLeft: `4px solid ${item.completed ? '#10b981' : catMeta?.color ?? 'var(--color-teal)'}`,
+                  background: item.completed ? '#E8F5F4' : '#fff',
+                  borderLeft: `4px solid ${item.completed ? '#1A7A6A' : catMeta?.color ?? 'var(--color-teal)'}`,
                   display: 'flex', alignItems: 'center', gap: 14,
                 }}>
                   <button
                     onClick={() => toggleItem(item)}
                     disabled={completing === item.id}
                     style={{
-                      width: 26, height: 26, borderRadius: '50%', border: `2px solid ${item.completed ? '#10b981' : '#d1d5db'}`,
-                      background: item.completed ? '#10b981' : '#fff', color: '#fff', fontSize: '0.85rem',
+                      width: 26, height: 26, borderRadius: '50%', border: `2px solid ${item.completed ? '#1A7A6A' : '#d1d5db'}`,
+                      background: item.completed ? '#1A7A6A' : '#fff', color: '#fff', fontSize: '0.85rem',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       cursor: 'pointer', flexShrink: 0, transition: 'all 0.2s',
                     }}>
                     {item.completed ? '✓' : ''}
                   </button>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontWeight: 600, fontSize: '0.9rem', color: item.completed ? '#065f46' : 'var(--color-navy)', textDecoration: item.completed ? 'line-through' : 'none' }}>
+                    <div style={{ fontWeight: 600, fontSize: '0.9rem', color: item.completed ? '#13665A' : 'var(--color-navy)', textDecoration: item.completed ? 'line-through' : 'none' }}>
                       {item.title}
                     </div>
                     <div style={{ display: 'flex', gap: 8, marginTop: 4, alignItems: 'center', flexWrap: 'wrap' }}>
                       <span style={{ fontSize: '0.72rem', background: badge.bg, color: badge.color, padding: '1px 8px', borderRadius: 99, fontWeight: 700 }}>{badge.label} Priority</span>
                       <span style={{ fontSize: '0.72rem', color: '#9ca3af' }}>{catMeta?.icon} {catMeta?.label}</span>
                       {item.completed && item.completed_at && (
-                        <span style={{ fontSize: '0.72rem', color: '#10b981' }}>✓ Done {new Date(item.completed_at).toLocaleDateString()}</span>
+                        <span style={{ fontSize: '0.72rem', color: '#1A7A6A' }}>✓ Done {new Date(item.completed_at).toLocaleDateString()}</span>
                       )}
                     </div>
                   </div>
@@ -272,9 +272,9 @@ export default function HomeSafetyPage() {
           </div>
 
           {pct === 100 && (
-            <div style={{ marginTop: 24, textAlign: 'center', padding: '24px', background: '#f0fdf4', borderRadius: 16 }}>
+            <div style={{ marginTop: 24, textAlign: 'center', padding: '24px', background: '#E8F5F4', borderRadius: 16 }}>
               <div style={{ fontSize: '2.5rem', marginBottom: 8 }}>🏆</div>
-              <div style={{ fontWeight: 700, color: '#065f46', fontSize: '1.1rem' }}>100% Complete — Your home is safety-ready!</div>
+              <div style={{ fontWeight: 700, color: '#13665A', fontSize: '1.1rem' }}>100% Complete — Your home is safety-ready!</div>
               <div style={{ fontSize: '0.85rem', color: '#6b7280', marginTop: 6 }}>Review your checklist every 6 months or after any major life change.</div>
             </div>
           )}

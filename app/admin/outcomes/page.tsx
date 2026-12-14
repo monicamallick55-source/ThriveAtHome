@@ -77,8 +77,8 @@ export default async function AdminOutcomesPage() {
   const d = await getAdminOutcomesData()
 
   const platformMetrics = [
-    { label: 'Total members', value: d.totalMembers.toLocaleString(), sub: `${d.activeMembers} active`, color: '#1e40af', bg: '#eff6ff', icon: '👥' },
-    { label: 'Call completion rate (30d)', value: `${d.callCompletionRate}%`, sub: 'Aria morning catch-ups', color: '#065f46', bg: '#f0fdf4', icon: '📞' },
+    { label: 'Total members', value: d.totalMembers.toLocaleString(), sub: `${d.activeMembers} active`, color: '#122848', bg: '#E9EEF6', icon: '👥' },
+    { label: 'Call completion rate (30d)', value: `${d.callCompletionRate}%`, sub: 'Aria morning catch-ups', color: '#13665A', bg: '#E8F5F4', icon: '📞' },
     { label: 'High-priority alerts (7d)', value: d.alertsThisWeek.toLocaleString(), sub: `${d.alertResolutionRate}% resolved`, color: '#9f1239', bg: '#fff1f2', icon: '🔔' },
     { label: 'Active volunteers', value: d.totalVolunteers.toLocaleString(), sub: 'Background-checked', color: '#92400e', bg: '#fefce8', icon: '🙋' },
     { label: 'Volunteer visits (30d)', value: d.visitsThisMonth.toLocaleString(), sub: 'Logged and verified', color: '#1B3A6B', bg: '#E8F5F4', icon: '🤝' },
@@ -160,13 +160,13 @@ export default async function AdminOutcomesPage() {
                         <td style={{ padding: '14px 16px' }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                             <div style={{ flex: 1, height: '6px', backgroundColor: '#e5e7eb', borderRadius: '3px', maxWidth: '80px' }}>
-                              <div style={{ height: '6px', backgroundColor: utilPct > 80 ? '#059669' : utilPct > 40 ? '#d97706' : '#6b7280', borderRadius: '3px', width: `${Math.min(utilPct, 100)}%` }} />
+                              <div style={{ height: '6px', backgroundColor: utilPct > 80 ? '#1A7A6A' : utilPct > 40 ? '#d97706' : '#6b7280', borderRadius: '3px', width: `${Math.min(utilPct, 100)}%` }} />
                             </div>
                             <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--color-text-secondary)', minWidth: '36px' }}>{utilPct}%</span>
                           </div>
                         </td>
                         <td style={{ padding: '14px 16px' }}>
-                          <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 700, color: '#065f46', backgroundColor: '#d1fae5', borderRadius: '4px', padding: '2px 8px' }}>
+                          <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 700, color: '#13665A', backgroundColor: '#E8F5F4', borderRadius: '4px', padding: '2px 8px' }}>
                             {emp.status}
                           </span>
                         </td>
@@ -181,13 +181,13 @@ export default async function AdminOutcomesPage() {
 
         {/* API access note */}
         <section style={{ marginBottom: '16px' }}>
-          <div style={{ backgroundColor: '#f0fdf4', border: '1px solid #86efac', borderRadius: 'var(--radius-md)', padding: '24px 28px' }}>
-            <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 700, color: '#065f46', margin: '0 0 8px' }}>
+          <div style={{ backgroundColor: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: 'var(--radius-md)', padding: '24px 28px' }}>
+            <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 700, color: '#13665A', margin: '0 0 8px' }}>
               📊 Enterprise Reporting API
             </h3>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#065f46', margin: '0 0 12px', lineHeight: 1.6 }}>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A', margin: '0 0 12px', lineHeight: 1.6 }}>
               Medicare Advantage and enterprise partners can access cohort-level outcomes via{' '}
-              <code style={{ backgroundColor: '#dcfce7', padding: '1px 6px', borderRadius: '4px', fontSize: '13px' }}>GET /api/enterprise/outcomes</code>.
+              <code style={{ backgroundColor: '#E8F5F4', padding: '1px 6px', borderRadius: '4px', fontSize: '13px' }}>GET /api/enterprise/outcomes</code>.
               Cohorts fewer than 10 members are suppressed. API access is logged and rate-limited.
             </p>
           </div>

@@ -495,7 +495,7 @@ export default function HomePage() {
                   'Hope agent — crisis detection and escalation in every call',
                 ].map(f => (
                   <div key={f} style={{ display: 'flex', gap: '10px', marginBottom: '10px' }}>
-                    <CheckIcon color="#16a34a" />
+                    <CheckIcon color="#1A7A6A" />
                     <span style={{ ...bodyText, margin: 0, fontSize: '15px' }}>{f}</span>
                   </div>
                 ))}
@@ -507,7 +507,7 @@ export default function HomePage() {
                   { icon: '🚨', title: 'Missed call welfare check', desc: '1 missed call: gentle nudge. 2 in a row: navigator phones. 3 consecutive: welfare check protocol initiated — family and navigator both notified immediately.' },
                   { icon: '🤖', title: 'Smart home roadmap', desc: 'Alexa, Google Home, Apple HealthKit, wearables, passive fall detection — device integration launching Month 22.' },
                 ].map(item => (
-                  <div key={item.title} style={{ ...card, display: 'flex', gap: '16px', borderLeft: '3px solid #16a34a' }}>
+                  <div key={item.title} style={{ ...card, display: 'flex', gap: '16px', borderLeft: '3px solid #1A7A6A' }}>
                     <span style={{ fontSize: '26px', flexShrink: 0 }}>{item.icon}</span>
                     <div>
                       <div style={{ ...heading3, fontSize: '17px', marginBottom: '4px' }}>{item.title}</div>
@@ -538,7 +538,7 @@ export default function HomePage() {
                   desc: 'Anyone — members, families, corporates, foundations — can donate to sponsor a subsidised membership for a senior who can\'t afford one. 1% of ThriveAtHome revenue funds Community Access memberships at $0–$5/mo for referred seniors.',
                   cta: 'Donate now',
                   href: '/donate',
-                  color: '#2563eb',
+                  color: '#1B3A6B',
                 },
                 {
                   icon: '🙏',
@@ -554,7 +554,7 @@ export default function HomePage() {
                   desc: 'Most seniors are leaving money on the table. ThriveAtHome scans 15+ government and community benefit programmes — SNAP, HEAP, VITA tax assistance, Medicaid, PACE, transportation vouchers, utility assistance — and shows your parent exactly what they qualify for.',
                   cta: 'Check eligibility',
                   href: '/dashboard/benefits',
-                  color: '#16a34a',
+                  color: '#1A7A6A',
                 },
               ].map(item => (
                 <div key={item.title} style={{ ...card, borderTop: `3px solid ${item.color}`, display: 'flex', flexDirection: 'column', gap: '12px' }}>

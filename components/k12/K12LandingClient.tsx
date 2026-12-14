@@ -31,9 +31,9 @@ const PROGRAMS = [
     age: 'Ages 14–18',
     description: 'Students teach seniors a skill — from smartphone basics to social media — while seniors mentor students in return.',
     benefits: ['High school service hours eligible', 'Tech confidence for seniors', 'Life wisdom for students'],
-    color: '#F0FDF4',
-    border: '#BBF7D0',
-    text: '#166534',
+    color: '#E8F5F4',
+    border: '#BFE3DE',
+    text: '#13665A',
   },
 ]
 
@@ -162,7 +162,7 @@ export function K12LandingClient() {
         {/* Annual Intergenerational Showcase callout */}
         <div
           style={{
-            background: 'linear-gradient(135deg, var(--color-navy) 0%, #1e3a5f 100%)',
+            background: 'linear-gradient(135deg, var(--color-navy) 0%, #1B3A6B 100%)',
             borderRadius: '16px',
             padding: '32px',
             color: 'var(--color-cream)',

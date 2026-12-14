@@ -31,7 +31,7 @@ export function K12AdminClient({ schools }: Props) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginBottom: '32px' }}>
           {[
             { label: 'Pending review', value: pending.length, color: '#FEF3C7', text: '#92400E' },
-            { label: 'Active schools', value: active.length, color: '#D1FAE5', text: '#065F46' },
+            { label: 'Active schools', value: active.length, color: '#E8F5F4', text: '#13665A' },
             { label: 'Total registered', value: schools.length, color: '#E8F5F4', text: '#1B3A6B' },
           ].map(stat => (
             <div key={stat.label} style={{ backgroundColor: stat.color, borderRadius: '12px', padding: '20px', textAlign: 'center' }}>
@@ -71,7 +71,7 @@ export function K12AdminClient({ schools }: Props) {
                       await fetch(`/api/k12/schools/${school.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: 'active' }) })
                       window.location.reload()
                     }}
-                    style={{ padding: '8px 16px', backgroundColor: '#16A34A', color: 'white', border: 'none', borderRadius: '8px', fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}
+                    style={{ padding: '8px 16px', backgroundColor: '#1A7A6A', color: 'white', border: 'none', borderRadius: '8px', fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: '13px', cursor: 'pointer' }}
                   >
                     Approve
                   </button>
@@ -104,13 +104,13 @@ export function K12AdminClient({ schools }: Props) {
                     </p>
                     <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                       {(school.program_types ?? []).map(p => (
-                        <span key={p} style={{ backgroundColor: '#D1FAE5', color: '#065F46', padding: '2px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: 600, fontFamily: 'var(--font-body)' }}>
+                        <span key={p} style={{ backgroundColor: '#E8F5F4', color: '#13665A', padding: '2px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: 600, fontFamily: 'var(--font-body)' }}>
                           {PROGRAM_LABELS[p] ?? p}
                         </span>
                       ))}
                     </div>
                   </div>
-                  <span style={{ backgroundColor: '#D1FAE5', color: '#065F46', padding: '4px 10px', borderRadius: '12px', fontSize: '12px', fontWeight: 600, fontFamily: 'var(--font-body)' }}>
+                  <span style={{ backgroundColor: '#E8F5F4', color: '#13665A', padding: '4px 10px', borderRadius: '12px', fontSize: '12px', fontWeight: 600, fontFamily: 'var(--font-body)' }}>
                     Active
                   </span>
                 </div>

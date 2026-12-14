@@ -117,7 +117,7 @@ export default function ForOrganizationsPage() {
     <main className="min-h-screen bg-white">
 
       {/* Hero */}
-      <section style={{ background: 'linear-gradient(to bottom, #0f172a, #1e293b)', padding: 'clamp(64px, 10vw, 96px) 24px', textAlign: 'center' }}>
+      <section style={{ background: 'linear-gradient(to bottom, #0f172a, #122848)', padding: 'clamp(64px, 10vw, 96px) 24px', textAlign: 'center' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: 'rgba(45,212,191,0.1)', color: '#2dd4bf', fontSize: '14px', fontWeight: 600, padding: '6px 16px', borderRadius: '999px', marginBottom: '24px' }}>
           <Building2 style={{ width: '16px', height: '16px' }} />
           For Organizations
@@ -149,7 +149,7 @@ export default function ForOrganizationsPage() {
       <section className="py-20 px-4 bg-gray-50">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
-            <p className="text-teal-600 font-semibold text-sm uppercase tracking-widest mb-3">How it works</p>
+            <p className="text-[#1A7A6A] font-semibold text-sm uppercase tracking-widest mb-3">How it works</p>
             <h2 className="text-3xl font-bold text-gray-900 mb-3">Two ways to deploy</h2>
             <p className="text-gray-600 max-w-xl mx-auto">
               Every organization is different. ThriveAtHome fits two proven patterns — you choose which fits your setup.
@@ -160,8 +160,8 @@ export default function ForOrganizationsPage() {
             {/* Pattern A */}
             <div className="bg-white rounded-2xl p-8 border border-gray-200">
               <div className="flex items-center gap-3 mb-4">
-                <div className="bg-teal-100 rounded-xl p-2.5">
-                  <Cpu className="w-5 h-5 text-teal-600" />
+                <div className="bg-[#E8F5F4] rounded-xl p-2.5">
+                  <Cpu className="w-5 h-5 text-[#1A7A6A]" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">Pattern A</p>
@@ -176,7 +176,7 @@ export default function ForOrganizationsPage() {
               <div className="space-y-2.5">
                 {PATTERN_A.map((f) => (
                   <div key={f} className="flex gap-2.5 text-sm text-gray-700">
-                    <Check className="w-4 h-4 text-teal-500 mt-0.5 shrink-0" />
+                    <Check className="w-4 h-4 text-[#1A7A6A] mt-0.5 shrink-0" />
                     {f}
                   </div>
                 ))}
@@ -232,7 +232,7 @@ export default function ForOrganizationsPage() {
                       <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
                         ch.pattern === 'Back-Office'
                           ? 'bg-slate-100 text-slate-600'
-                          : 'bg-teal-50 text-teal-700'
+                          : 'bg-[#E8F5F4] text-[#13665A]'
                       }`}>
                         Pattern {ch.pattern === 'Back-Office' ? 'B' : 'A'} — {ch.pattern}
                       </span>
@@ -244,7 +244,7 @@ export default function ForOrganizationsPage() {
                 <ul className="space-y-1.5">
                   {ch.includes.map((item) => (
                     <li key={item} className="flex gap-2 text-xs text-gray-600">
-                      <Check className="w-3.5 h-3.5 text-teal-500 mt-0.5 shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-[#1A7A6A] mt-0.5 shrink-0" />
                       {item}
                     </li>
                   ))}
@@ -256,7 +256,7 @@ export default function ForOrganizationsPage() {
       </section>
 
       {/* Stats strip */}
-      <section className="bg-teal-600 py-12 px-4">
+      <section className="bg-[#1A7A6A] py-12 px-4">
         <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {[
             { stat: '9', label: 'Admin portals built' },
@@ -266,7 +266,7 @@ export default function ForOrganizationsPage() {
           ].map((s) => (
             <div key={s.label}>
               <p className="text-4xl font-bold text-white mb-1">{s.stat}</p>
-              <p className="text-teal-100 text-sm">{s.label}</p>
+              <p className="text-[#E8F5F4] text-sm">{s.label}</p>
             </div>
           ))}
         </div>
@@ -284,10 +284,10 @@ export default function ForOrganizationsPage() {
           </div>
 
           {/* Enrollment fee */}
-          <div className="bg-white rounded-2xl border-2 border-teal-200 p-8 mb-6">
+          <div className="bg-white rounded-2xl border-2 border-[#BFE3DE] p-8 mb-6">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold text-teal-600 uppercase tracking-widest mb-1">One-time · paid at signup</p>
+                <p className="text-xs font-semibold text-[#1A7A6A] uppercase tracking-widest mb-1">One-time · paid at signup</p>
                 <h3 className="text-xl font-bold text-gray-900 mb-1">Enrollment & Onboarding Fee</h3>
                 <p className="text-gray-500 text-sm">Org setup, subdomain provisioning, config wizard, onboarding call, and data migration support.</p>
               </div>
@@ -299,7 +299,7 @@ export default function ForOrganizationsPage() {
             <div className="mt-6 pt-6 border-t border-gray-100 grid sm:grid-cols-3 gap-3 text-sm text-gray-600">
               {['White-label setup under your brand', 'Dedicated onboarding specialist (4 sessions)', 'Staff training + admin dashboard access', 'Custom branding — logo, colors, subdomain', 'Member import & bulk enrollment tools', 'Priority support channel'].map(f => (
                 <div key={f} className="flex gap-2 items-start">
-                  <Check className="w-4 h-4 text-teal-500 mt-0.5 shrink-0" />
+                  <Check className="w-4 h-4 text-[#1A7A6A] mt-0.5 shrink-0" />
                   <span>{f}</span>
                 </div>
               ))}
@@ -324,19 +324,19 @@ export default function ForOrganizationsPage() {
                   <tr>
                     <td className="py-3.5 pr-6 font-semibold text-gray-900">In-Development</td>
                     <td className="py-3.5 pr-6 text-gray-600">≤ 60 active</td>
-                    <td className="py-3.5 pr-6 font-bold text-teal-700">$50 flat</td>
+                    <td className="py-3.5 pr-6 font-bold text-[#13665A]">$50 flat</td>
                     <td className="py-3.5 text-gray-400 text-xs">HV charges $100 flat</td>
                   </tr>
                   <tr>
                     <td className="py-3.5 pr-6 font-semibold text-gray-900">Established</td>
                     <td className="py-3.5 pr-6 text-gray-600">61–250 active</td>
-                    <td className="py-3.5 pr-6 font-bold text-teal-700">$75 + $1.25/member above 60</td>
+                    <td className="py-3.5 pr-6 font-bold text-[#13665A]">$75 + $1.25/member above 60</td>
                     <td className="py-3.5 text-gray-400 text-xs">HV charges $1.50/member</td>
                   </tr>
                   <tr>
                     <td className="py-3.5 pr-6 font-semibold text-gray-900">Scale</td>
                     <td className="py-3.5 pr-6 text-gray-600">250+ active</td>
-                    <td className="py-3.5 pr-6 font-bold text-teal-700">$250 + $1.00/member above 250</td>
+                    <td className="py-3.5 pr-6 font-bold text-[#13665A]">$250 + $1.00/member above 250</td>
                     <td className="py-3.5 text-gray-400 text-xs">HV has no Scale tier</td>
                   </tr>
                 </tbody>
@@ -359,14 +359,14 @@ export default function ForOrganizationsPage() {
               ].map(({ service, rate }) => (
                 <div key={service} className="flex justify-between items-center py-2 border-b border-gray-50">
                   <span className="text-gray-700">{service}</span>
-                  <span className={`font-semibold ${rate === 'Included' ? 'text-teal-600' : 'text-gray-900'}`}>{rate}</span>
+                  <span className={`font-semibold ${rate === 'Included' ? 'text-[#1A7A6A]' : 'text-gray-900'}`}>{rate}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Org sets member pricing */}
-          <div className="bg-teal-50 rounded-xl p-5 text-sm text-teal-800 border border-teal-100">
+          <div className="bg-[#E8F5F4] rounded-xl p-5 text-sm text-[#13665A] border border-[#E8F5F4]">
             <strong>Your organization sets its own member-facing pricing.</strong> ThriveAtHome earns the enrollment fee + SaaS fee regardless of what you charge your members. Configure member plan names and prices in your admin dashboard during onboarding.
           </div>
         </div>
@@ -392,7 +392,7 @@ export default function ForOrganizationsPage() {
                   Our partnerships team will reach out within one business day to schedule a time that works.
                   Looking forward to it.
                 </p>
-                <Link href="/" className="inline-block mt-6 text-teal-600 hover:underline text-sm">
+                <Link href="/" className="inline-block mt-6 text-[#1A7A6A] hover:underline text-sm">
                   ← Back to home
                 </Link>
               </div>
@@ -405,7 +405,7 @@ export default function ForOrganizationsPage() {
                       required
                       value={form.org_name}
                       onChange={(e) => setForm({ ...form, org_name: e.target.value })}
-                      className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                      className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
                       placeholder="Your organization"
                     />
                   </div>
@@ -415,7 +415,7 @@ export default function ForOrganizationsPage() {
                       required
                       value={form.contact_name}
                       onChange={(e) => setForm({ ...form, contact_name: e.target.value })}
-                      className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                      className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
                       placeholder="First and last name"
                     />
                   </div>
@@ -428,7 +428,7 @@ export default function ForOrganizationsPage() {
                       required
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                      className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
                       placeholder="you@org.org"
                     />
                   </div>
@@ -438,7 +438,7 @@ export default function ForOrganizationsPage() {
                       type="tel"
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                      className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
                       placeholder="Best number"
                     />
                   </div>
@@ -450,7 +450,7 @@ export default function ForOrganizationsPage() {
                       required
                       value={form.org_type}
                       onChange={(e) => setForm({ ...form, org_type: e.target.value })}
-                      className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-900 appearance-none focus:outline-none focus:ring-2 focus:ring-teal-500"
+                      className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-900 appearance-none focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
                     >
                       <option value="">Select…</option>
                       {ORG_TYPES.map((t) => (
@@ -467,7 +467,7 @@ export default function ForOrganizationsPage() {
                   <input
                     value={form.members}
                     onChange={(e) => setForm({ ...form, members: e.target.value })}
-                    className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
                     placeholder="e.g. 250 members, 1,200 employees"
                   />
                 </div>
@@ -479,14 +479,14 @@ export default function ForOrganizationsPage() {
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     rows={3}
-                    className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none"
+                    className="w-full border border-gray-300 rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#1A7A6A] resize-none"
                     placeholder="Volunteer coordination, member engagement, readmission reduction — whatever's top of mind."
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-teal-600 text-white font-bold py-4 rounded-xl hover:bg-teal-700 transition disabled:opacity-60"
+                  className="w-full bg-[#1A7A6A] text-white font-bold py-4 rounded-xl hover:bg-[#13665A] transition disabled:opacity-60"
                 >
                   {loading ? 'Submitting…' : 'Request demo'}
                 </button>
@@ -501,7 +501,7 @@ export default function ForOrganizationsPage() {
         <p className="text-gray-500 text-sm mb-4">Looking for personal plans for a senior or family member?</p>
         <Link
           href="/pricing"
-          className="inline-flex items-center gap-2 text-teal-600 font-semibold hover:underline"
+          className="inline-flex items-center gap-2 text-[#1A7A6A] font-semibold hover:underline"
         >
           See individual pricing
           <ArrowRight className="w-4 h-4" />

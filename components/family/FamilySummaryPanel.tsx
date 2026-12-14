@@ -84,7 +84,7 @@ export default function FamilySummaryPanel({ members }: { members: Member[] }) {
   return (
     <div className="space-y-6">
       {/* Cron info banner */}
-      <div className="rounded-xl bg-blue-50 border border-blue-100 p-4 text-sm text-blue-800">
+      <div className="rounded-xl bg-[#E9EEF6] border border-[#E9EEF6] p-4 text-sm text-[#122848]">
         <p className="font-medium mb-1">⏰ Automatic schedule</p>
         <p>The daily summary runs automatically at <strong>7:00 AM PT</strong> via Vercel Cron (<code>/api/cron/family-summary</code>). Use this panel to preview or manually trigger sends.</p>
       </div>
@@ -131,7 +131,7 @@ export default function FamilySummaryPanel({ members }: { members: Member[] }) {
       {/* Result */}
       {resultMsg && (
         <div className={`rounded-xl border px-4 py-3 text-sm ${
-          resultError ? 'bg-red-50 border-red-200 text-red-800' : 'bg-green-50 border-green-200 text-green-800'
+          resultError ? 'bg-red-50 border-red-200 text-red-800' : 'bg-[#E8F5F4] border-[#BFE3DE] text-[#13665A]'
         }`}>
           {resultMsg}
         </div>

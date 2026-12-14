@@ -684,8 +684,8 @@ function MemoryBookPreviewPanel({
   quoteEntryIds: string[]
 }) {
   const paletteBg: Record<string, string> = { classic: '#FFFBF7', modern: '#F8FAFC', scrapbook: '#FFFDF0' }
-  const paletteNav: Record<string, string> = { classic: '#1E3A5F', modern: '#0D9488', scrapbook: '#B45309' }
-  const paletteAccent: Record<string, string> = { classic: '#0D9488', modern: '#1E3A5F', scrapbook: '#0D9488' }
+  const paletteNav: Record<string, string> = { classic: '#1B3A6B', modern: '#0D9488', scrapbook: '#B45309' }
+  const paletteAccent: Record<string, string> = { classic: '#0D9488', modern: '#1B3A6B', scrapbook: '#0D9488' }
   const bg = paletteBg[layoutStyle] ?? paletteBg.classic
   const nav = paletteNav[layoutStyle] ?? paletteNav.classic
   const accent = paletteAccent[layoutStyle] ?? paletteAccent.classic
@@ -712,10 +712,10 @@ function MemoryBookPreviewPanel({
         </div>
 
         {/* Pricing call-out — prominent */}
-        <div style={{ backgroundColor: isFree || regenInfo ? '#F0FDF4' : '#FFF7ED', border: `1.5px solid ${isFree || regenInfo ? '#86EFAC' : '#FCD34D'}`, borderRadius: '12px', padding: '14px 18px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div style={{ backgroundColor: isFree || regenInfo ? '#E8F5F4' : '#FFF7ED', border: `1.5px solid ${isFree || regenInfo ? '#BFE3DE' : '#FCD34D'}`, borderRadius: '12px', padding: '14px 18px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '12px' }}>
           <span style={{ fontSize: '22px' }}>{isFree || regenInfo ? '✓' : '💳'}</span>
           <div>
-            <div style={{ fontWeight: 700, fontSize: '15px', color: isFree || regenInfo ? '#065F46' : '#92400E' }}>{priceLabel}</div>
+            <div style={{ fontWeight: 700, fontSize: '15px', color: isFree || regenInfo ? '#13665A' : '#92400E' }}>{priceLabel}</div>
             {!isFree && !regenInfo && (
               <div style={{ fontSize: '13px', color: '#78350F', marginTop: '2px' }}>
                 Memory Books are free with Complete and Premier plans.
@@ -723,7 +723,7 @@ function MemoryBookPreviewPanel({
               </div>
             )}
             {regenInfo && (
-              <div style={{ fontSize: '13px', color: '#047857', marginTop: '2px' }}>
+              <div style={{ fontSize: '13px', color: '#13665A', marginTop: '2px' }}>
                 {regenInfo.regenRemaining} regeneration{regenInfo.regenRemaining !== 1 ? 's' : ''} remaining (until {regenInfo.expiresAt})
               </div>
             )}
@@ -862,7 +862,7 @@ function MemoryBookPreviewPanel({
                         </div>
                       </div>
                       {quoteProminence !== 'photos_only' && quoteEntryData[0] && (
-                        <div style={{ background: '#EFF6FF', borderLeft: `3px solid ${accent}`, padding: '6px 8px', fontSize: '10px', fontStyle: 'italic', color: nav, marginBottom: '4px' }}>
+                        <div style={{ background: '#E9EEF6', borderLeft: `3px solid ${accent}`, padding: '6px 8px', fontSize: '10px', fontStyle: 'italic', color: nav, marginBottom: '4px' }}>
                           "{quoteEntryData[0].content.substring(0, 80)}…"
                         </div>
                       )}
@@ -901,7 +901,7 @@ function MemoryBookPreviewPanel({
                         ))}
                       </div>
                       {quoteProminence !== 'photos_only' && quoteEntryData[0] && (
-                        <div style={{ background: '#EFF6FF', borderLeft: `3px solid ${accent}`, padding: '5px 8px', fontSize: '9px', fontStyle: 'italic', color: nav, marginTop: '6px' }}>
+                        <div style={{ background: '#E9EEF6', borderLeft: `3px solid ${accent}`, padding: '5px 8px', fontSize: '9px', fontStyle: 'italic', color: nav, marginTop: '6px' }}>
                           "{quoteEntryData[0].content.substring(0, 70)}…"
                         </div>
                       )}
@@ -924,7 +924,7 @@ function MemoryBookPreviewPanel({
                         }
                       </div>
                       {quoteProminence !== 'photos_only' && quoteEntryData[0] && (
-                        <div style={{ background: '#EFF6FF', borderLeft: `3px solid ${accent}`, padding: '6px 8px', fontSize: '10px', fontStyle: 'italic', color: nav, marginBottom: '6px' }}>
+                        <div style={{ background: '#E9EEF6', borderLeft: `3px solid ${accent}`, padding: '6px 8px', fontSize: '10px', fontStyle: 'italic', color: nav, marginBottom: '6px' }}>
                           "{quoteEntryData[0].content.substring(0, 90)}{quoteEntryData[0].content.length > 90 ? '…' : ''}"
                           <div style={{ fontSize: '8px', color: accent, marginTop: '3px', fontStyle: 'normal' }}>— {quoteEntryData[0].title}</div>
                         </div>
@@ -1304,7 +1304,7 @@ export default function MemoryBookBuilder({
 
       {/* Saved draft card */}
       {existingDraft && !showBuilder && (
-        <div style={{ backgroundColor: '#EFF6FF', border: '1.5px solid #93C5FD', borderRadius: '12px', padding: '16px 20px', marginBottom: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
+        <div style={{ backgroundColor: '#E9EEF6', border: '1.5px solid #C9D6E8', borderRadius: '12px', padding: '16px 20px', marginBottom: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
           <div>
             <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--color-navy)', marginBottom: '2px' }}>
               📄 Saved draft: {existingDraft.title}
@@ -1346,7 +1346,7 @@ export default function MemoryBookBuilder({
           <span style={{ fontSize: '18px' }}>📖</span>
           {showBuilder ? 'Close Builder' : 'Create Memory Keepsake'}
           {isFree
-            ? <span style={{ backgroundColor: '#D1FAE5', color: '#065F46', borderRadius: '20px', padding: '2px 10px', fontSize: '12px', fontWeight: 700 }}>FREE</span>
+            ? <span style={{ backgroundColor: '#E8F5F4', color: '#13665A', borderRadius: '20px', padding: '2px 10px', fontSize: '12px', fontWeight: 700 }}>FREE</span>
             : <span style={{ backgroundColor: '#FEF3C7', color: '#92400E', borderRadius: '20px', padding: '2px 10px', fontSize: '12px', fontWeight: 700 }}>from {formatPrice(FORMAT_PRICING[formatType][planTier === 'basic' ? 0 : 1])}</span>
           }
         </button>
@@ -1385,7 +1385,7 @@ export default function MemoryBookBuilder({
                     style={{
                       border: isSelected ? '2px solid var(--color-navy)' : '1.5px solid var(--color-warm-grey)',
                       borderRadius: '12px', padding: '14px 12px', cursor: 'pointer',
-                      backgroundColor: isSelected ? '#EFF6FF' : 'white', transition: 'all 0.15s',
+                      backgroundColor: isSelected ? '#E9EEF6' : 'white', transition: 'all 0.15s',
                     }}
                   >
                     <div style={{ fontSize: '20px', marginBottom: '6px' }}>{opt.emoji}</div>
@@ -1395,8 +1395,8 @@ export default function MemoryBookBuilder({
                     <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', lineHeight: 1.4, marginBottom: '8px' }}>{opt.desc}</div>
                     <div style={{
                       fontSize: '13px', fontWeight: 700,
-                      color: (!optPriceCents) ? '#065F46' : '#92400E',
-                      backgroundColor: (!optPriceCents) ? '#D1FAE5' : '#FEF3C7',
+                      color: (!optPriceCents) ? '#13665A' : '#92400E',
+                      backgroundColor: (!optPriceCents) ? '#E8F5F4' : '#FEF3C7',
                       borderRadius: '20px', padding: '2px 10px', display: 'inline-block',
                     }}>
                       {(!optPriceCents) ? 'Included free' : formatPrice(optPriceCents)}
@@ -1443,7 +1443,7 @@ export default function MemoryBookBuilder({
                     style={{
                       border: layoutStyle === opt.id ? '2px solid var(--color-navy)' : '1.5px solid var(--color-warm-grey)',
                       borderRadius: '10px', padding: '12px', cursor: 'pointer',
-                      backgroundColor: layoutStyle === opt.id ? '#EFF6FF' : 'white', transition: 'all 0.15s',
+                      backgroundColor: layoutStyle === opt.id ? '#E9EEF6' : 'white', transition: 'all 0.15s',
                     }}
                   >
                     <div style={{ fontWeight: 700, fontSize: '13px', color: 'var(--color-navy)', marginBottom: '4px' }}>
@@ -1465,7 +1465,7 @@ export default function MemoryBookBuilder({
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 <div
                   onClick={() => setCoverPhotoPath(null)}
-                  style={{ width: '60px', height: '60px', borderRadius: '8px', cursor: 'pointer', border: !coverPhotoPath ? '2.5px solid var(--color-navy)' : '1.5px solid var(--color-warm-grey)', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: !coverPhotoPath ? '#EFF6FF' : '#F9FAFB', fontSize: '20px' }}
+                  style={{ width: '60px', height: '60px', borderRadius: '8px', cursor: 'pointer', border: !coverPhotoPath ? '2.5px solid var(--color-navy)' : '1.5px solid var(--color-warm-grey)', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: !coverPhotoPath ? '#E9EEF6' : '#F9FAFB', fontSize: '20px' }}
                   title="No cover photo"
                 >🚫</div>
                 {allImageAttachments.slice(0, 8).map(att => {
@@ -1503,7 +1503,7 @@ export default function MemoryBookBuilder({
                 ) : selectedEntries.map(entry => {
                   const checked = quoteEntryIds.includes(entry.id)
                   return (
-                    <label key={entry.id} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '8px 12px', cursor: 'pointer', borderRadius: '6px', backgroundColor: checked ? '#F0FDF4' : 'transparent' }}>
+                    <label key={entry.id} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '8px 12px', cursor: 'pointer', borderRadius: '6px', backgroundColor: checked ? '#E8F5F4' : 'transparent' }}>
                       <input type="checkbox" checked={checked} onChange={() => toggleQuoteEntry(entry.id)} style={{ width: '15px', height: '15px', marginTop: '2px', accentColor: 'var(--color-teal)', flexShrink: 0 }} />
                       <div>
                         <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-navy)' }}>{entry.title}</div>
@@ -1536,7 +1536,7 @@ export default function MemoryBookBuilder({
 
           {/* ── Collage customization ─────────────────────────────────────── */}
           {(formatType === 'collage' || formatType === 'both') && (
-            <div style={{ backgroundColor: '#F8FAFF', border: '1px solid #DBEAFE', borderRadius: '12px', padding: '18px', marginBottom: '20px' }}>
+            <div style={{ backgroundColor: '#F8FAFF', border: '1px solid #E9EEF6', borderRadius: '12px', padding: '18px', marginBottom: '20px' }}>
               <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--color-navy)', marginBottom: '16px' }}>🎨 Collage customization</div>
 
               {/* Photo count */}
@@ -1581,7 +1581,7 @@ export default function MemoryBookBuilder({
                       style={{
                         border: collageLayout === opt.id ? '2px solid var(--color-navy)' : '1.5px solid var(--color-warm-grey)',
                         borderRadius: '8px', padding: '10px 12px', cursor: 'pointer',
-                        backgroundColor: collageLayout === opt.id ? '#EFF6FF' : 'white',
+                        backgroundColor: collageLayout === opt.id ? '#E9EEF6' : 'white',
                       }}
                     >
                       <div style={{ fontWeight: 700, fontSize: '13px', color: 'var(--color-navy)', marginBottom: '2px' }}>
@@ -1668,7 +1668,7 @@ export default function MemoryBookBuilder({
               {entries.map(entry => {
                 const isChecked = selectedEntryIds.has(entry.id)
                 return (
-                  <label key={entry.id} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '10px 12px', cursor: 'pointer', borderRadius: '8px', backgroundColor: isChecked ? '#F0F9FF' : 'transparent', transition: 'background-color 0.1s' }}>
+                  <label key={entry.id} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '10px 12px', cursor: 'pointer', borderRadius: '8px', backgroundColor: isChecked ? '#E9EEF6' : 'transparent', transition: 'background-color 0.1s' }}>
                     <input type="checkbox" checked={isChecked} onChange={() => toggleEntry(entry.id)}
                       style={{ width: '16px', height: '16px', marginTop: '1px', accentColor: 'var(--color-navy)', flexShrink: 0 }} />
                     <div style={{ flex: 1, minWidth: 0 }}>
@@ -1698,18 +1698,18 @@ export default function MemoryBookBuilder({
           )}
 
           {paymentCompleted && !isFree && (
-            <div style={{ backgroundColor: '#F0FDF4', border: '1px solid #86EFAC', borderRadius: '10px', padding: '14px 16px', marginBottom: '20px' }}>
-              <div style={{ fontSize: '14px', fontWeight: 700, color: '#065F46' }}>✓ Payment received — thank you!</div>
-              <div style={{ fontSize: '13px', color: '#047857', marginTop: '4px' }}>Click Preview or Generate to create your keepsake.</div>
+            <div style={{ backgroundColor: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: '10px', padding: '14px 16px', marginBottom: '20px' }}>
+              <div style={{ fontSize: '14px', fontWeight: 700, color: '#13665A' }}>✓ Payment received — thank you!</div>
+              <div style={{ fontSize: '13px', color: '#13665A', marginTop: '4px' }}>Click Preview or Generate to create your keepsake.</div>
             </div>
           )}
 
           {regenInfo && (
-            <div style={{ backgroundColor: '#F0FDF4', border: '1px solid #86EFAC', borderRadius: '10px', padding: '14px 16px', marginBottom: '20px' }}>
-              <div style={{ fontSize: '14px', fontWeight: 700, color: '#065F46' }}>
+            <div style={{ backgroundColor: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: '10px', padding: '14px 16px', marginBottom: '20px' }}>
+              <div style={{ fontSize: '14px', fontWeight: 700, color: '#13665A' }}>
                 Regeneration {4 - regenInfo.regenRemaining} of 3 — Free
               </div>
-              <div style={{ fontSize: '13px', color: '#047857', marginTop: '4px' }}>
+              <div style={{ fontSize: '13px', color: '#13665A', marginTop: '4px' }}>
                 You have {regenInfo.regenRemaining} free regeneration{regenInfo.regenRemaining !== 1 ? 's' : ''} remaining (valid until {regenInfo.expiresAt}).
               </div>
             </div>
@@ -1724,10 +1724,10 @@ export default function MemoryBookBuilder({
 
           {/* ── Generation progress ────────────────────────────────────────── */}
           {isGenerating && (
-            <div style={{ backgroundColor: '#F0F9FF', border: '1px solid #93C5FD', borderRadius: '10px', padding: '14px 16px', marginBottom: '16px' }}>
+            <div style={{ backgroundColor: '#E9EEF6', border: '1px solid #C9D6E8', borderRadius: '10px', padding: '14px 16px', marginBottom: '16px' }}>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-navy)', marginBottom: '4px' }}>Generating your keepsake…</div>
               <div style={{ fontSize: '13px', color: 'var(--color-text-secondary)' }}>{generationStatus}</div>
-              <div style={{ marginTop: '10px', height: '4px', backgroundColor: '#DBEAFE', borderRadius: '4px', overflow: 'hidden' }}>
+              <div style={{ marginTop: '10px', height: '4px', backgroundColor: '#E9EEF6', borderRadius: '4px', overflow: 'hidden' }}>
                 <div style={{ height: '100%', backgroundColor: 'var(--color-teal)', animation: 'pulse 1.5s ease-in-out infinite', width: '60%' }} />
               </div>
             </div>
@@ -1735,9 +1735,9 @@ export default function MemoryBookBuilder({
 
           {/* ── Success ────────────────────────────────────────────────────── */}
           {!isGenerating && generationStatus.includes('Ready!') && (
-            <div style={{ backgroundColor: '#F0FDF4', border: '1px solid #86EFAC', borderRadius: '10px', padding: '14px 16px', marginBottom: '16px' }}>
-              <div style={{ fontSize: '14px', fontWeight: 700, color: '#065F46' }}>✓ Your keepsake is ready!</div>
-              <div style={{ fontSize: '13px', color: '#047857', marginTop: '4px' }}>
+            <div style={{ backgroundColor: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: '10px', padding: '14px 16px', marginBottom: '16px' }}>
+              <div style={{ fontSize: '14px', fontWeight: 700, color: '#13665A' }}>✓ Your keepsake is ready!</div>
+              <div style={{ fontSize: '13px', color: '#13665A', marginTop: '4px' }}>
                 PDF{formatType === 'both' ? 's' : ''} downloaded automatically. Find {formatType === 'both' ? 'them' : 'it'} again in &quot;Your Memory Books&quot; below.
               </div>
             </div>

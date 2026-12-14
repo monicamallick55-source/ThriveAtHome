@@ -20,7 +20,7 @@ export default function ClientPage() {
       <p className="text-gray-600 mb-4">Discover benefits you may qualify for.</p>
       <div className="flex gap-2 mb-6 flex-wrap">
         {['all','health','food','housing','income'].map(c => (
-          <button key={c} onClick={() => setFilter(c)} className={`px-3 py-1 rounded-full text-sm capitalize ${filter === c ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700'}`}>{c}</button>
+          <button key={c} onClick={() => setFilter(c)} className={`px-3 py-1 rounded-full text-sm capitalize ${filter === c ? 'bg-[#1B3A6B] text-white' : 'bg-gray-100 text-gray-700'}`}>{c}</button>
         ))}
       </div>
       <div className="space-y-3">
@@ -28,7 +28,7 @@ export default function ClientPage() {
           <div key={b.id} className="border border-gray-200 rounded-lg p-4">
             <h2 className="font-semibold">{b.name}</h2>
             <p className="text-sm text-gray-600 mt-1">{b.desc}</p>
-            <button className="mt-2 text-sm text-blue-600 underline">Check Eligibility</button>
+            <button className="mt-2 text-sm text-[#1B3A6B] underline">Check Eligibility</button>
           </div>
         ))}
       </div>

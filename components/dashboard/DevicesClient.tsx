@@ -346,9 +346,9 @@ export default function DevicesClient({
             borderRadius: 'var(--radius-md)',
             fontFamily: 'var(--font-body)',
             fontSize: '14px',
-            backgroundColor: msg.kind === 'ok' ? '#f0fdf4' : '#fef2f2',
-            color: msg.kind === 'ok' ? '#166534' : '#b91c1c',
-            border: `1px solid ${msg.kind === 'ok' ? '#bbf7d0' : '#fecaca'}`,
+            backgroundColor: msg.kind === 'ok' ? '#E8F5F4' : '#fef2f2',
+            color: msg.kind === 'ok' ? '#13665A' : '#b91c1c',
+            border: `1px solid ${msg.kind === 'ok' ? '#BFE3DE' : '#fecaca'}`,
           }}
         >
           {msg.text}
@@ -444,7 +444,7 @@ export default function DevicesClient({
                       {o.smartHome ? '  🏠' : '  🔊'}
                     </p>
                     {linked ? (
-                      <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: '#166534' }}>
+                      <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: '#13665A' }}>
                         ✓ {linked.status}
                       </span>
                     ) : (
@@ -553,7 +553,7 @@ export default function DevicesClient({
                 fontFamily: 'var(--font-body)',
                 fontSize: '15px',
                 margin: '0 0 12px',
-                color: activeWearables.length > 0 || activeDevices.length > 0 ? '#166534' : '#b45309',
+                color: activeWearables.length > 0 || activeDevices.length > 0 ? '#13665A' : '#b45309',
                 fontWeight: 600,
               }}
             >

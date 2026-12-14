@@ -14,7 +14,7 @@ export default function ChecklistsPage() {
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-[var(--color-teal)] font-semibold uppercase tracking-widest text-sm mb-3">Free Resources</p>
           <h1 className="text-4xl md:text-5xl font-bold mb-4">Checklists & Guides</h1>
-          <p className="text-lg text-blue-100 max-w-2xl mx-auto">
+          <p className="text-lg text-[#E9EEF6] max-w-2xl mx-auto">
             Practical, printable checklists for every aspect of independent senior living — from home safety to legal planning to finding care.
           </p>
         </div>
@@ -80,8 +80,8 @@ export default function ChecklistsPage() {
       <section className="bg-[var(--color-navy)] text-white py-12 px-4 mt-8">
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="text-2xl font-bold mb-3">Need local help?</h2>
-          <p className="text-blue-100 mb-6">Find vetted senior service providers in your area — home care, legal, financial, and more.</p>
-          <Link href="/directory" className="inline-block bg-[var(--color-teal)] text-white px-8 py-3 rounded-lg font-semibold hover:bg-teal-600 transition-colors">
+          <p className="text-[#E9EEF6] mb-6">Find vetted senior service providers in your area — home care, legal, financial, and more.</p>
+          <Link href="/directory" className="inline-block bg-[var(--color-teal)] text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#1A7A6A] transition-colors">
             Browse Local Directory
           </Link>
         </div>

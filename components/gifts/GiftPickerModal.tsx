@@ -94,9 +94,9 @@ export default function GiftPickerModal({ onClose, onSent, recipientSuggestion }
                   onClick={() => setCategory(c.id)}
                   style={{
                     padding: '6px 14px', border: '1px solid',
-                    borderColor: category === c.id ? '#1d4ed8' : '#e5e7eb',
-                    background: category === c.id ? '#eff6ff' : '#fff',
-                    color: category === c.id ? '#1d4ed8' : '#374151',
+                    borderColor: category === c.id ? '#1B3A6B' : '#e5e7eb',
+                    background: category === c.id ? '#E9EEF6' : '#fff',
+                    color: category === c.id ? '#1B3A6B' : '#374151',
                     borderRadius: 20, fontSize: 13, cursor: 'pointer', fontWeight: category === c.id ? 600 : 400,
                   }}
                 >{c.label}</button>
@@ -114,13 +114,13 @@ export default function GiftPickerModal({ onClose, onSent, recipientSuggestion }
                     cursor: 'pointer', transition: 'border-color 0.15s',
                     display: 'flex', flexDirection: 'column', gap: 6,
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#1d4ed8')}
+                  onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#1B3A6B')}
                   onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#e5e7eb')}
                 >
                   <div style={{ fontSize: 28 }}>{gift.image_emoji}</div>
                   <div style={{ fontWeight: 600, fontSize: 13 }}>{gift.title}</div>
                   <div style={{ fontSize: 12, color: '#6b7280', flexGrow: 1 }}>{gift.description}</div>
-                  <div style={{ fontWeight: 700, color: gift.price_cents ? '#1d4ed8' : '#059669', fontSize: 14, marginTop: 4 }}>
+                  <div style={{ fontWeight: 700, color: gift.price_cents ? '#1B3A6B' : '#1A7A6A', fontSize: 14, marginTop: 4 }}>
                     {gift.price_cents ? `$${(gift.price_cents / 100).toFixed(2)}` : 'Free'}
                   </div>
                 </div>
@@ -131,14 +131,14 @@ export default function GiftPickerModal({ onClose, onSent, recipientSuggestion }
           <form onSubmit={handleSend} style={{ padding: '18px 20px' }}>
             {/* Selected gift summary */}
             <div style={{
-              background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 10,
+              background: '#E9EEF6', border: '1px solid #C9D6E8', borderRadius: 10,
               padding: '14px 16px', marginBottom: 20, display: 'flex', gap: 12, alignItems: 'center',
             }}>
               <div style={{ fontSize: 32 }}>{selected.image_emoji}</div>
               <div>
                 <div style={{ fontWeight: 700 }}>{selected.title}</div>
                 <div style={{ fontSize: 13, color: '#6b7280' }}>{selected.description}</div>
-                <div style={{ fontWeight: 700, color: '#1d4ed8', marginTop: 4 }}>
+                <div style={{ fontWeight: 700, color: '#1B3A6B', marginTop: 4 }}>
                   {selected.price_cents ? `$${(selected.price_cents / 100).toFixed(2)}` : 'Free'}
                 </div>
               </div>
@@ -193,7 +193,7 @@ export default function GiftPickerModal({ onClose, onSent, recipientSuggestion }
               <button
                 type="submit" disabled={loading || !recipientName}
                 style={{
-                  flex: 1, padding: '11px 0', background: '#1d4ed8', color: '#fff',
+                  flex: 1, padding: '11px 0', background: '#1B3A6B', color: '#fff',
                   border: 'none', borderRadius: 8, fontSize: 14, fontWeight: 700,
                   cursor: loading ? 'wait' : 'pointer', opacity: !recipientName ? 0.5 : 1,
                 }}

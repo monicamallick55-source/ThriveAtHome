@@ -91,13 +91,13 @@ export default function TechTutorialsPage() {
 
       <main style={{ maxWidth: '960px', margin: '0 auto', padding: '40px 24px' }}>
         {/* Helpline reminder */}
-        <div style={{ backgroundColor: '#f0fdf4', border: '1.5px solid #86efac', borderRadius: 'var(--radius-xl)', padding: '20px 24px', marginBottom: '40px', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+        <div style={{ backgroundColor: '#E8F5F4', border: '1.5px solid #BFE3DE', borderRadius: 'var(--radius-xl)', padding: '20px 24px', marginBottom: '40px', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
           <span style={{ fontSize: '28px' }} aria-hidden="true">📞</span>
           <div>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', fontWeight: 600, color: '#065f46', margin: '0 0 2px' }}>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', fontWeight: 600, color: '#13665A', margin: '0 0 2px' }}>
               Need a real person? Call our Tech Helpline
             </p>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: '#047857', margin: 0 }}>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: '#13665A', margin: 0 }}>
               <strong>(555) 987-6543</strong> — Monday through Friday, 9 AM to 5 PM. A volunteer tech helper will walk you through it step by step.
             </p>
           </div>
@@ -124,7 +124,7 @@ export default function TechTutorialsPage() {
               <ul style={{ margin: 0, paddingLeft: '0', listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {category.tutorials.map((tutorial: any) => (
                   <li key={typeof tutorial === 'string' ? tutorial : tutorial.title} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <span style={{ width: '28px', height: '28px', backgroundColor: '#f0fdf4', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '14px', flexShrink: 0 }}>▶</span>
+                    <span style={{ width: '28px', height: '28px', backgroundColor: '#E8F5F4', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '14px', flexShrink: 0 }}>▶</span>
                     {typeof tutorial === 'object' && tutorial.slug ? (
                       <Link
                         href={`/blog/${tutorial.slug}`}

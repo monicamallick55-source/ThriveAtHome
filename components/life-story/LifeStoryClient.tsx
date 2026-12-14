@@ -18,23 +18,23 @@ const ERAS = [
 const ERA_COLORS: Record<string, string> = {
   'Childhood': '#E8F4FD',
   'Teen years': '#FEF3C7',
-  'Young adult': '#D1FAE5',
+  'Young adult': '#E8F5F4',
   'Early career': '#E8F5F4',
   'Career': '#FCE7F3',
   'Marriage & family': '#FEE2E2',
-  'Later years': '#E0F2FE',
-  'Recent memories': '#F0FDF4',
+  'Later years': '#E9EEF6',
+  'Recent memories': '#E8F5F4',
 }
 
 const ERA_BORDER: Record<string, string> = {
-  'Childhood': '#93C5FD',
+  'Childhood': '#C9D6E8',
   'Teen years': '#FCD34D',
-  'Young adult': '#6EE7B7',
+  'Young adult': '#BFE3DE',
   'Early career': '#C4B5FD',
   'Career': '#F9A8D4',
   'Marriage & family': '#FCA5A5',
   'Later years': '#7DD3FC',
-  'Recent memories': '#86EFAC',
+  'Recent memories': '#BFE3DE',
 }
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf']
@@ -395,7 +395,7 @@ export default function LifeStoryClient({ initialEntries, memberName, planTier, 
         {files.length > 0 && (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '8px' }}>
             {files.map((f: any, i: number) => (
-              <span key={i} style={{ backgroundColor: '#DBEAFE', border: '1px solid #93C5FD', borderRadius: '6px', padding: '4px 10px', fontSize: '12px', color: '#1E40AF' }}>
+              <span key={i} style={{ backgroundColor: '#E9EEF6', border: '1px solid #C9D6E8', borderRadius: '6px', padding: '4px 10px', fontSize: '12px', color: '#122848' }}>
                 {f.name}
               </span>
             ))}

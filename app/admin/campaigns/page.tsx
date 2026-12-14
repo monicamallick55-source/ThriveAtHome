@@ -21,9 +21,9 @@ interface Campaign {
 
 const STATUS_LABELS: Record<string, { label: string; color: string }> = {
   draft:           { label: 'Draft',           color: 'bg-amber-100 text-amber-800' },
-  consent_pending: { label: 'Consent pending', color: 'bg-blue-100 text-blue-800' },
-  active:          { label: 'Active',          color: 'bg-green-100 text-green-800' },
-  fulfilled:       { label: 'Fulfilled',       color: 'bg-teal-100 text-teal-800' },
+  consent_pending: { label: 'Consent pending', color: 'bg-[#E9EEF6] text-[#122848]' },
+  active:          { label: 'Active',          color: 'bg-[#E8F5F4] text-[#13665A]' },
+  fulfilled:       { label: 'Fulfilled',       color: 'bg-[#E8F5F4] text-[#13665A]' },
   closed:          { label: 'Closed',          color: 'bg-gray-100 text-gray-500' },
   withdrawn:       { label: 'Withdrawn',       color: 'bg-gray-100 text-gray-400' },
 }
@@ -86,7 +86,7 @@ export default function AdminCampaignsPage() {
             onClick={() => setFilter(f)}
             className={`px-3 py-1 rounded-full text-xs font-medium border transition ${
               filter === f
-                ? 'bg-teal-600 border-teal-600 text-white'
+                ? 'bg-[#1A7A6A] border-[#1A7A6A] text-white'
                 : 'border-gray-300 text-gray-600 hover:bg-gray-50'
             }`}
           >
@@ -134,7 +134,7 @@ export default function AdminCampaignsPage() {
                     <td className="px-5 py-3 text-right tabular-nums text-gray-600">
                       {c.goal_amount_cents ? fmt(c.goal_amount_cents) : '—'}
                     </td>
-                    <td className="px-5 py-3 text-right tabular-nums font-semibold text-green-700">
+                    <td className="px-5 py-3 text-right tabular-nums font-semibold text-[#13665A]">
                       {c.total_confirmed_cents ? fmt(c.total_confirmed_cents) : '—'}
                     </td>
                     <td className="px-5 py-3 text-right tabular-nums text-gray-500">

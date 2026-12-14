@@ -264,7 +264,7 @@ export default function NavigatorTransitionsClient({ plans: initialPlans, connec
                     <div className="flex items-center gap-2 flex-wrap">
                       <p className="font-semibold text-gray-900">{plan.title}</p>
                       {plan.family_can_view && (
-                        <span className="text-xs rounded-full bg-green-100 text-green-700 px-2 py-0.5">Family visible</span>
+                        <span className="text-xs rounded-full bg-[#E8F5F4] text-[#13665A] px-2 py-0.5">Family visible</span>
                       )}
                     </div>
                     <p className="text-sm text-gray-500 mt-0.5">{displayName(plan.member)}</p>
@@ -314,7 +314,7 @@ export default function NavigatorTransitionsClient({ plans: initialPlans, connec
                                 <button
                                   onClick={() => handleToggleStep(plan.id, step.id, !!step.completed_at)}
                                   disabled={togglingStep === step.id}
-                                  className={`mt-0.5 flex-shrink-0 h-5 w-5 rounded border-2 flex items-center justify-center transition-colors ${step.completed_at ? 'bg-green-500 border-green-500' : 'border-gray-300 hover:border-[#1A7A6A]'}`}
+                                  className={`mt-0.5 flex-shrink-0 h-5 w-5 rounded border-2 flex items-center justify-center transition-colors ${step.completed_at ? 'bg-[#1A7A6A] border-[#1A7A6A]' : 'border-gray-300 hover:border-[#1A7A6A]'}`}
                                 >
                                   {step.completed_at && (
                                     <svg className="h-3 w-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -366,7 +366,7 @@ export default function NavigatorTransitionsClient({ plans: initialPlans, connec
                 <div className="flex gap-2 flex-shrink-0">
                   <button
                     onClick={() => handleUpdateConnectionStatus(conn.id, 'intro_sent')}
-                    className="rounded-lg bg-green-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-green-700 transition-colors"
+                    className="rounded-lg bg-[#1A7A6A] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#13665A] transition-colors"
                   >
                     Mark intro sent
                   </button>

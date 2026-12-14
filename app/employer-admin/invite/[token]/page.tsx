@@ -15,13 +15,13 @@ export default function EmployerInvitePage({ params }: Props) {
         <h2 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '0.75rem' }}>Accept Your Invitation</h2>
         <a
           href={`/signup?invite=${params.token}&type=employer`}
-          style={{ display: 'inline-block', background: '#2563eb', color: '#fff', padding: '10px 24px', borderRadius: 6, fontWeight: 600, textDecoration: 'none' }}
+          style={{ display: 'inline-block', background: '#1B3A6B', color: '#fff', padding: '10px 24px', borderRadius: 6, fontWeight: 600, textDecoration: 'none' }}
         >
           Create Account
         </a>
       </div>
       <p style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
-        Already have an account? <a href="/login" style={{ color: '#2563eb' }}>Sign in</a> to link this invitation.
+        Already have an account? <a href="/login" style={{ color: '#1B3A6B' }}>Sign in</a> to link this invitation.
       </p>
     </main>
   )

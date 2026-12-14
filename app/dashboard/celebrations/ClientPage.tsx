@@ -59,8 +59,8 @@ function statusBadge(status: string) {
   const map: Record<string, { label: string; bg: string; color: string }> = {
     pending:           { label: 'Pending',          bg: '#fef3c7', color: '#92400e' },
     navigator_review:  { label: 'Under Review',     bg: '#E8F5F4', color: '#1B3A6B' },
-    confirmed:         { label: 'Confirmed ✓',      bg: '#d1fae5', color: '#065f46' },
-    completed:         { label: 'Completed 🎉',     bg: '#d1fae5', color: '#065f46' },
+    confirmed:         { label: 'Confirmed ✓',      bg: '#E8F5F4', color: '#13665A' },
+    completed:         { label: 'Completed 🎉',     bg: '#E8F5F4', color: '#13665A' },
     cancelled:         { label: 'Cancelled',        bg: '#fee2e2', color: '#991b1b' },
   }
   const s = map[status] ?? { label: status, bg: '#f3f4f6', color: '#374151' }
@@ -288,7 +288,7 @@ export default function ClientPage() {
                     }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
                       <span style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--color-navy)' }}>{t.emoji} {t.label}</span>
-                      <span style={{ fontWeight: 700, color: t.price === 0 ? '#10b981' : 'var(--color-teal)', fontSize: '0.9rem' }}>
+                      <span style={{ fontWeight: 700, color: t.price === 0 ? '#1A7A6A' : 'var(--color-teal)', fontSize: '0.9rem' }}>
                         {t.price === 0 ? 'Free' : `$${t.price}`}
                       </span>
                     </div>

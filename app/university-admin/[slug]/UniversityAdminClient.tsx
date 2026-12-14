@@ -74,8 +74,8 @@ export default function UniversityAdminClient({
       {/* Summary */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 12, marginBottom: 24 }}>
         {[
-          { label: 'Enrolled', value: students.length, color: '#1d4ed8' },
-          { label: `Complete (${partner.hour_target}h)`, value: complete, color: '#059669' },
+          { label: 'Enrolled', value: students.length, color: '#1B3A6B' },
+          { label: `Complete (${partner.hour_target}h)`, value: complete, color: '#1A7A6A' },
           { label: 'On track', value: onTrack, color: '#d97706' },
           { label: 'At risk', value: atRisk, color: '#dc2626' },
         ].map((s) => (
@@ -101,9 +101,9 @@ export default function UniversityAdminClient({
             onClick={() => setFilter(f)}
             style={{
               padding: '8px 14px', border: '1px solid',
-              borderColor: filter === f ? '#1d4ed8' : '#e5e7eb',
-              background: filter === f ? '#eff6ff' : '#fff',
-              color: filter === f ? '#1d4ed8' : '#374151',
+              borderColor: filter === f ? '#1B3A6B' : '#e5e7eb',
+              background: filter === f ? '#E9EEF6' : '#fff',
+              color: filter === f ? '#1B3A6B' : '#374151',
               borderRadius: 7, fontSize: 13, cursor: 'pointer', fontWeight: filter === f ? 600 : 400,
             }}
           >
@@ -113,7 +113,7 @@ export default function UniversityAdminClient({
         <button
           onClick={() => downloadCsv(filtered, partner.name, partner.hour_target)}
           style={{
-            padding: '8px 16px', background: '#1d4ed8', color: '#fff',
+            padding: '8px 16px', background: '#1B3A6B', color: '#fff',
             border: 'none', borderRadius: 7, fontSize: 13, fontWeight: 600, cursor: 'pointer',
           }}
         >
@@ -135,13 +135,13 @@ export default function UniversityAdminClient({
             {filtered.map((s) => {
               const pct = Math.min(100, (s.total_hours / partner.hour_target) * 100)
               const remaining = Math.max(0, partner.hour_target - s.total_hours)
-              const statusColor = s.total_hours >= partner.hour_target ? '#059669'
+              const statusColor = s.total_hours >= partner.hour_target ? '#1A7A6A'
                 : s.total_hours >= partner.hour_target * 0.5 ? '#d97706' : '#dc2626'
               return (
                 <tr key={s.id} style={{ borderBottom: '1px solid #f3f4f6' }}>
                   <td style={{ padding: '10px 14px', fontWeight: 600 }}>
                     {s.first_name} {s.last_initial}.
-                    {s.student_id_verified && <span style={{ fontSize: 11, color: '#059669', marginLeft: 6 }}>✓ verified</span>}
+                    {s.student_id_verified && <span style={{ fontSize: 11, color: '#1A7A6A', marginLeft: 6 }}>✓ verified</span>}
                   </td>
                   <td style={{ padding: '10px 14px' }}>{s.total_hours.toFixed(1)}h</td>
                   <td style={{ padding: '10px 14px', minWidth: 120 }}>
@@ -150,14 +150,14 @@ export default function UniversityAdminClient({
                     </div>
                     <div style={{ fontSize: 11, color: '#9ca3af', marginTop: 2 }}>{pct.toFixed(0)}%</div>
                   </td>
-                  <td style={{ padding: '10px 14px', color: remaining > 0 ? '#dc2626' : '#059669' }}>
+                  <td style={{ padding: '10px 14px', color: remaining > 0 ? '#dc2626' : '#1A7A6A' }}>
                     {remaining > 0 ? `${remaining.toFixed(1)}h left` : '✅ Done'}
                   </td>
                   <td style={{ padding: '10px 14px' }}>
                     <span style={{
                       fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 10,
-                      background: s.status === 'active' ? '#dcfce7' : '#f3f4f6',
-                      color: s.status === 'active' ? '#166534' : '#6b7280',
+                      background: s.status === 'active' ? '#E8F5F4' : '#f3f4f6',
+                      color: s.status === 'active' ? '#13665A' : '#6b7280',
                     }}>{s.status}</span>
                   </td>
                 </tr>

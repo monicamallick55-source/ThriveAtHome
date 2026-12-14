@@ -8,7 +8,7 @@ export default function StatesHubPage() {
   let memberState:string|null=null,memberStateName:string|null=null,memberStateSlug:string|null=null
   return (
     <div className="min-h-screen bg-[#fafaf5]">
-      <div className="bg-[#1e3a5f] text-white py-14 px-4">
+      <div className="bg-[#1B3A6B] text-white py-14 px-4">
         <div className="max-w-4xl mx-auto">
           <div className="inline-block bg-[#0d9488] text-white text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-full mb-4">Free Resources</div>
           <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">Senior Resources by State</h1>
@@ -18,12 +18,12 @@ export default function StatesHubPage() {
       <div className="max-w-4xl mx-auto px-4 py-10">
         {memberStateName && memberStateSlug && (
           <div className="mb-10">
-            <div className="text-[13px] font-semibold text-teal-700 uppercase tracking-wider mb-3">📍 Your State</div>
-            <Link href={`/resources/states/${memberStateSlug}`} className="block bg-white border-2 border-teal-400 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all group">
+            <div className="text-[13px] font-semibold text-[#13665A] uppercase tracking-wider mb-3">📍 Your State</div>
+            <Link href={`/resources/states/${memberStateSlug}`} className="block bg-white border-2 border-[#2A9D8F] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all group">
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-[12px] text-teal-600 font-semibold uppercase tracking-wider mb-1">{memberState}</div>
-                  <h2 className="text-2xl font-bold text-[#1e3a5f] group-hover:text-teal-700">{memberStateName}</h2>
+                  <div className="text-[12px] text-[#1A7A6A] font-semibold uppercase tracking-wider mb-1">{memberState}</div>
+                  <h2 className="text-2xl font-bold text-[#1B3A6B] group-hover:text-[#13665A]">{memberStateName}</h2>
                   <p className="text-gray-500 text-[14px] mt-1">View Medicaid waivers, AAA contacts, legal aid, and more</p>
                 </div>
                 <div className="text-3xl opacity-60 ml-4">→</div>
@@ -36,14 +36,14 @@ export default function StatesHubPage() {
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
           {US_STATES_LIST.map(([abbr,name])=>(
             <Link key={abbr} href={`/resources/states/${abbrToSlug(abbr)}`} data-scard="" data-sname={name}
-              className={`flex items-center gap-2 bg-white border rounded-xl px-4 py-3 text-[14px] font-semibold hover:border-teal-400 hover:shadow-sm transition-all ${abbr===memberState?'border-teal-300 text-teal-800 bg-teal-50':'border-gray-200 text-gray-800'}`}>
+              className={`flex items-center gap-2 bg-white border rounded-xl px-4 py-3 text-[14px] font-semibold hover:border-[#2A9D8F] hover:shadow-sm transition-all ${abbr===memberState?'border-[#2A9D8F] text-[#13665A] bg-[#E8F5F4]':'border-gray-200 text-gray-800'}`}>
               <span className="text-gray-400 text-[12px] font-mono w-6">{abbr}</span>
               <span className="leading-snug">{name}</span>
               {abbr===memberState && <span className="ml-auto text-[10px]">📍</span>}
             </Link>
           ))}
         </div>
-        <div className="mt-12 bg-[#1e3a5f] rounded-2xl p-7 text-white">
+        <div className="mt-12 bg-[#1B3A6B] rounded-2xl p-7 text-white">
           <h3 className="text-lg font-bold mb-2">Want help navigating these programs?</h3>
           <p className="text-white/75 text-[14px] mb-5">ThriveAtHome navigators specialize in benefits enrollment — they know which programs your parent qualifies for.</p>
           <a href="/signup" className="inline-block bg-[#0d9488] text-white font-semibold px-5 py-2.5 rounded-lg text-[14px]">Get a navigator →</a>

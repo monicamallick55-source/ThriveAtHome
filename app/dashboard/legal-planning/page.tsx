@@ -36,7 +36,7 @@ export default function LegalPlanningPage() {
                 <div className="flex items-start gap-3">
                   <input
                     type="checkbox"
-                    className="mt-1 h-4 w-4 rounded border-gray-300 text-teal-600 focus:ring-teal-500"
+                    className="mt-1 h-4 w-4 rounded border-gray-300 text-[#1A7A6A] focus:ring-[#1A7A6A]"
                     aria-label={`Mark ${doc.title} as complete`}
                   />
                   <div>
@@ -53,7 +53,7 @@ export default function LegalPlanningPage() {
                       href={doc.guideUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs text-teal-600 hover:text-teal-800 font-medium"
+                      className="text-xs text-[#1A7A6A] hover:text-[#13665A] font-medium"
                     >
                       Learn more →
                     </a>
@@ -66,15 +66,15 @@ export default function LegalPlanningPage() {
       </section>
 
       {/* Navigator CTA */}
-      <section className="bg-teal-50 border border-teal-200 rounded-xl p-6 mb-10 flex items-start gap-4">
+      <section className="bg-[#E8F5F4] border border-[#BFE3DE] rounded-xl p-6 mb-10 flex items-start gap-4">
         <span className="text-2xl">⚖️</span>
         <div className="flex-1">
-          <h2 className="font-semibold text-teal-900 mb-1">Need help getting started?</h2>
-          <p className="text-sm text-teal-800">Our Care Navigators can refer you to elder law attorneys and help you understand your options — at no cost.</p>
+          <h2 className="font-semibold text-[#13665A] mb-1">Need help getting started?</h2>
+          <p className="text-sm text-[#13665A]">Our Care Navigators can refer you to elder law attorneys and help you understand your options — at no cost.</p>
         </div>
         <Link
           href="/dashboard"
-          className="shrink-0 bg-teal-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-teal-700 transition-colors"
+          className="shrink-0 bg-[#1A7A6A] text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-[#13665A] transition-colors"
         >
           Talk to a Navigator
         </Link>
@@ -92,7 +92,7 @@ export default function LegalPlanningPage() {
                 <span className="text-xs text-gray-400">Read guide</span>
                 <a
                   href={`/resources/legal-planning`}
-                  className="text-sm font-medium text-teal-600 hover:text-teal-800"
+                  className="text-sm font-medium text-[#1A7A6A] hover:text-[#13665A]"
                 >
                   Read guide →
                 </a>

@@ -43,9 +43,9 @@ const SERVICE_LABELS: Record<string, string> = {
 }
 
 function statusBadge(status: string): { color: string; bg: string; label: string } {
-  if (status === 'confirmed') return { color: '#1d4ed8', bg: '#dbeafe', label: 'Confirmed' }
+  if (status === 'confirmed') return { color: '#1B3A6B', bg: '#E9EEF6', label: 'Confirmed' }
   if (status === 'in_progress') return { color: '#92400e', bg: '#fef3c7', label: 'In progress' }
-  if (status === 'completed') return { color: '#065f46', bg: '#d1fae5', label: 'Completed' }
+  if (status === 'completed') return { color: '#13665A', bg: '#E8F5F4', label: 'Completed' }
   if (status === 'cancelled') return { color: '#6b7280', bg: '#f3f4f6', label: 'Cancelled' }
   return { color: '#c2410c', bg: '#fff3e0', label: 'Requested' }
 }
@@ -226,7 +226,7 @@ function ConnectedDevicesSection({ summary }: { summary: DeviceSummaryForDash | 
           </div>
           <div>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--color-text-secondary)', margin: '0 0 2px' }}>Fall protection</p>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 600, color: fallActive ? '#166534' : '#b45309', margin: '4px 0 0' }}>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 600, color: fallActive ? '#13665A' : '#b45309', margin: '4px 0 0' }}>
               {fallActive ? '● Active' : '● Not set up'}
             </p>
           </div>
@@ -446,7 +446,7 @@ function getDaysUntil(dateStr: string): number {
 function urgencyColor(days: number) {
   if (days <= 7) return { color: '#dc2626', bg: '#fef2f2' }
   if (days <= 30) return { color: '#d97706', bg: '#fffbeb' }
-  return { color: '#059669', bg: '#f0fdf4' }
+  return { color: '#1A7A6A', bg: '#E8F5F4' }
 }
 
 function UpcomingTrackedItemsSection({ items }: { items: TrackedItem[] }) {

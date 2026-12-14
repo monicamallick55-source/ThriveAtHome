@@ -45,9 +45,9 @@ interface Contribution {
 const STATUS_ORDER = ['draft', 'consent_pending', 'active', 'fulfilled', 'closed', 'withdrawn']
 const STATUS_LABELS: Record<string, { label: string; color: string }> = {
   draft:           { label: 'Draft',              color: 'bg-amber-100 text-amber-800' },
-  consent_pending: { label: 'Consent pending',    color: 'bg-blue-100 text-blue-800' },
-  active:          { label: 'Active',             color: 'bg-green-100 text-green-800' },
-  fulfilled:       { label: 'Fulfilled',          color: 'bg-teal-100 text-teal-800' },
+  consent_pending: { label: 'Consent pending',    color: 'bg-[#E9EEF6] text-[#122848]' },
+  active:          { label: 'Active',             color: 'bg-[#E8F5F4] text-[#13665A]' },
+  fulfilled:       { label: 'Fulfilled',          color: 'bg-[#E8F5F4] text-[#13665A]' },
   closed:          { label: 'Closed',             color: 'bg-gray-100 text-gray-600' },
   withdrawn:       { label: 'Withdrawn',          color: 'bg-gray-100 text-gray-500' },
 }
@@ -251,7 +251,7 @@ export default function NavigatorCampaignsPage() {
                 value={form.member_id}
                 onChange={e => setForm(f => ({ ...f, member_id: e.target.value }))}
                 required
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               >
                 <option value="">Select member…</option>
                 {members.map(m => (
@@ -263,12 +263,12 @@ export default function NavigatorCampaignsPage() {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Title <span className="text-red-500">*</span></label>
                 <input type="text" required value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]" />
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
                 <select value={form.need_category} onChange={e => setForm(f => ({ ...f, need_category: e.target.value }))}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]">
                   {CATEGORIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
                 </select>
               </div>
@@ -277,7 +277,7 @@ export default function NavigatorCampaignsPage() {
               <label className="block text-sm font-medium text-gray-700 mb-1">Story (shown to family circle) <span className="text-red-500">*</span></label>
               <textarea required value={form.story} onChange={e => setForm(f => ({ ...f, story: e.target.value }))}
                 rows={3}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]" />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
@@ -286,14 +286,14 @@ export default function NavigatorCampaignsPage() {
                   <span className="absolute left-3 top-2 text-gray-400 text-sm">$</span>
                   <input type="number" value={form.goal_amount} onChange={e => setForm(f => ({ ...f, goal_amount: e.target.value }))}
                     placeholder="0.00" min="0" step="0.01"
-                    className="w-full border border-gray-300 rounded-lg pl-7 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                    className="w-full border border-gray-300 rounded-lg pl-7 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]" />
                 </div>
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Deadline (optional)</label>
                 <input type="date" value={form.deadline} onChange={e => setForm(f => ({ ...f, deadline: e.target.value }))}
                   min={new Date().toISOString().slice(0, 10)}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]" />
               </div>
             </div>
 
@@ -304,19 +304,19 @@ export default function NavigatorCampaignsPage() {
                   <label className="block text-xs text-gray-500 mb-1">Zelle (phone/email)</label>
                   <input type="text" value={form.payment_zelle} onChange={e => setForm(f => ({ ...f, payment_zelle: e.target.value }))}
                     placeholder="555-555-5555"
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]" />
                 </div>
                 <div>
                   <label className="block text-xs text-gray-500 mb-1">Venmo handle</label>
                   <input type="text" value={form.payment_venmo} onChange={e => setForm(f => ({ ...f, payment_venmo: e.target.value }))}
                     placeholder="@username"
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]" />
                 </div>
                 <div>
                   <label className="block text-xs text-gray-500 mb-1">Other (check, cash)</label>
                   <input type="text" value={form.payment_other} onChange={e => setForm(f => ({ ...f, payment_other: e.target.value }))}
                     placeholder="e.g. Send check to Navigator"
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]" />
                 </div>
               </div>
             </div>
@@ -325,7 +325,7 @@ export default function NavigatorCampaignsPage() {
               <label className="block text-sm font-medium text-gray-700 mb-1">Navigator notes (internal only)</label>
               <textarea value={form.navigator_notes} onChange={e => setForm(f => ({ ...f, navigator_notes: e.target.value }))}
                 rows={2}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]" />
             </div>
 
             <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
@@ -336,7 +336,7 @@ export default function NavigatorCampaignsPage() {
 
             <div className="flex gap-3">
               <button type="submit" disabled={saving === 'new'}
-                className="bg-teal-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-teal-700 disabled:opacity-50 transition">
+                className="bg-[#1A7A6A] text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-[#13665A] disabled:opacity-50 transition">
                 {saving === 'new' ? 'Creating…' : 'Create campaign'}
               </button>
             </div>
@@ -392,7 +392,7 @@ export default function NavigatorCampaignsPage() {
                           <span>Goal: {fmt(c.goal_amount_cents)}</span>
                         </div>
                         <div className="w-full bg-gray-100 rounded-full h-1.5">
-                          <div className="bg-teal-500 h-1.5 rounded-full" style={{ width: `${pct}%` }} />
+                          <div className="bg-[#1A7A6A] h-1.5 rounded-full" style={{ width: `${pct}%` }} />
                         </div>
                       </div>
                     )}
@@ -410,7 +410,7 @@ export default function NavigatorCampaignsPage() {
                             <button
                               onClick={() => updateCampaign(c.id, { status: 'consent_pending' })}
                               disabled={saving === c.id}
-                              className="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-blue-700 transition disabled:opacity-50"
+                              className="bg-[#1B3A6B] text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-[#122848] transition disabled:opacity-50"
                             >
                               Start consent call
                             </button>
@@ -427,7 +427,7 @@ export default function NavigatorCampaignsPage() {
                           <button
                             onClick={() => updateCampaign(c.id, { status: 'active', member_consent: true, consent_date: new Date().toISOString() })}
                             disabled={saving === c.id}
-                            className="bg-green-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-green-700 transition disabled:opacity-50"
+                            className="bg-[#1A7A6A] text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-[#13665A] transition disabled:opacity-50"
                           >
                             Mark consent obtained → Activate
                           </button>
@@ -437,7 +437,7 @@ export default function NavigatorCampaignsPage() {
                             <button
                               onClick={() => updateCampaign(c.id, { status: 'fulfilled', fulfilled_at: new Date().toISOString() })}
                               disabled={saving === c.id}
-                              className="bg-teal-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-teal-700 transition disabled:opacity-50"
+                              className="bg-[#1A7A6A] text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-[#13665A] transition disabled:opacity-50"
                             >
                               Mark fulfilled ✓
                             </button>
@@ -480,12 +480,12 @@ export default function NavigatorCampaignsPage() {
                                     <button
                                       onClick={() => confirmContribution(contrib)}
                                       disabled={saving === contrib.id}
-                                      className="bg-green-600 text-white px-3 py-1 rounded-lg text-xs font-medium hover:bg-green-700 transition disabled:opacity-50"
+                                      className="bg-[#1A7A6A] text-white px-3 py-1 rounded-lg text-xs font-medium hover:bg-[#13665A] transition disabled:opacity-50"
                                     >
                                       {saving === contrib.id ? '…' : 'Confirm received'}
                                     </button>
                                   ) : (
-                                    <span className="text-xs text-green-600 font-medium">✓ Confirmed</span>
+                                    <span className="text-xs text-[#1A7A6A] font-medium">✓ Confirmed</span>
                                   )}
                                 </div>
                               </div>
@@ -528,7 +528,7 @@ function PaymentInfoEditor({
       <div>
         <div className="flex items-center justify-between mb-1">
           <span className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Payment info</span>
-          <button onClick={() => setEditing(true)} className="text-xs text-teal-600 hover:text-teal-800">Edit</button>
+          <button onClick={() => setEditing(true)} className="text-xs text-[#1A7A6A] hover:text-[#13665A]">Edit</button>
         </div>
         {hasPayment ? (
           <div className="text-xs text-gray-600 space-y-0.5">
@@ -557,7 +557,7 @@ function PaymentInfoEditor({
           <div key={f.label}>
             <label className="block text-xs text-gray-500 mb-1">{f.label}</label>
             <input type="text" value={f.value} onChange={e => f.set(e.target.value)} placeholder={f.placeholder}
-              className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]" />
           </div>
         ))}
       </div>
@@ -565,7 +565,7 @@ function PaymentInfoEditor({
         <button
           onClick={() => { onSave({ payment_zelle: zelle || null, payment_venmo: venmo || null, payment_other: other || null }); setEditing(false) }}
           disabled={saving}
-          className="bg-teal-600 text-white px-3 py-1 rounded-lg text-xs font-medium hover:bg-teal-700 disabled:opacity-50 transition"
+          className="bg-[#1A7A6A] text-white px-3 py-1 rounded-lg text-xs font-medium hover:bg-[#13665A] disabled:opacity-50 transition"
         >
           Save
         </button>
@@ -593,17 +593,17 @@ function NavigatorNotesEditor({
     <div>
       <div className="flex items-center justify-between mb-1">
         <span className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Navigator notes (internal)</span>
-        {!editing && <button onClick={() => setEditing(true)} className="text-xs text-teal-600 hover:text-teal-800">Edit</button>}
+        {!editing && <button onClick={() => setEditing(true)} className="text-xs text-[#1A7A6A] hover:text-[#13665A]">Edit</button>}
       </div>
       {editing ? (
         <div>
           <textarea value={notes} onChange={e => setNotes(e.target.value)} rows={3}
-            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 mb-2" />
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A] mb-2" />
           <div className="flex gap-2">
             <button
               onClick={() => { onSave(notes); setEditing(false) }}
               disabled={saving}
-              className="bg-teal-600 text-white px-3 py-1 rounded-lg text-xs font-medium hover:bg-teal-700 disabled:opacity-50 transition"
+              className="bg-[#1A7A6A] text-white px-3 py-1 rounded-lg text-xs font-medium hover:bg-[#13665A] disabled:opacity-50 transition"
             >
               Save
             </button>

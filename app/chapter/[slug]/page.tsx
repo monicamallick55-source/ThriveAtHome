@@ -7,7 +7,7 @@ export default function ChapterPage({ params }: { params: { slug: string } }) {
         <p className="text-gray-600 mb-8">Connect with ThriveAtHome members and volunteers in the {name} area.</p>
         <div className="bg-gray-50 rounded-2xl p-8 text-center text-gray-400">
           <p>Chapter events and community posts coming soon.</p>
-          <a href="/dashboard/communities" className="mt-4 inline-block text-blue-600 hover:underline text-sm">Browse all communities →</a>
+          <a href="/dashboard/communities" className="mt-4 inline-block text-[#1B3A6B] hover:underline text-sm">Browse all communities →</a>
         </div>
       </div>
     </main>

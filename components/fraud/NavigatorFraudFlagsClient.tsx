@@ -151,7 +151,7 @@ export default function NavigatorFraudFlagsClient({
               <a
                 href={`/navigator/members/${flag.members?.id}`}
                 style={{
-                  display: 'inline-block', padding: '7px 14px', background: '#1d4ed8',
+                  display: 'inline-block', padding: '7px 14px', background: '#1B3A6B',
                   color: '#fff', borderRadius: 6, fontSize: 13, fontWeight: 600,
                   textDecoration: 'none',
                 }}
@@ -168,8 +168,8 @@ export default function NavigatorFraudFlagsClient({
               )}
               {flag.family_notified_at && (
                 <div style={{
-                  padding: '7px 14px', background: '#ecfdf5', borderRadius: 6,
-                  fontSize: 12, color: '#065f46',
+                  padding: '7px 14px', background: '#E8F5F4', borderRadius: 6,
+                  fontSize: 12, color: '#13665A',
                 }}>
                   ✓ Family notified {formatDate(flag.family_notified_at)}
                 </div>
@@ -230,8 +230,8 @@ export default function NavigatorFraudFlagsClient({
                 disabled={isPending}
                 onClick={() => updateStatus(flag.id, 'resolved', resolutionNotes[flag.id])}
                 style={{
-                  padding: '7px 14px', background: '#ecfdf5', border: '1px solid #6ee7b7',
-                  borderRadius: 6, fontSize: 13, fontWeight: 600, color: '#065f46', cursor: 'pointer',
+                  padding: '7px 14px', background: '#E8F5F4', border: '1px solid #BFE3DE',
+                  borderRadius: 6, fontSize: 13, fontWeight: 600, color: '#13665A', cursor: 'pointer',
                 }}
               >
                 Mark resolved
@@ -293,8 +293,8 @@ export default function NavigatorFraudFlagsClient({
             style={{
               padding: '8px 20px', border: 'none', background: 'none', cursor: 'pointer',
               fontSize: 14, fontWeight: activeTab === tab ? 700 : 400,
-              color: activeTab === tab ? '#1d4ed8' : '#6b7280',
-              borderBottom: activeTab === tab ? '2px solid #1d4ed8' : '2px solid transparent',
+              color: activeTab === tab ? '#1B3A6B' : '#6b7280',
+              borderBottom: activeTab === tab ? '2px solid #1B3A6B' : '2px solid transparent',
               marginBottom: -2,
             }}
           >

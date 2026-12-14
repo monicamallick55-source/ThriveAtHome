@@ -110,7 +110,7 @@ const COLOR_MAP: Record<string, { bg: string; border: string; icon: string; btn:
   rose:   { bg: 'bg-rose-50',   border: 'border-rose-200',   icon: 'bg-rose-100',   btn: 'bg-rose-600 hover:bg-rose-700', tag: 'bg-rose-100 text-rose-700' },
   purple: { bg: 'bg-[#E8F5F4]', border: 'border-[#E8F5F4]', icon: 'bg-[#E8F5F4]', btn: 'bg-[#1A7A6A] hover:bg-[#1B3A6B]', tag: 'bg-[#E8F5F4] text-[#1B3A6B]' },
   amber:  { bg: 'bg-amber-50',  border: 'border-amber-200',  icon: 'bg-amber-100',  btn: 'bg-amber-600 hover:bg-amber-700', tag: 'bg-amber-100 text-amber-700' },
-  blue:   { bg: 'bg-blue-50',   border: 'border-blue-200',   icon: 'bg-blue-100',   btn: 'bg-blue-600 hover:bg-blue-700', tag: 'bg-blue-100 text-blue-700' },
+  blue:   { bg: 'bg-[#E9EEF6]',   border: 'border-[#C9D6E8]',   icon: 'bg-[#E9EEF6]',   btn: 'bg-[#1B3A6B] hover:bg-[#122848]', tag: 'bg-[#E9EEF6] text-[#122848]' },
 }
 
 export default function GriefSupportClient({ memberId, advisors, connections, transitionPlans }: Props) {
@@ -170,7 +170,7 @@ export default function GriefSupportClient({ memberId, advisors, connections, tr
       </div>
 
       {successMsg && (
-        <div className="mb-6 rounded-xl bg-green-50 border border-green-200 px-4 py-3 text-sm text-green-800">
+        <div className="mb-6 rounded-xl bg-[#E8F5F4] border border-[#BFE3DE] px-4 py-3 text-sm text-[#13665A]">
           {successMsg}
         </div>
       )}
@@ -290,7 +290,7 @@ export default function GriefSupportClient({ memberId, advisors, connections, tr
                           {CATEGORY_LABELS[advisor.advisor_type] ?? advisor.advisor_type}
                         </span>
                         {advisor.telehealth_ok && (
-                          <span className="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs text-blue-700">
+                          <span className="inline-flex items-center rounded-full bg-[#E9EEF6] px-2.5 py-0.5 text-xs text-[#122848]">
                             Telehealth available
                           </span>
                         )}
@@ -306,7 +306,7 @@ export default function GriefSupportClient({ memberId, advisors, connections, tr
 
                     <div className="flex-shrink-0">
                       {status ? (
-                        <span className="inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-800 capitalize">
+                        <span className="inline-flex items-center rounded-full bg-[#E8F5F4] px-3 py-1 text-xs font-medium text-[#13665A] capitalize">
                           {status.replace(/_/g, ' ')}
                         </span>
                       ) : (

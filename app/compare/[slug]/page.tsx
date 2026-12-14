@@ -160,7 +160,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
             >
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 500, color: 'var(--color-navy)', margin: 0 }}>{row.feature}</p>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--color-text-secondary)', margin: 0, textAlign: 'center' }}>{row.them}</p>
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: row.winner === 'us' ? '#065f46' : 'var(--color-text-secondary)', fontWeight: row.winner === 'us' ? 600 : 400, margin: 0, textAlign: 'center' }}>{row.us}</p>
+              <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: row.winner === 'us' ? '#13665A' : 'var(--color-text-secondary)', fontWeight: row.winner === 'us' ? 600 : 400, margin: 0, textAlign: 'center' }}>{row.us}</p>
             </div>
           ))}
         </div>

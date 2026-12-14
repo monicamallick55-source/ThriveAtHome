@@ -102,10 +102,10 @@ export default function PetProfiles({ memberId, canEdit = false }: Props) {
   return (
     <div style={{ fontFamily: 'var(--font-body, system-ui, sans-serif)' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-        <h3 style={{ fontSize: '17px', fontWeight: 700, color: '#1e3a5f', margin: 0 }}>🐾 My Pets</h3>
+        <h3 style={{ fontSize: '17px', fontWeight: 700, color: '#1B3A6B', margin: 0 }}>🐾 My Pets</h3>
         {canEdit && (
           <button onClick={() => setShowForm(!showForm)}
-            style={{ padding: '7px 14px', background: '#1e3a5f', color: '#fff', border: 'none', borderRadius: '7px', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}>
+            style={{ padding: '7px 14px', background: '#1B3A6B', color: '#fff', border: 'none', borderRadius: '7px', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}>
             + Add Pet
           </button>
         )}
@@ -115,7 +115,7 @@ export default function PetProfiles({ memberId, canEdit = false }: Props) {
 
       {showForm && (
         <div style={{ background: '#f8f7f4', border: '1px solid #e5e7eb', borderRadius: '10px', padding: '18px', marginBottom: '16px' }}>
-          <h4 style={{ margin: '0 0 14px', fontSize: '14px', color: '#1e3a5f' }}>Add a pet 🐾</h4>
+          <h4 style={{ margin: '0 0 14px', fontSize: '14px', color: '#1B3A6B' }}>Add a pet 🐾</h4>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '10px' }}>
             <div>
@@ -158,7 +158,7 @@ export default function PetProfiles({ memberId, canEdit = false }: Props) {
           </div>
           <div style={{ display: 'flex', gap: '8px' }}>
             <button onClick={addPet} disabled={saving || !form.name.trim()}
-              style={{ flex: 1, padding: '9px', background: saving ? '#9ca3af' : '#1e3a5f', color: '#fff', border: 'none', borderRadius: '7px', cursor: 'pointer', fontSize: '14px', fontWeight: 600 }}>
+              style={{ flex: 1, padding: '9px', background: saving ? '#9ca3af' : '#1B3A6B', color: '#fff', border: 'none', borderRadius: '7px', cursor: 'pointer', fontSize: '14px', fontWeight: 600 }}>
               {saving ? 'Saving…' : `Add ${form.name || 'pet'} 🐾`}
             </button>
             <button onClick={() => setShowForm(false)}
@@ -186,7 +186,7 @@ export default function PetProfiles({ memberId, canEdit = false }: Props) {
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px' }}>
                   <div>
                     <div style={{ fontSize: '22px', display: 'inline', marginRight: '8px' }}>{SPECIES_EMOJI[pet.species]}</div>
-                    <span style={{ fontSize: '18px', fontWeight: 700, color: '#1e3a5f' }}>{pet.name}</span>
+                    <span style={{ fontSize: '18px', fontWeight: 700, color: '#1B3A6B' }}>{pet.name}</span>
                     {pet.breed && <span style={{ fontSize: '13px', color: '#9ca3af', marginLeft: '8px' }}>{pet.breed}</span>}
 
                     <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginTop: '8px' }}>

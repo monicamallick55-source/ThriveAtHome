@@ -72,7 +72,7 @@ export default function AdminTicketDetailPage() {
             style={{ padding: '10px 24px', background: saving ? '#a5b4fc' : '#1A7A6A', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 700, fontSize: '0.875rem', cursor: saving ? 'not-allowed' : 'pointer' }}>
             {saving ? 'Saving…' : 'Save Changes'}
           </button>
-          {msg && <span style={{ fontSize: '0.82rem', color: msg.includes('Error') ? '#ef4444' : '#16a34a', fontWeight: 600 }}>{msg}</span>}
+          {msg && <span style={{ fontSize: '0.82rem', color: msg.includes('Error') ? '#ef4444' : '#1A7A6A', fontWeight: 600 }}>{msg}</span>}
         </div>
       </div>
     </div>

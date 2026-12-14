@@ -137,7 +137,7 @@ export default function SchoolAdminClient({
                     <span style={{ fontSize: 11, padding: '3px 10px', borderRadius: 10, background: '#E8F5F4', color: '#1A7A6A', fontWeight: 700 }}>
                       {GRADE_LABELS[a.grade_band]}
                     </span>
-                    <span style={{ fontSize: 11, padding: '3px 10px', borderRadius: 10, background: '#f0fdf4', color: '#166534', fontWeight: 700 }}>
+                    <span style={{ fontSize: 11, padding: '3px 10px', borderRadius: 10, background: '#E8F5F4', color: '#13665A', fontWeight: 700 }}>
                       {a.duration_minutes} min
                     </span>
                   </div>

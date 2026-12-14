@@ -78,10 +78,10 @@ export default function BlogPostPage({ params }: Props) {
       {/* Header */}
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="text-lg font-semibold text-teal-700">ThriveAtHome</Link>
+          <Link href="/" className="text-lg font-semibold text-[#13665A]">ThriveAtHome</Link>
           <nav className="flex items-center gap-6 text-sm">
-            <Link href="/blog" className="text-gray-600 hover:text-teal-700">← All Articles</Link>
-            <Link href="/signup" className="bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 font-medium">
+            <Link href="/blog" className="text-gray-600 hover:text-[#13665A]">← All Articles</Link>
+            <Link href="/signup" className="bg-[#1A7A6A] text-white px-4 py-2 rounded-lg hover:bg-[#13665A] font-medium">
               Sign up free
             </Link>
           </nav>
@@ -91,14 +91,14 @@ export default function BlogPostPage({ params }: Props) {
       <main className="max-w-3xl mx-auto px-4 py-12">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-gray-500 mb-8">
-          <Link href="/blog" className="hover:text-teal-600">Blog</Link>
+          <Link href="/blog" className="hover:text-[#1A7A6A]">Blog</Link>
           <span>›</span>
           <span className="capitalize">{post.category.replace('-', ' ')}</span>
         </nav>
 
         {/* Category + read time */}
         <div className="flex items-center gap-3 mb-4">
-          <span className="text-xs font-medium bg-teal-50 text-teal-700 px-3 py-1 rounded-full capitalize">
+          <span className="text-xs font-medium bg-[#E8F5F4] text-[#13665A] px-3 py-1 rounded-full capitalize">
             {post.category.replace(/-/g, ' ')}
           </span>
           <span className="text-sm text-gray-400">{post.readTimeMinutes} min read</span>
@@ -131,14 +131,14 @@ export default function BlogPostPage({ params }: Props) {
         </article>
 
         {/* CTA banner */}
-        <div className="mt-12 bg-teal-700 rounded-2xl p-8 text-white">
+        <div className="mt-12 bg-[#13665A] rounded-2xl p-8 text-white">
           <h2 className="text-2xl font-bold mb-2">Want personalised support?</h2>
-          <p className="text-teal-100 mb-6 leading-relaxed">
+          <p className="text-[#E8F5F4] mb-6 leading-relaxed">
             ThriveAtHome gives you a daily AI companion call, a real human buddy, and a Care Navigator who handles the hard stuff — so you can age at home on your own terms.
           </p>
           <Link
             href="/signup"
-            className="inline-block bg-white text-teal-700 font-semibold px-6 py-3 rounded-xl hover:bg-teal-50 transition-colors"
+            className="inline-block bg-white text-[#13665A] font-semibold px-6 py-3 rounded-xl hover:bg-[#E8F5F4] transition-colors"
           >
             Start free today →
           </Link>
@@ -153,12 +153,12 @@ export default function BlogPostPage({ params }: Props) {
                 <Link
                   key={related.slug}
                   href={`/blog/${related.slug}`}
-                  className="group border border-gray-200 rounded-xl p-5 hover:shadow-md hover:border-teal-300 transition-all bg-white"
+                  className="group border border-gray-200 rounded-xl p-5 hover:shadow-md hover:border-[#2A9D8F] transition-all bg-white"
                 >
-                  <span className="text-xs font-medium bg-teal-50 text-teal-700 px-2 py-1 rounded-full capitalize mb-3 inline-block">
+                  <span className="text-xs font-medium bg-[#E8F5F4] text-[#13665A] px-2 py-1 rounded-full capitalize mb-3 inline-block">
                     {related.category.replace(/-/g, ' ')}
                   </span>
-                  <h3 className="font-semibold text-gray-900 group-hover:text-teal-700 leading-snug mb-2">
+                  <h3 className="font-semibold text-gray-900 group-hover:text-[#13665A] leading-snug mb-2">
                     {related.title}
                   </h3>
                   <p className="text-sm text-gray-500">{related.readTimeMinutes} min read</p>

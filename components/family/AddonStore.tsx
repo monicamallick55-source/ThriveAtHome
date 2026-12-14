@@ -92,7 +92,7 @@ export default function AddonStore({ memberId }: Props) {
 
   return (
     <div style={{ fontFamily: 'var(--font-body, system-ui, sans-serif)' }}>
-      <h3 style={{ fontSize: '17px', fontWeight: 700, color: '#1e3a5f', margin: '0 0 6px' }}>✨ Premium Add-ons</h3>
+      <h3 style={{ fontSize: '17px', fontWeight: 700, color: '#1B3A6B', margin: '0 0 6px' }}>✨ Premium Add-ons</h3>
       <p style={{ fontSize: '14px', color: '#6b7280', margin: '0 0 20px', lineHeight: 1.5 }}>
         Enhance your loved one's experience with additional services.
       </p>
@@ -101,12 +101,12 @@ export default function AddonStore({ memberId }: Props) {
 
       {/* Active add-ons */}
       {activeAddons.length > 0 && (
-        <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '10px', padding: '14px 18px', marginBottom: '20px' }}>
-          <div style={{ fontSize: '13px', fontWeight: 700, color: '#166534', marginBottom: '10px' }}>✓ Active add-ons</div>
+        <div style={{ background: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: '10px', padding: '14px 18px', marginBottom: '20px' }}>
+          <div style={{ fontSize: '13px', fontWeight: 700, color: '#13665A', marginBottom: '10px' }}>✓ Active add-ons</div>
           <div style={{ display: 'grid', gap: '8px' }}>
             {activeAddons.map(a => (
               <div key={a.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px' }}>
-                <span style={{ color: '#166534', fontWeight: 600 }}>{SKU_EMOJI[a.sku] ?? '✦'} {a.sku_detail.name}</span>
+                <span style={{ color: '#13665A', fontWeight: 600 }}>{SKU_EMOJI[a.sku] ?? '✦'} {a.sku_detail.name}</span>
                 <span style={{ color: '#9ca3af' }}>
                   {a.paid_through_date ? `Active through ${new Date(a.paid_through_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}` : 'Active'}
                 </span>
@@ -124,13 +124,13 @@ export default function AddonStore({ memberId }: Props) {
           const highlights = SKU_HIGHLIGHTS[sku.slug] ?? []
 
           return (
-            <div key={sku.slug} style={{ background: '#fff', borderRadius: '12px', padding: '20px', boxShadow: '0 1px 4px rgba(0,0,0,0.07)', border: isActive ? '1px solid #bbf7d0' : '1px solid #f3f4f6' }}>
+            <div key={sku.slug} style={{ background: '#fff', borderRadius: '12px', padding: '20px', boxShadow: '0 1px 4px rgba(0,0,0,0.07)', border: isActive ? '1px solid #BFE3DE' : '1px solid #f3f4f6' }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
                 <div style={{ flex: 1 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
                     <span style={{ fontSize: '22px' }}>{SKU_EMOJI[sku.slug] ?? '✦'}</span>
-                    <h4 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#1e3a5f' }}>{sku.name}</h4>
-                    <span style={{ fontSize: '15px', fontWeight: 700, color: '#166534', marginLeft: 'auto' }}>{formatPrice(sku.price_cents, sku.billing_interval)}</span>
+                    <h4 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#1B3A6B' }}>{sku.name}</h4>
+                    <span style={{ fontSize: '15px', fontWeight: 700, color: '#13665A', marginLeft: 'auto' }}>{formatPrice(sku.price_cents, sku.billing_interval)}</span>
                   </div>
                   <p style={{ fontSize: '13px', color: '#6b7280', margin: '0 0 10px', lineHeight: 1.5 }}>{sku.description}</p>
                   {highlights.length > 0 && (
@@ -145,12 +145,12 @@ export default function AddonStore({ memberId }: Props) {
 
               <div style={{ marginTop: '14px' }}>
                 {isActive && !isPerUnit ? (
-                  <div style={{ fontSize: '13px', color: '#166534', fontWeight: 600 }}>✓ Active</div>
+                  <div style={{ fontSize: '13px', color: '#13665A', fontWeight: 600 }}>✓ Active</div>
                 ) : (
                   <button
                     onClick={() => purchase(sku.slug, isPerUnit)}
                     disabled={purchasing === sku.slug}
-                    style={{ padding: '9px 20px', background: purchasing === sku.slug ? '#9ca3af' : '#1e3a5f', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '14px', fontWeight: 600 }}
+                    style={{ padding: '9px 20px', background: purchasing === sku.slug ? '#9ca3af' : '#1B3A6B', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer', fontSize: '14px', fontWeight: 600 }}
                   >
                     {purchasing === sku.slug ? 'Processing…' : `Get started — ${formatPrice(sku.price_cents, sku.billing_interval)}`}
                   </button>

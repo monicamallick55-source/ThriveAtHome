@@ -3,10 +3,10 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 
 const STATUS_COLORS: Record<string, string> = {
-  open: '#fef3c7', in_progress: '#dbeafe', resolved: '#dcfce7', closed: '#f3f4f6',
+  open: '#fef3c7', in_progress: '#E9EEF6', resolved: '#E8F5F4', closed: '#f3f4f6',
 }
 const STATUS_TEXT: Record<string, string> = {
-  open: '#92400e', in_progress: '#1e40af', resolved: '#16a34a', closed: '#6b7280',
+  open: '#92400e', in_progress: '#122848', resolved: '#1A7A6A', closed: '#6b7280',
 }
 const PRIORITY_COLOR: Record<string, string> = {
   urgent: '#ef4444', normal: '#6b7280', low: '#9ca3af',
@@ -54,8 +54,8 @@ export default async function AdminSupportPage({
         {[
           { label: 'Total', value: counts.total, color: '#1f2937' },
           { label: 'Open', value: counts.open, color: '#d97706' },
-          { label: 'In Progress', value: counts.in_progress, color: '#2563eb' },
-          { label: 'Resolved', value: counts.resolved, color: '#16a34a' },
+          { label: 'In Progress', value: counts.in_progress, color: '#1B3A6B' },
+          { label: 'Resolved', value: counts.resolved, color: '#1A7A6A' },
         ].map(s => (
           <div key={s.label} style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 12, padding: '16px 20px', textAlign: 'center' }}>
             <div style={{ fontSize: '1.8rem', fontWeight: 800, color: s.color }}>{s.value}</div>

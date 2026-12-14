@@ -123,7 +123,7 @@ export default function QuinnWidget({ label = 'Talk to Quinn', variant = 'teal',
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', ...floatingCard }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: 'var(--font-body)', fontSize: '14px', color: 'var(--color-teal)', fontWeight: 600 }}>
-          <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#22c55e', display: 'inline-block', animation: 'pulse 1.5s ease-in-out infinite' }} aria-hidden="true" />
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#1A7A6A', display: 'inline-block', animation: 'pulse 1.5s ease-in-out infinite' }} aria-hidden="true" />
           Talking with Quinn
         </span>
         <button onClick={endCall} style={{ ...baseBtn, ...variantStyles.ghost, fontSize: '14px', padding: '8px 16px', color: '#dc2626', borderColor: '#dc2626' }}>

@@ -16,11 +16,11 @@ const EVENT_TYPE_LABELS: Record<string, string> = {
 
 const STATUS_BADGES: Record<string, { label: string; bg: string; color: string }> = {
   pending:    { label: 'Pending',    bg: '#fef3c7', color: '#92400e' },
-  processing: { label: 'Processing', bg: '#dbeafe', color: '#1e40af' },
-  shipped:    { label: 'Shipped',    bg: '#d1fae5', color: '#065f46' },
-  delivered:  { label: 'Delivered',  bg: '#ecfdf5', color: '#047857' },
-  paid:       { label: 'Paid',       bg: '#d1fae5', color: '#065f46' },
-  active:     { label: 'Active',     bg: '#dbeafe', color: '#1e40af' },
+  processing: { label: 'Processing', bg: '#E9EEF6', color: '#122848' },
+  shipped:    { label: 'Shipped',    bg: '#E8F5F4', color: '#13665A' },
+  delivered:  { label: 'Delivered',  bg: '#E8F5F4', color: '#13665A' },
+  paid:       { label: 'Paid',       bg: '#E8F5F4', color: '#13665A' },
+  active:     { label: 'Active',     bg: '#E9EEF6', color: '#122848' },
   completed:  { label: 'Completed',  bg: '#f3f4f6', color: '#6b7280' },
   in_review:  { label: 'In Review',  bg: '#fef3c7', color: '#92400e' },
 }
@@ -164,7 +164,7 @@ function StripeCardForm({
           onClick={handlePay}
           disabled={paying || !ready}
           style={{
-            flex: 1, padding: '10px 0', background: paying ? '#6b7280' : '#1d4ed8',
+            flex: 1, padding: '10px 0', background: paying ? '#6b7280' : '#1B3A6B',
             color: '#fff', border: 'none', borderRadius: 7, fontSize: 14,
             fontWeight: 700, cursor: paying ? 'wait' : 'pointer',
           }}
@@ -310,7 +310,7 @@ function GiftSendModal({
               <button
                 type="submit" disabled={sending}
                 style={{
-                  flex: 1, padding: '10px 0', background: sending ? '#6b7280' : '#1d4ed8',
+                  flex: 1, padding: '10px 0', background: sending ? '#6b7280' : '#1B3A6B',
                   color: '#fff', border: 'none', borderRadius: 7, fontSize: 14,
                   fontWeight: 700, cursor: sending ? 'wait' : 'pointer',
                 }}
@@ -513,8 +513,8 @@ export default function CelebrationsClient({
             style={{
               padding: '8px 18px', border: 'none', background: 'none', cursor: 'pointer',
               fontSize: 13, fontWeight: activeTab === t.id ? 700 : 400, whiteSpace: 'nowrap',
-              color: activeTab === t.id ? '#1d4ed8' : '#6b7280',
-              borderBottom: activeTab === t.id ? '2px solid #1d4ed8' : '2px solid transparent',
+              color: activeTab === t.id ? '#1B3A6B' : '#6b7280',
+              borderBottom: activeTab === t.id ? '2px solid #1B3A6B' : '2px solid transparent',
               marginBottom: -2,
             }}
           >{t.label}</button>
@@ -528,7 +528,7 @@ export default function CelebrationsClient({
             <button
               onClick={() => setShowEventForm(true)}
               style={{
-                padding: '9px 18px', background: '#1d4ed8', color: '#fff',
+                padding: '9px 18px', background: '#1B3A6B', color: '#fff',
                 border: 'none', borderRadius: 7, fontSize: 13, fontWeight: 600,
                 cursor: 'pointer', marginBottom: 20,
               }}
@@ -588,7 +588,7 @@ export default function CelebrationsClient({
               )}
               <div style={{ display: 'flex', gap: 8 }}>
                 <button type="submit" disabled={eSaving} style={{
-                  padding: '8px 18px', background: '#1d4ed8', color: '#fff', border: 'none',
+                  padding: '8px 18px', background: '#1B3A6B', color: '#fff', border: 'none',
                   borderRadius: 7, fontSize: 13, fontWeight: 600, cursor: 'pointer',
                 }}>
                   {eSaving ? 'Saving…' : 'Save event'}
@@ -623,7 +623,7 @@ export default function CelebrationsClient({
                   {ev.notes && <div style={{ fontSize: 12, color: '#9ca3af', marginTop: 2 }}>{ev.notes}</div>}
                 </div>
                 <div style={{
-                  background: '#eff6ff', color: '#1d4ed8',
+                  background: '#E9EEF6', color: '#1B3A6B',
                   padding: '4px 10px', borderRadius: 12, fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap',
                 }}>
                   {daysUntil(ev.event_date)}
@@ -650,10 +650,10 @@ export default function CelebrationsClient({
               <div style={{ fontWeight: 600 }}>Ask your family to plan a celebration for you!</div>
             </div>
           ) : cDone ? (
-            <div style={{ background: '#ecfdf5', border: '1px solid #6ee7b7', borderRadius: 10, padding: '20px 18px' }}>
+            <div style={{ background: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: 10, padding: '20px 18px' }}>
               <div style={{ fontSize: 24, marginBottom: 8 }}>🎉</div>
-              <div style={{ fontWeight: 700, color: '#065f46' }}>Celebration planned!</div>
-              <div style={{ fontSize: 13, color: '#047857', marginTop: 4 }}>
+              <div style={{ fontWeight: 700, color: '#13665A' }}>Celebration planned!</div>
+              <div style={{ fontSize: 13, color: '#13665A', marginTop: 4 }}>
                 A care navigator will be in touch to help coordinate.
               </div>
             </div>
@@ -672,15 +672,15 @@ export default function CelebrationsClient({
                     key={t.value}
                     style={{
                       display: 'flex', alignItems: 'flex-start', gap: 12,
-                      padding: '14px 16px', border: `2px solid ${cTier === t.value ? '#1d4ed8' : '#e5e7eb'}`,
+                      padding: '14px 16px', border: `2px solid ${cTier === t.value ? '#1B3A6B' : '#e5e7eb'}`,
                       borderRadius: 10, marginBottom: 10, cursor: 'pointer',
-                      background: cTier === t.value ? '#eff6ff' : '#fff',
+                      background: cTier === t.value ? '#E9EEF6' : '#fff',
                     }}
                   >
                     <input
                       type="radio" name="tier" value={t.value}
                       checked={cTier === t.value} onChange={() => setCTier(t.value)}
-                      style={{ marginTop: 2, accentColor: '#1d4ed8' }}
+                      style={{ marginTop: 2, accentColor: '#1B3A6B' }}
                     />
                     <div>
                       <div style={{ fontWeight: 700, fontSize: 15 }}>{t.label}</div>
@@ -710,7 +710,7 @@ export default function CelebrationsClient({
               <button
                 type="submit" disabled={cSaving || !cDate}
                 style={{
-                  padding: '10px 24px', background: '#1d4ed8', color: '#fff',
+                  padding: '10px 24px', background: '#1B3A6B', color: '#fff',
                   border: 'none', borderRadius: 7, fontSize: 14, fontWeight: 700,
                   cursor: cSaving ? 'wait' : 'pointer', opacity: !cDate ? 0.5 : 1, width: '100%',
                 }}
@@ -731,7 +731,7 @@ export default function CelebrationsClient({
       {activeTab === 'gifts' && (
         <div>
           {giftSentSuccess && (
-            <div style={{ background: '#ecfdf5', border: '1px solid #6ee7b7', borderRadius: 10, padding: '14px 16px', marginBottom: 16 }}>
+            <div style={{ background: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: 10, padding: '14px 16px', marginBottom: 16 }}>
               🎉 <strong>{giftSentSuccess}</strong> sent successfully!
             </div>
           )}
@@ -743,10 +743,10 @@ export default function CelebrationsClient({
                 key={cat}
                 onClick={() => setGiftCategory(cat)}
                 style={{
-                  padding: '5px 14px', border: `1px solid ${giftCategory === cat ? '#1d4ed8' : '#d1d5db'}`,
+                  padding: '5px 14px', border: `1px solid ${giftCategory === cat ? '#1B3A6B' : '#d1d5db'}`,
                   borderRadius: 20, fontSize: 12, fontWeight: giftCategory === cat ? 700 : 400,
-                  background: giftCategory === cat ? '#eff6ff' : '#fff',
-                  color: giftCategory === cat ? '#1d4ed8' : '#6b7280',
+                  background: giftCategory === cat ? '#E9EEF6' : '#fff',
+                  color: giftCategory === cat ? '#1B3A6B' : '#6b7280',
                   cursor: 'pointer', textTransform: 'capitalize',
                 }}
               >{cat}</button>
@@ -765,7 +765,7 @@ export default function CelebrationsClient({
                   transition: 'box-shadow 0.15s, border-color 0.15s',
                   display: 'flex', flexDirection: 'column', gap: 6,
                 }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = '#1d4ed8'; (e.currentTarget as HTMLButtonElement).style.boxShadow = '0 2px 8px rgba(29,78,216,0.1)' }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = '#1B3A6B'; (e.currentTarget as HTMLButtonElement).style.boxShadow = '0 2px 8px rgba(29,78,216,0.1)' }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.borderColor = '#e5e7eb'; (e.currentTarget as HTMLButtonElement).style.boxShadow = 'none' }}
               >
                 <div style={{ fontSize: 28 }}>{g.emoji}</div>
@@ -773,7 +773,7 @@ export default function CelebrationsClient({
                 <div style={{ fontSize: 12, color: '#6b7280', lineHeight: 1.4 }}>{g.description}</div>
                 <div style={{
                   marginTop: 4, fontWeight: 700, fontSize: 14,
-                  color: g.amountCents ? '#1d4ed8' : '#059669',
+                  color: g.amountCents ? '#1B3A6B' : '#1A7A6A',
                 }}>{fmt(g.amountCents)}</div>
               </button>
             ))}

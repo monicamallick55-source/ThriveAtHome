@@ -24,7 +24,7 @@ export default async function ServicesPage() {
             <div key={b.id} className="bg-white rounded-xl border border-gray-100 p-4">
               <div className="flex justify-between items-start">
                 <div><p className="font-semibold capitalize">{b.service_type?.replace(/_/g, ' ')}</p>{b.notes && <p className="text-sm text-gray-600 mt-1">{b.notes}</p>}</div>
-                <span className={`text-xs px-2 py-1 rounded-full font-medium ${b.status === 'completed' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}`}>{b.status}</span>
+                <span className={`text-xs px-2 py-1 rounded-full font-medium ${b.status === 'completed' ? 'bg-[#E8F5F4] text-[#13665A]' : 'bg-yellow-100 text-yellow-700'}`}>{b.status}</span>
               </div>
             </div>
           ))}

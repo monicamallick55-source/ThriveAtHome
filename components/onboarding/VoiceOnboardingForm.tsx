@@ -201,7 +201,7 @@ function ManualFallbackForm({
       <button
         type="submit"
         disabled={submitting}
-        className="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-3 rounded-xl text-base disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full bg-[#1A7A6A] hover:bg-[#13665A] text-white font-semibold py-3 rounded-xl text-base disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {submitting ? 'Saving your information…' : 'Complete sign up'}
       </button>
@@ -296,7 +296,7 @@ function FieldRow({
       <span className="text-sm text-gray-500">{label}</span>
       <span className="text-sm font-medium text-gray-900 flex items-center gap-1.5">
         {value}
-        {confirmed && <span className="text-green-500 text-xs">✓ confirmed</span>}
+        {confirmed && <span className="text-[#1A7A6A] text-xs">✓ confirmed</span>}
       </span>
     </div>
   )
@@ -431,7 +431,7 @@ export function VoiceOnboardingForm({ sessionId, initialFields = {} }: VoiceOnbo
         <div className="flex items-center gap-2 mb-1">
           <div
             className={`w-2 h-2 rounded-full ${
-              status === 'in_progress' ? 'bg-green-400 animate-pulse' : 'bg-gray-300'
+              status === 'in_progress' ? 'bg-[#2A9D8F] animate-pulse' : 'bg-gray-300'
             }`}
           />
           <span className="text-sm font-medium text-gray-500">
@@ -483,7 +483,7 @@ export function VoiceOnboardingForm({ sessionId, initialFields = {} }: VoiceOnbo
       {/* Submitting overlay */}
       {submitting && (
         <div className="text-center py-6">
-          <div className="inline-block w-6 h-6 border-2 border-teal-500 border-t-transparent rounded-full animate-spin mb-2" />
+          <div className="inline-block w-6 h-6 border-2 border-[#1A7A6A] border-t-transparent rounded-full animate-spin mb-2" />
           <p className="text-sm text-gray-500">Setting up your account…</p>
         </div>
       )}
@@ -500,7 +500,7 @@ export function VoiceOnboardingForm({ sessionId, initialFields = {} }: VoiceOnbo
 
       {/* Pending confirmation state */}
       {status === 'pending_confirmation' && (
-        <div className="bg-blue-50 border border-blue-100 rounded-2xl p-4 text-sm text-blue-800">
+        <div className="bg-[#E9EEF6] border border-[#E9EEF6] rounded-2xl p-4 text-sm text-[#122848]">
           Quinn is reading your information back to you. Say <strong>"yes"</strong> to confirm
           or <strong>"change [field]"</strong> to correct anything.
         </div>
@@ -512,7 +512,7 @@ export function VoiceOnboardingForm({ sessionId, initialFields = {} }: VoiceOnbo
           Having trouble with the call?{' '}
           <button
             onClick={() => setRecoveryOption('fill_manually')}
-            className="text-teal-600 underline"
+            className="text-[#1A7A6A] underline"
           >
             Fill the form instead
           </button>

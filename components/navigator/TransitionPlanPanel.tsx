@@ -84,19 +84,19 @@ export default function TransitionPlanPanel({ memberId, memberName }: Props) {
   }
 
   const STATUS_COLOR: Record<string, string> = {
-    active: '#166534',
+    active: '#13665A',
     on_hold: '#92400e',
-    completed: '#1e3a5f',
+    completed: '#1B3A6B',
     cancelled: '#991b1b',
   }
 
   return (
     <div style={{ fontFamily: 'var(--font-body, system-ui, sans-serif)' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-        <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#1e3a5f', margin: 0 }}>🏠 Transition Plans</h3>
+        <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#1B3A6B', margin: 0 }}>🏠 Transition Plans</h3>
         <button
           onClick={() => setShowForm(!showForm)}
-          style={{ padding: '7px 14px', background: '#1e3a5f', color: '#fff', border: 'none', borderRadius: '7px', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}
+          style={{ padding: '7px 14px', background: '#1B3A6B', color: '#fff', border: 'none', borderRadius: '7px', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}
         >
           + New Plan
         </button>
@@ -104,7 +104,7 @@ export default function TransitionPlanPanel({ memberId, memberName }: Props) {
 
       {showForm && (
         <div style={{ background: '#f8f7f4', border: '1px solid #e5e7eb', borderRadius: '10px', padding: '18px', marginBottom: '16px' }}>
-          <h4 style={{ margin: '0 0 14px', fontSize: '14px', color: '#1e3a5f' }}>New transition plan for {memberName}</h4>
+          <h4 style={{ margin: '0 0 14px', fontSize: '14px', color: '#1B3A6B' }}>New transition plan for {memberName}</h4>
 
           <label style={{ display: 'block', fontSize: '12px', color: '#6b7280', marginBottom: '4px' }}>Plan Type</label>
           <select value={formType} onChange={e => { setFormType(e.target.value); setFormTitle(PLAN_TYPES.find(t => t.value === e.target.value)?.label.replace(/^[^\s]+ /, '') ?? 'Transition Plan') }}
@@ -129,7 +129,7 @@ export default function TransitionPlanPanel({ memberId, memberName }: Props) {
 
           <div style={{ display: 'flex', gap: '8px' }}>
             <button onClick={createPlan} disabled={creating || !formTitle.trim()}
-              style={{ flex: 1, padding: '9px', background: creating ? '#9ca3af' : '#1e3a5f', color: '#fff', border: 'none', borderRadius: '7px', cursor: creating ? 'default' : 'pointer', fontSize: '14px', fontWeight: 600 }}>
+              style={{ flex: 1, padding: '9px', background: creating ? '#9ca3af' : '#1B3A6B', color: '#fff', border: 'none', borderRadius: '7px', cursor: creating ? 'default' : 'pointer', fontSize: '14px', fontWeight: 600 }}>
               {creating ? 'Creating…' : 'Create 6-week plan'}
             </button>
             <button onClick={() => setShowForm(false)}
@@ -156,7 +156,7 @@ export default function TransitionPlanPanel({ memberId, memberName }: Props) {
                 style={{ background: '#fff', borderRadius: '10px', padding: '16px', boxShadow: '0 1px 3px rgba(0,0,0,0.06)', textDecoration: 'none', color: 'inherit', display: 'block', border: '1px solid #f3f4f6' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                   <div>
-                    <div style={{ fontSize: '15px', fontWeight: 700, color: '#1e3a5f' }}>{plan.title}</div>
+                    <div style={{ fontSize: '15px', fontWeight: 700, color: '#1B3A6B' }}>{plan.title}</div>
                     {plan.target_date && <div style={{ fontSize: '12px', color: '#9ca3af', marginTop: '3px' }}>Target: {new Date(plan.target_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</div>}
                   </div>
                   <span style={{ fontSize: '12px', fontWeight: 700, color: STATUS_COLOR[plan.status] ?? '#6b7280', background: '#f3f4f6', padding: '3px 10px', borderRadius: '10px' }}>
@@ -171,7 +171,7 @@ export default function TransitionPlanPanel({ memberId, memberName }: Props) {
                     <span>{pct}%</span>
                   </div>
                   <div style={{ background: '#e5e7eb', borderRadius: '99px', height: '6px' }}>
-                    <div style={{ background: '#166534', height: '100%', width: `${pct}%`, borderRadius: '99px' }} />
+                    <div style={{ background: '#13665A', height: '100%', width: `${pct}%`, borderRadius: '99px' }} />
                   </div>
                 </div>
 

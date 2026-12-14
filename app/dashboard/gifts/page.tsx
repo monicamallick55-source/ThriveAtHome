@@ -17,12 +17,12 @@ export default async function GiftsPage() {
 
   return (
     <div style={{ maxWidth: '720px', margin: '0 auto', padding: '32px 20px', fontFamily: 'var(--font-body)' }}>
-      <Link href="/dashboard" style={{ fontSize: '14px', color: '#2d6a4f', textDecoration: 'none' }}>← Dashboard</Link>
+      <Link href="/dashboard" style={{ fontSize: '14px', color: '#13665A', textDecoration: 'none' }}>← Dashboard</Link>
       <h1 style={{ fontSize: '28px', fontWeight: 700, color: '#1a1a1a', margin: '16px 0 8px' }}>Gifts &amp; Giving</h1>
       <p style={{ color: '#555', marginBottom: '32px' }}>Send thoughtful gifts to friends and family in the community.</p>
-      <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '12px', padding: '24px' }}>
-        <p style={{ color: '#166534', marginBottom: '16px' }}>Gift sending is available on the Thrive Complete plan.</p>
-        <Link href="/dashboard/plan" style={{ color: '#2d6a4f', fontWeight: 600, textDecoration: 'none' }}>See plans →</Link>
+      <div style={{ background: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: '12px', padding: '24px' }}>
+        <p style={{ color: '#13665A', marginBottom: '16px' }}>Gift sending is available on the Thrive Complete plan.</p>
+        <Link href="/dashboard/plan" style={{ color: '#13665A', fontWeight: 600, textDecoration: 'none' }}>See plans →</Link>
       </div>
     </div>
   )

@@ -30,13 +30,13 @@ interface Props {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  applied: 'bg-blue-100 text-blue-700',
-  enrolled: 'bg-green-100 text-green-700',
+  applied: 'bg-[#E9EEF6] text-[#122848]',
+  enrolled: 'bg-[#E8F5F4] text-[#13665A]',
   training_scheduled: 'bg-[#E8F5F4] text-[#1B3A6B]',
   inspected: 'bg-[#E8F5F4] text-[#1B3A6B]',
   proposal_sent: 'bg-orange-100 text-orange-700',
-  work_in_progress: 'bg-teal-100 text-teal-700',
-  complete: 'bg-green-200 text-green-800',
+  work_in_progress: 'bg-[#E8F5F4] text-[#13665A]',
+  complete: 'bg-[#BFE3DE] text-[#13665A]',
 }
 
 export default function HomeSafetyVolunteerClient({ assignments }: Props) {
@@ -125,7 +125,7 @@ export default function HomeSafetyVolunteerClient({ assignments }: Props) {
           {assignments.map(a => (
             <button key={a.id} onClick={() => setSelected(a.id)}
               className={`shrink-0 px-3 py-1.5 rounded-full text-sm font-medium border transition-colors
-                ${selected === a.id ? 'bg-teal-600 text-white border-teal-600' : 'border-gray-300 text-gray-600'}`}>
+                ${selected === a.id ? 'bg-[#1A7A6A] text-white border-[#1A7A6A]' : 'border-gray-300 text-gray-600'}`}>
               {a.member?.preferred_name ?? a.member?.full_name ?? 'Home'}
             </button>
           ))}
@@ -141,7 +141,7 @@ export default function HomeSafetyVolunteerClient({ assignments }: Props) {
                 <p className="font-semibold text-gray-900">{assignment.member?.full_name}</p>
                 {assignment.member?.city && <p className="text-sm text-gray-500">{assignment.member.city}, {assignment.member.state}</p>}
                 {assignment.member?.phone && (
-                  <a href={`tel:${assignment.member.phone}`} className="text-sm text-teal-600 mt-0.5 block">{assignment.member.phone}</a>
+                  <a href={`tel:${assignment.member.phone}`} className="text-sm text-[#1A7A6A] mt-0.5 block">{assignment.member.phone}</a>
                 )}
                 <p className="text-xs text-gray-400 mt-1">{assignment.home_type.replace(/_/g,' ')} · {assignment.program?.name}</p>
               </div>
@@ -158,13 +158,13 @@ export default function HomeSafetyVolunteerClient({ assignments }: Props) {
               <h2 className="font-semibold text-gray-900">Home Inspection Checklist</h2>
               {!latestCheck && (
                 <button onClick={scheduleCheck} disabled={saving}
-                  className="text-xs px-3 py-1.5 bg-teal-600 text-white rounded-lg">
+                  className="text-xs px-3 py-1.5 bg-[#1A7A6A] text-white rounded-lg">
                   Schedule inspection
                 </button>
               )}
               {latestCheck && latestCheck.status !== 'completed' && (
                 <button onClick={saveChecklist} disabled={saving}
-                  className="text-xs px-3 py-1.5 bg-teal-600 text-white rounded-lg">
+                  className="text-xs px-3 py-1.5 bg-[#1A7A6A] text-white rounded-lg">
                   {saving ? 'Saving…' : 'Save checklist'}
                 </button>
               )}
@@ -188,7 +188,7 @@ export default function HomeSafetyVolunteerClient({ assignments }: Props) {
                                 <button key={r} onClick={() => toggleItem(item.key, 'result', r)}
                                   className={`text-xs px-2 py-0.5 rounded border font-medium transition-colors
                                     ${result === r
-                                      ? r === 'ok' ? 'bg-green-500 text-white border-green-500'
+                                      ? r === 'ok' ? 'bg-[#1A7A6A] text-white border-[#1A7A6A]'
                                         : r === 'concern' ? 'bg-red-500 text-white border-red-500'
                                         : 'bg-gray-300 text-gray-700 border-gray-300'
                                       : 'border-gray-200 text-gray-400 hover:border-gray-300'}`}>
@@ -237,12 +237,12 @@ export default function HomeSafetyVolunteerClient({ assignments }: Props) {
                             if (proposalId) markLineVerified(line.id, proposalId)
                           }}
                           disabled={saving}
-                          className="text-xs px-3 py-1 bg-green-600 text-white rounded-lg"
+                          className="text-xs px-3 py-1 bg-[#1A7A6A] text-white rounded-lg"
                         >
                           Confirm done ✓
                         </button>
                       ) : line.verified_by_volunteer_at ? (
-                        <span className="text-xs text-green-600 font-medium">Verified ✓</span>
+                        <span className="text-xs text-[#1A7A6A] font-medium">Verified ✓</span>
                       ) : (
                         <span className={`text-xs px-2 py-0.5 rounded-full ${
                           line.work_order_status === 'scheduled' ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-500'
@@ -255,7 +255,7 @@ export default function HomeSafetyVolunteerClient({ assignments }: Props) {
             </div>
           )}
 
-          {msg && <p className="text-sm text-blue-700 bg-blue-50 rounded-lg p-3">{msg}</p>}
+          {msg && <p className="text-sm text-[#122848] bg-[#E9EEF6] rounded-lg p-3">{msg}</p>}
         </div>
       )}
     </div>

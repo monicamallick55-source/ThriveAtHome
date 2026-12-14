@@ -33,8 +33,8 @@ type TransitionPlan = {
 
 function statusBadge(status: string) {
   const map: Record<string, { label: string; bg: string; color: string }> = {
-    active:    { label: 'Active',     bg: '#dbeafe', color: '#1e40af' },
-    completed: { label: 'Completed ✓', bg: '#d1fae5', color: '#065f46' },
+    active:    { label: 'Active',     bg: '#E9EEF6', color: '#122848' },
+    completed: { label: 'Completed ✓', bg: '#E8F5F4', color: '#13665A' },
     cancelled: { label: 'Cancelled',  bg: '#fee2e2', color: '#991b1b' },
     on_hold:   { label: 'On Hold',    bg: '#fef3c7', color: '#92400e' },
   }
@@ -172,7 +172,7 @@ export default function ClientPage() {
                       <div style={{
                         height: '100%', borderRadius: 99,
                         width: `${(selected.steps.filter(s => s.completed).length / selected.steps.length) * 100}%`,
-                        background: selected.status === 'completed' ? '#10b981' : 'var(--color-teal)',
+                        background: selected.status === 'completed' ? '#1A7A6A' : 'var(--color-teal)',
                         transition: 'width 0.4s ease',
                       }} />
                     </div>
@@ -185,15 +185,15 @@ export default function ClientPage() {
                 {selected.steps.sort((a, b) => a.sort_order - b.sort_order).map((step, i) => (
                   <div key={step.id} style={{
                     border: '1px solid #e5e7eb', borderRadius: 12, padding: '14px 16px',
-                    background: step.completed ? '#f0fdf4' : '#fff',
-                    borderLeft: `4px solid ${step.completed ? '#10b981' : 'var(--color-teal)'}`,
+                    background: step.completed ? '#E8F5F4' : '#fff',
+                    borderLeft: `4px solid ${step.completed ? '#1A7A6A' : 'var(--color-teal)'}`,
                     display: 'flex', alignItems: 'center', gap: 14,
                   }}>
                     <div style={{ fontSize: '1.3rem', flexShrink: 0 }}>
                       {step.completed ? '✅' : `${i + 1}.`}
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontWeight: 600, fontSize: '0.925rem', color: step.completed ? '#065f46' : 'var(--color-navy)' }}>
+                      <div style={{ fontWeight: 600, fontSize: '0.925rem', color: step.completed ? '#13665A' : 'var(--color-navy)' }}>
                         {step.title}
                       </div>
                       {step.description && (
@@ -217,9 +217,9 @@ export default function ClientPage() {
               </div>
 
               {selected.status === 'completed' && (
-                <div style={{ marginTop: 24, textAlign: 'center', padding: '20px', background: '#f0fdf4', borderRadius: 14 }}>
+                <div style={{ marginTop: 24, textAlign: 'center', padding: '20px', background: '#E8F5F4', borderRadius: 14 }}>
                   <div style={{ fontSize: '2rem', marginBottom: 8 }}>🎉</div>
-                  <div style={{ fontWeight: 700, color: '#065f46', fontSize: '1rem' }}>All steps complete!</div>
+                  <div style={{ fontWeight: 700, color: '#13665A', fontSize: '1rem' }}>All steps complete!</div>
                   <div style={{ fontSize: '0.85rem', color: '#6b7280', marginTop: 4 }}>Your navigator will follow up at week 1, month 1, and month 3.</div>
                 </div>
               )}

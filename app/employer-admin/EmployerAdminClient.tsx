@@ -14,7 +14,7 @@ export default function EmployerAdminClient() {
         </div>
         <div style={{ padding: '1rem', border: '1px solid #e5e7eb', borderRadius: '8px' }}>
           <h3>Volunteer Hours</h3>
-          <p style={{ fontSize: '2rem', fontWeight: 'bold', color: '#059669' }}>1,284</p>
+          <p style={{ fontSize: '2rem', fontWeight: 'bold', color: '#1A7A6A' }}>1,284</p>
           <p style={{ fontSize: '0.875rem', color: '#6b7280' }}>Total hours logged</p>
         </div>
         <div style={{ padding: '1rem', border: '1px solid #e5e7eb', borderRadius: '8px' }}>
@@ -30,7 +30,7 @@ export default function EmployerAdminClient() {
           <div style={{ padding: '1rem', background: '#fef3c7', borderRadius: '8px', border: '1px solid #fcd34d' }}>
             <strong>Bronze Tier</strong> — 0–500 hours
           </div>
-          <div style={{ padding: '1rem', background: '#d1fae5', borderRadius: '8px', border: '1px solid #6ee7b7' }}>
+          <div style={{ padding: '1rem', background: '#E8F5F4', borderRadius: '8px', border: '1px solid #BFE3DE' }}>
             <strong>Silver Tier</strong> — 501–1,500 hours ← Current
           </div>
           <div style={{ padding: '1rem', background: '#E8F5F4', borderRadius: '8px', border: '1px solid #c4b5fd' }}>

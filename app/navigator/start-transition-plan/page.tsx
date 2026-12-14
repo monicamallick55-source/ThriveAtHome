@@ -52,7 +52,7 @@ export default function StartTransitionPlanPage() {
           <label style={{ display: 'block', fontWeight: 600, fontSize: '0.85rem', color: '#374151', marginBottom: 10 }}>Plan type</label>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {PLAN_TYPES.map(p => (
-              <label key={p.id} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '12px 14px', border: planType === p.id ? '2px solid #1A7A6A' : '1px solid #e5e7eb', borderRadius: 10, cursor: 'pointer', background: planType === p.id ? '#eff6ff' : '#fff' }}>
+              <label key={p.id} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '12px 14px', border: planType === p.id ? '2px solid #1A7A6A' : '1px solid #e5e7eb', borderRadius: 10, cursor: 'pointer', background: planType === p.id ? '#E9EEF6' : '#fff' }}>
                 <input type="radio" name="plan_type" value={p.id} checked={planType === p.id} onChange={() => setPlanType(p.id)} style={{ marginTop: 2 }} />
                 <div>
                   <div style={{ fontWeight: 700, color: '#1f2937', fontSize: '0.875rem' }}>{p.label}</div>

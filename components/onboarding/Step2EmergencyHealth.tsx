@@ -9,11 +9,11 @@ interface Props {
 }
 
 const inputClass =
-  'w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500'
+  'w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]'
 const labelClass = 'block text-sm font-medium text-gray-700 mb-1'
 const errorClass = 'text-red-600 text-sm mt-1'
 const textareaClass =
-  'w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none'
+  'w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#1B3A6B] resize-none'
 
 export function Step2EmergencyHealth({ data, onChange, errors }: Props) {
   return (

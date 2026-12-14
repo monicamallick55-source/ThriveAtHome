@@ -31,8 +31,8 @@ const STATUS_LABELS: Record<string, string> = {
 }
 
 const STATUS_COLORS: Record<string, { bg: string; text: string }> = {
-  scheduled: { bg: '#EFF6FF', text: '#1D4ED8' },
-  in_progress: { bg: '#ECFDF5', text: '#065F46' },
+  scheduled: { bg: '#E9EEF6', text: '#1B3A6B' },
+  in_progress: { bg: '#E8F5F4', text: '#13665A' },
   completed: { bg: '#F3F4F6', text: '#374151' },
   cancelled: { bg: '#FEF2F2', text: '#991B1B' },
   missed: { bg: '#FFFBEB', text: '#92400E' },
@@ -108,7 +108,7 @@ export default function CareWorkerDashboardClient({ worker, todaysVisits }: Care
       {visits.length > 0 && (
         <div style={{ backgroundColor: 'var(--color-navy)', padding: '0 20px 20px' }}>
           <div style={{ backgroundColor: 'rgba(255,255,255,0.15)', borderRadius: '8px', height: '8px', overflow: 'hidden' }}>
-            <div style={{ backgroundColor: '#34D399', height: '100%', width: `${(completedCount / visits.length) * 100}%`, borderRadius: '8px', transition: 'width 0.4s ease' }} />
+            <div style={{ backgroundColor: '#1A7A6A', height: '100%', width: `${(completedCount / visits.length) * 100}%`, borderRadius: '8px', transition: 'width 0.4s ease' }} />
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '6px', fontSize: '12px', color: 'rgba(255,255,255,0.65)' }}>
             <span>{completedCount} of {visits.length} completed</span>
@@ -148,7 +148,7 @@ export default function CareWorkerDashboardClient({ worker, todaysVisits }: Care
                     backgroundColor: '#fff',
                     borderRadius: '14px',
                     overflow: 'hidden',
-                    boxShadow: isInProgress ? '0 0 0 2px #059669, 0 2px 8px rgba(0,0,0,0.08)' : '0 1px 4px rgba(0,0,0,0.06)',
+                    boxShadow: isInProgress ? '0 0 0 2px #1A7A6A, 0 2px 8px rgba(0,0,0,0.08)' : '0 1px 4px rgba(0,0,0,0.06)',
                   }}
                 >
                   {/* Visit header */}
@@ -187,7 +187,7 @@ export default function CareWorkerDashboardClient({ worker, todaysVisits }: Care
                         <div style={{ paddingTop: '14px', marginBottom: '12px' }}>
                           <a
                             href={`tel:${member.phone_number}`}
-                            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 16px', backgroundColor: '#EFF6FF', borderRadius: '8px', color: '#1D4ED8', fontSize: '14px', fontWeight: 600, textDecoration: 'none' }}
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 16px', backgroundColor: '#E9EEF6', borderRadius: '8px', color: '#1B3A6B', fontSize: '14px', fontWeight: 600, textDecoration: 'none' }}
                           >
                             📞 Call {member.preferred_name || member.full_name}
                           </a>
@@ -216,7 +216,7 @@ export default function CareWorkerDashboardClient({ worker, todaysVisits }: Care
                             padding: '14px',
                             borderRadius: '10px',
                             border: 'none',
-                            backgroundColor: '#059669',
+                            backgroundColor: '#1A7A6A',
                             color: '#fff',
                             fontSize: '16px',
                             fontWeight: 700,

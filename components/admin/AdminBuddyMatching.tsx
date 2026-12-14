@@ -151,7 +151,7 @@ export function AdminBuddyMatching({ unmatchedMembers, volunteers }: Props) {
       {/* Right: Suggested volunteers */}
       <div>
         {success && (
-          <div style={{ padding: '16px 20px', backgroundColor: '#ECFDF5', border: '1.5px solid #6EE7B7', borderRadius: 'var(--radius-md)', fontFamily: 'var(--font-body)', fontSize: '15px', color: '#065F46', marginBottom: '20px' }}>
+          <div style={{ padding: '16px 20px', backgroundColor: '#E8F5F4', border: '1.5px solid #BFE3DE', borderRadius: 'var(--radius-md)', fontFamily: 'var(--font-body)', fontSize: '15px', color: '#13665A', marginBottom: '20px' }}>
             {success}
           </div>
         )}

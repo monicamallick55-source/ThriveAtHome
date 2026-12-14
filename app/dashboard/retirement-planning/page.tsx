@@ -58,7 +58,7 @@ export default function RetirementPlanningPage() {
               type="number"
               value={birthYear}
               onChange={(e) => setBirthYear(Number(e.target.value))}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6A] focus:border-transparent"
               min={1943} max={1970}
             />
           </div>
@@ -68,11 +68,11 @@ export default function RetirementPlanningPage() {
               type="number"
               value={ssAt62}
               onChange={(e) => setSsAt62(Number(e.target.value))}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6A] focus:border-transparent"
             />
           </div>
         </div>
-        <button onClick={runSSCalc} className="bg-teal-600 text-white text-sm font-medium px-5 py-2 rounded-lg hover:bg-teal-700 transition-colors">
+        <button onClick={runSSCalc} className="bg-[#1A7A6A] text-white text-sm font-medium px-5 py-2 rounded-lg hover:bg-[#13665A] transition-colors">
           Calculate
         </button>
         {ssResult && (
@@ -84,7 +84,7 @@ export default function RetirementPlanningPage() {
             ].map((item: any) => (
               <div key={item.label} className="bg-gray-50 rounded-lg p-4 text-center">
                 <div className="text-xs text-gray-500 mb-1">{item.label}</div>
-                <div className="text-2xl font-bold text-teal-700">${item.amount.toLocaleString()}</div>
+                <div className="text-2xl font-bold text-[#13665A]">${item.amount.toLocaleString()}</div>
                 <div className="text-xs text-gray-400">{item.note}/mo</div>
               </div>
             ))}
@@ -99,20 +99,20 @@ export default function RetirementPlanningPage() {
       <section className="border border-gray-200 rounded-xl p-6">
         <h2 className="text-xl font-semibold text-gray-900 mb-1">Medicare 2026 Guide</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-            <div className="text-xs font-medium text-blue-700 mb-1">Part B Premium</div>
-            <div className="text-xl font-bold text-blue-900">${MEDICARE_2026.partB.standardPremium}/mo</div>
-            <div className="text-xs text-blue-600 mt-1">Deductible: ${MEDICARE_2026.partB.deductible}</div>
+          <div className="bg-[#E9EEF6] border border-[#C9D6E8] rounded-lg p-4">
+            <div className="text-xs font-medium text-[#122848] mb-1">Part B Premium</div>
+            <div className="text-xl font-bold text-[#122848]">${MEDICARE_2026.partB.standardPremium}/mo</div>
+            <div className="text-xs text-[#1B3A6B] mt-1">Deductible: ${MEDICARE_2026.partB.deductible}</div>
           </div>
           <div className="bg-[#E8F5F4] border border-[#E8F5F4] rounded-lg p-4">
             <div className="text-xs font-medium text-[#1B3A6B] mb-1">Part A Deductible</div>
             <div className="text-xl font-bold text-[#1B3A6B]">${MEDICARE_2026.partA.deductible.toLocaleString()}</div>
             <div className="text-xs text-[#1A7A6A] mt-1">Per benefit period</div>
           </div>
-          <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-            <div className="text-xs font-medium text-green-700 mb-1">Open Enrollment</div>
-            <div className="text-sm font-bold text-green-900">{MEDICARE_2026.openEnrollment.start} – {MEDICARE_2026.openEnrollment.end}</div>
-            <div className="text-xs text-green-600 mt-1">Part D plans</div>
+          <div className="bg-[#E8F5F4] border border-[#BFE3DE] rounded-lg p-4">
+            <div className="text-xs font-medium text-[#13665A] mb-1">Open Enrollment</div>
+            <div className="text-sm font-bold text-[#13665A]">{MEDICARE_2026.openEnrollment.start} – {MEDICARE_2026.openEnrollment.end}</div>
+            <div className="text-xs text-[#1A7A6A] mt-1">Part D plans</div>
           </div>
         </div>
 
@@ -124,10 +124,10 @@ export default function RetirementPlanningPage() {
               type="date"
               value={birthDateStr}
               onChange={(e) => setBirthDateStr(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6A] focus:border-transparent"
             />
           </div>
-          <button onClick={runMedicareCalc} className="bg-teal-600 text-white text-sm font-medium px-5 py-2 rounded-lg hover:bg-teal-700 transition-colors">
+          <button onClick={runMedicareCalc} className="bg-[#1A7A6A] text-white text-sm font-medium px-5 py-2 rounded-lg hover:bg-[#13665A] transition-colors">
             Show Deadlines
           </button>
         </div>
@@ -135,7 +135,7 @@ export default function RetirementPlanningPage() {
           <div className="space-y-2">
             {deadlines.map((d: any) => (
               <div key={d.label} className="flex items-start gap-3 border border-gray-100 rounded-lg p-3">
-                <div className="text-sm font-semibold text-teal-700 w-36 shrink-0">{d.label}</div>
+                <div className="text-sm font-semibold text-[#13665A] w-36 shrink-0">{d.label}</div>
                 <div>
                   <div className="text-sm font-medium text-gray-900">{d.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
                   <div className="text-xs text-gray-500">{d.description}</div>
@@ -192,16 +192,16 @@ export default function RetirementPlanningPage() {
             ))}
           </div>
         </div>
-        <button onClick={runBudgetCalc} className="bg-teal-600 text-white text-sm font-medium px-5 py-2 rounded-lg hover:bg-teal-700 transition-colors">
+        <button onClick={runBudgetCalc} className="bg-[#1A7A6A] text-white text-sm font-medium px-5 py-2 rounded-lg hover:bg-[#13665A] transition-colors">
           Calculate Budget
         </button>
         {budgetResult && (
           <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
-              { label: 'Monthly Income', value: budgetResult.totalIncome, color: 'text-green-700' },
+              { label: 'Monthly Income', value: budgetResult.totalIncome, color: 'text-[#13665A]' },
               { label: 'Monthly Expenses', value: budgetResult.totalExpenses, color: 'text-gray-900' },
-              { label: 'Monthly Surplus', value: budgetResult.monthlySurplus, color: budgetResult.monthlySurplus >= 0 ? 'text-green-700' : 'text-red-600' },
-              { label: 'Yearly Surplus', value: budgetResult.yearlySurplus, color: budgetResult.yearlySurplus >= 0 ? 'text-green-700' : 'text-red-600' },
+              { label: 'Monthly Surplus', value: budgetResult.monthlySurplus, color: budgetResult.monthlySurplus >= 0 ? 'text-[#13665A]' : 'text-red-600' },
+              { label: 'Yearly Surplus', value: budgetResult.yearlySurplus, color: budgetResult.yearlySurplus >= 0 ? 'text-[#13665A]' : 'text-red-600' },
             ].map((item: any) => (
               <div key={item.label} className="bg-gray-50 rounded-lg p-3 text-center">
                 <div className="text-xs text-gray-500 mb-1">{item.label}</div>

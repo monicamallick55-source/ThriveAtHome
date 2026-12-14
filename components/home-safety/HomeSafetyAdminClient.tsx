@@ -34,14 +34,14 @@ interface Props {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  applied: 'bg-blue-100 text-blue-700',
+  applied: 'bg-[#E9EEF6] text-[#122848]',
   waitlisted: 'bg-yellow-100 text-yellow-700',
-  enrolled: 'bg-green-100 text-green-700',
+  enrolled: 'bg-[#E8F5F4] text-[#13665A]',
   training_scheduled: 'bg-[#E8F5F4] text-[#1B3A6B]',
   inspected: 'bg-[#E8F5F4] text-[#1B3A6B]',
   proposal_sent: 'bg-orange-100 text-orange-700',
-  work_in_progress: 'bg-teal-100 text-teal-700',
-  complete: 'bg-green-200 text-green-800',
+  work_in_progress: 'bg-[#E8F5F4] text-[#13665A]',
+  complete: 'bg-[#BFE3DE] text-[#13665A]',
   declined: 'bg-gray-100 text-gray-500',
   withdrawn: 'bg-gray-100 text-gray-500',
 }
@@ -157,18 +157,18 @@ export default function HomeSafetyAdminClient({ programs, enrollments, volunteer
         <h1 className="text-2xl font-bold text-gray-900">Home Safety Program</h1>
         <button
           onClick={() => { setShowNewProgram(true); setTab('programs') }}
-          className="text-sm px-4 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700"
+          className="text-sm px-4 py-2 bg-[#1A7A6A] text-white rounded-lg hover:bg-[#13665A]"
         >+ New program</button>
       </div>
 
-      {msg && <div className="mb-4 p-3 rounded-lg bg-blue-50 text-blue-800 text-sm">{msg}</div>}
+      {msg && <div className="mb-4 p-3 rounded-lg bg-[#E9EEF6] text-[#122848] text-sm">{msg}</div>}
 
       {/* Tabs */}
       <div className="flex gap-1 border-b border-gray-200 mb-6">
         {(['enrollments', 'programs', 'volunteers'] as const).map(t => (
           <button key={t} onClick={() => setTab(t)}
             className={`px-4 py-2 text-sm font-medium capitalize border-b-2 transition-colors
-              ${tab === t ? 'border-teal-600 text-teal-700' : 'border-transparent text-gray-500 hover:text-gray-700'}`}>
+              ${tab === t ? 'border-[#1A7A6A] text-[#13665A]' : 'border-transparent text-gray-500 hover:text-gray-700'}`}>
             {t}
           </button>
         ))}
@@ -218,7 +218,7 @@ export default function HomeSafetyAdminClient({ programs, enrollments, volunteer
                     {/* Status transitions */}
                     {enr.status === 'applied' && (
                       <button onClick={() => updateEnrollmentStatus(enr.id, 'enrolled')} disabled={saving}
-                        className="text-xs px-3 py-1.5 bg-green-600 text-white rounded-lg">Enroll</button>
+                        className="text-xs px-3 py-1.5 bg-[#1A7A6A] text-white rounded-lg">Enroll</button>
                     )}
                     {enr.status === 'enrolled' && (
                       <button onClick={() => updateEnrollmentStatus(enr.id, 'training_scheduled')} disabled={saving}
@@ -234,11 +234,11 @@ export default function HomeSafetyAdminClient({ programs, enrollments, volunteer
                     )}
                     {enr.status === 'proposal_sent' && (
                       <button onClick={() => updateEnrollmentStatus(enr.id, 'work_in_progress')} disabled={saving}
-                        className="text-xs px-3 py-1.5 bg-teal-600 text-white rounded-lg">Mark work started</button>
+                        className="text-xs px-3 py-1.5 bg-[#1A7A6A] text-white rounded-lg">Mark work started</button>
                     )}
                     {enr.status === 'work_in_progress' && (
                       <button onClick={() => updateEnrollmentStatus(enr.id, 'complete')} disabled={saving}
-                        className="text-xs px-3 py-1.5 bg-green-700 text-white rounded-lg">Mark complete</button>
+                        className="text-xs px-3 py-1.5 bg-[#13665A] text-white rounded-lg">Mark complete</button>
                     )}
                     <button onClick={() => setSelectedEnrollment(selectedEnrollment?.id === enr.id ? null : enr)}
                       className="text-xs px-3 py-1.5 border border-gray-300 text-gray-600 rounded-lg">
@@ -286,8 +286,8 @@ export default function HomeSafetyAdminClient({ programs, enrollments, volunteer
                         {enr.proposals.map(p => (
                           <div key={p.id} className="text-sm text-gray-700 flex gap-3 flex-wrap">
                             <span className={`text-xs px-2 py-0.5 rounded-full ${STATUS_COLORS[p.status] ?? 'bg-gray-100'}`}>{p.status.replace(/_/g, ' ')}</span>
-                            <span className="text-green-700">{cents(p.total_free_cents)} free</span>
-                            {p.total_subsidy_cents > 0 && <span className="text-blue-700">{cents(p.total_subsidy_cents)} covered</span>}
+                            <span className="text-[#13665A]">{cents(p.total_free_cents)} free</span>
+                            {p.total_subsidy_cents > 0 && <span className="text-[#122848]">{cents(p.total_subsidy_cents)} covered</span>}
                             {p.total_member_cents > 0 && <span className="text-amber-700">{cents(p.total_member_cents)} member pays</span>}
                           </div>
                         ))}
@@ -308,7 +308,7 @@ export default function HomeSafetyAdminClient({ programs, enrollments, volunteer
       {tab === 'programs' && (
         <div className="space-y-4">
           {showNewProgram && (
-            <div className="border border-teal-200 rounded-xl bg-teal-50 p-5 space-y-3">
+            <div className="border border-[#BFE3DE] rounded-xl bg-[#E8F5F4] p-5 space-y-3">
               <h2 className="font-semibold text-gray-900">New Program</h2>
               <div className="grid grid-cols-2 gap-3">
                 <div>
@@ -354,7 +354,7 @@ export default function HomeSafetyAdminClient({ programs, enrollments, volunteer
               <div className="flex gap-2">
                 <button onClick={() => setShowNewProgram(false)} className="text-sm px-4 py-2 border border-gray-300 rounded-lg text-gray-600">Cancel</button>
                 <button onClick={createProgram} disabled={saving || !newProgram.name}
-                  className="text-sm px-4 py-2 bg-teal-600 text-white rounded-lg disabled:opacity-50">
+                  className="text-sm px-4 py-2 bg-[#1A7A6A] text-white rounded-lg disabled:opacity-50">
                   {saving ? 'Creating…' : 'Create program'}
                 </button>
               </div>
@@ -371,7 +371,7 @@ export default function HomeSafetyAdminClient({ programs, enrollments, volunteer
                     {p.description && <p className="text-sm text-gray-500 mt-0.5">{p.description}</p>}
                     <div className="flex gap-3 mt-2 text-sm text-gray-600 flex-wrap">
                       <span>{enrCount} / {p.capacity_households} households</span>
-                      <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${p.enrollment_open ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+                      <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${p.enrollment_open ? 'bg-[#E8F5F4] text-[#13665A]' : 'bg-gray-100 text-gray-500'}`}>
                         {p.enrollment_open ? 'Open' : 'Closed'}
                       </span>
                       {p.contractor_partner && <span className="text-xs text-gray-500">Contractor: {p.contractor_partner.name}</span>}
@@ -387,7 +387,7 @@ export default function HomeSafetyAdminClient({ programs, enrollments, volunteer
           })}
           {programs.length === 0 && !showNewProgram && (
             <div className="text-center py-12 text-gray-400">
-              No programs yet. <button onClick={() => setShowNewProgram(true)} className="text-teal-600 underline">Create one</button>
+              No programs yet. <button onClick={() => setShowNewProgram(true)} className="text-[#1A7A6A] underline">Create one</button>
             </div>
           )}
         </div>
@@ -419,7 +419,7 @@ export default function HomeSafetyAdminClient({ programs, enrollments, volunteer
                               {count}/{v.max_households} homes
                             </span>
                             {v.trained_at
-                              ? <span className="text-xs text-green-600">Trained ✓</span>
+                              ? <span className="text-xs text-[#1A7A6A]">Trained ✓</span>
                               : <span className="text-xs text-yellow-600">Training pending</span>}
                           </div>
                         </div>
@@ -459,7 +459,7 @@ export default function HomeSafetyAdminClient({ programs, enrollments, volunteer
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium text-gray-700">Line items</p>
                 <button onClick={() => setProposalLines(l => [...l, { item_key: '', description: '', route: 'contractor', est_cost_cents: 0, contractor_discount_cents: 0, subsidy_cents: 0, member_cost_cents: 0 }])}
-                  className="text-xs text-teal-600 hover:underline">+ Add line</button>
+                  className="text-xs text-[#1A7A6A] hover:underline">+ Add line</button>
               </div>
               {proposalLines.map((line, i) => (
                 <div key={i} className="border border-gray-200 rounded-lg p-3 space-y-2">
@@ -509,7 +509,7 @@ export default function HomeSafetyAdminClient({ programs, enrollments, volunteer
             <div className="flex gap-2">
               <button onClick={() => setShowProposalBuilder(false)} className="flex-1 py-2 border border-gray-300 rounded-lg text-sm text-gray-600">Cancel</button>
               <button onClick={sendProposal} disabled={saving || proposalLines.length === 0}
-                className="flex-1 py-2 bg-teal-600 text-white rounded-lg text-sm font-medium disabled:opacity-50">
+                className="flex-1 py-2 bg-[#1A7A6A] text-white rounded-lg text-sm font-medium disabled:opacity-50">
                 {saving ? 'Sending…' : 'Create & send proposal'}
               </button>
             </div>
@@ -549,7 +549,7 @@ function AddVolunteerInline({ programId, allMembers }: { programId: string; allM
         {allMembers.map(m => <option key={m.id} value={m.id}>{m.preferred_name ?? m.full_name}</option>)}
       </select>
       <button onClick={add} disabled={saving || !memberId}
-        className="text-sm px-3 py-1.5 bg-teal-600 text-white rounded-lg disabled:opacity-50">
+        className="text-sm px-3 py-1.5 bg-[#1A7A6A] text-white rounded-lg disabled:opacity-50">
         {saving ? '…' : 'Add'}
       </button>
       {msg && <span className="text-xs text-gray-500">{msg}</span>}

@@ -425,8 +425,8 @@ export default function SkillExchangeClient({
                       </div>
                     </div>
                     <span style={{
-                      backgroundColor: skill.is_active ? '#D1FAE5' : '#F3F4F6',
-                      color: skill.is_active ? '#065F46' : '#6B7280',
+                      backgroundColor: skill.is_active ? '#E8F5F4' : '#F3F4F6',
+                      color: skill.is_active ? '#13665A' : '#6B7280',
                       padding: '4px 12px', borderRadius: '20px',
                       fontSize: '13px', fontFamily: 'var(--font-body)', fontWeight: 600,
                     }}>
@@ -468,13 +468,13 @@ export default function SkillExchangeClient({
 
           {/* How credits work */}
           <div style={{
-            backgroundColor: '#F0FDF9', border: '1px solid #A7F3D0', borderRadius: '12px',
+            backgroundColor: '#F0FDF9', border: '1px solid #BFE3DE', borderRadius: '12px',
             padding: '20px', marginBottom: '32px',
           }}>
-            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '18px', color: '#065F46', margin: '0 0 8px', fontWeight: 500 }}>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '18px', color: '#13665A', margin: '0 0 8px', fontWeight: 500 }}>
               How time credits work
             </h3>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: '#047857', margin: 0, lineHeight: 1.6 }}>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: '#13665A', margin: 0, lineHeight: 1.6 }}>
               Teach 1 hour → earn 1 credit. Use credits to learn from others.
               Credits never expire and never have a cash value — they exist to encourage sharing.
             </p>
@@ -513,7 +513,7 @@ export default function SkillExchangeClient({
                   </div>
                   <span style={{
                     fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: 500,
-                    color: tx.amount > 0 ? '#065F46' : '#991B1B',
+                    color: tx.amount > 0 ? '#13665A' : '#991B1B',
                   }}>
                     {tx.amount > 0 ? `+${tx.amount}` : tx.amount}
                   </span>

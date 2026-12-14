@@ -24,9 +24,9 @@ interface Campaign {
 
 const STATUS_LABELS: Record<string, { label: string; color: string }> = {
   draft:           { label: 'Submitted — under review', color: 'bg-amber-100 text-amber-800' },
-  consent_pending: { label: 'Navigator reviewing',       color: 'bg-blue-100 text-blue-800' },
-  active:          { label: 'Active',                    color: 'bg-green-100 text-green-800' },
-  fulfilled:       { label: 'Fulfilled ✓',               color: 'bg-teal-100 text-teal-800' },
+  consent_pending: { label: 'Navigator reviewing',       color: 'bg-[#E9EEF6] text-[#122848]' },
+  active:          { label: 'Active',                    color: 'bg-[#E8F5F4] text-[#13665A]' },
+  fulfilled:       { label: 'Fulfilled ✓',               color: 'bg-[#E8F5F4] text-[#13665A]' },
   closed:          { label: 'Closed',                    color: 'bg-gray-100 text-gray-600' },
   withdrawn:       { label: 'Withdrawn',                 color: 'bg-gray-100 text-gray-500' },
 }
@@ -107,7 +107,7 @@ export default function MemberCampaignsPage() {
         {!showForm && (
           <button
             onClick={() => { setShowForm(true); setSuccess(null) }}
-            className="bg-teal-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-teal-700 transition"
+            className="bg-[#1A7A6A] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#13665A] transition"
           >
             Request Help
           </button>
@@ -118,7 +118,7 @@ export default function MemberCampaignsPage() {
       </p>
 
       {success && (
-        <div className="bg-green-50 border border-green-200 rounded-xl p-4 mb-6 text-sm text-green-800">
+        <div className="bg-[#E8F5F4] border border-[#BFE3DE] rounded-xl p-4 mb-6 text-sm text-[#13665A]">
           {success}
         </div>
       )}
@@ -141,7 +141,7 @@ export default function MemberCampaignsPage() {
                 onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
                 placeholder="e.g. Help with November rent"
                 required
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               />
             </div>
 
@@ -152,7 +152,7 @@ export default function MemberCampaignsPage() {
               <select
                 value={form.need_category}
                 onChange={e => setForm(f => ({ ...f, need_category: e.target.value }))}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               >
                 {CATEGORIES.map(c => (
                   <option key={c.value} value={c.value}>{c.label}</option>
@@ -170,7 +170,7 @@ export default function MemberCampaignsPage() {
                 placeholder="Describe your situation and what kind of help would make a difference. Your Navigator will review this and help share it with your family circle."
                 required
                 rows={4}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               />
             </div>
 
@@ -188,7 +188,7 @@ export default function MemberCampaignsPage() {
                     placeholder="0.00"
                     min="0"
                     step="0.01"
-                    className="w-full border border-gray-300 rounded-lg pl-7 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full border border-gray-300 rounded-lg pl-7 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
                   />
                 </div>
               </div>
@@ -201,7 +201,7 @@ export default function MemberCampaignsPage() {
                   value={form.deadline}
                   onChange={e => setForm(f => ({ ...f, deadline: e.target.value }))}
                   min={new Date().toISOString().slice(0, 10)}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
                 />
               </div>
             </div>
@@ -216,7 +216,7 @@ export default function MemberCampaignsPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="bg-teal-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-teal-700 disabled:opacity-50 transition"
+                className="bg-[#1A7A6A] text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-[#13665A] disabled:opacity-50 transition"
               >
                 {saving ? 'Submitting…' : 'Submit request'}
               </button>
@@ -266,7 +266,7 @@ export default function MemberCampaignsPage() {
                     </div>
                     <div className="w-full bg-gray-100 rounded-full h-2">
                       <div
-                        className="bg-teal-500 h-2 rounded-full transition-all"
+                        className="bg-[#1A7A6A] h-2 rounded-full transition-all"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -279,7 +279,7 @@ export default function MemberCampaignsPage() {
                 )}
 
                 {c.status === 'active' && (c.payment_zelle || c.payment_venmo || c.payment_other) && (
-                  <div className="bg-teal-50 rounded-xl p-3 text-xs text-teal-800 space-y-1">
+                  <div className="bg-[#E8F5F4] rounded-xl p-3 text-xs text-[#13665A] space-y-1">
                     <div className="font-medium mb-1">Payment info (for supporters):</div>
                     {c.payment_zelle && <div>📱 Zelle: <span className="font-mono">{c.payment_zelle}</span></div>}
                     {c.payment_venmo && <div>💸 Venmo: <span className="font-mono">@{c.payment_venmo.replace(/^@/, '')}</span></div>}

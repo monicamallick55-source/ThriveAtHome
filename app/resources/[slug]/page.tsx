@@ -31,7 +31,7 @@ export default function ResourceTopicPage({ params }: { params: { slug: string }
 
   return (
     <main className="max-w-4xl mx-auto px-4 py-12">
-      <Link href="/resources" className="text-sm text-teal-600 hover:text-teal-800 mb-6 inline-block">← All Resources</Link>
+      <Link href="/resources" className="text-sm text-[#1A7A6A] hover:text-[#13665A] mb-6 inline-block">← All Resources</Link>
       <h1 className="text-3xl font-bold text-gray-900 mb-3">{topic.title}</h1>
       <p className="text-gray-600 mb-10">{topic.description}</p>
 
@@ -40,20 +40,20 @@ export default function ResourceTopicPage({ params }: { params: { slug: string }
           <h2 className="text-lg font-semibold text-gray-800 mb-4">Browse Topics</h2>
           <div className="flex flex-wrap gap-2">
             {topic.subtopics.map((sub: any) => (
-              <span key={sub} className="bg-teal-50 text-teal-700 text-sm px-3 py-1 rounded-full">{sub}</span>
+              <span key={sub} className="bg-[#E8F5F4] text-[#13665A] text-sm px-3 py-1 rounded-full">{sub}</span>
             ))}
           </div>
         </section>
       )}
 
-      <section className="bg-teal-50 rounded-xl p-6 mb-10">
-        <h2 className="text-lg font-semibold text-teal-900 mb-2">Get Personalized Help</h2>
-        <p className="text-teal-800 text-sm mb-4">
+      <section className="bg-[#E8F5F4] rounded-xl p-6 mb-10">
+        <h2 className="text-lg font-semibold text-[#13665A] mb-2">Get Personalized Help</h2>
+        <p className="text-[#13665A] text-sm mb-4">
           Our Care Navigators can help you find local resources and build a plan tailored to your situation.
         </p>
         <Link
           href="/dashboard"
-          className="inline-block bg-teal-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-teal-700 transition-colors"
+          className="inline-block bg-[#1A7A6A] text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-[#13665A] transition-colors"
         >
           Talk to a Navigator
         </Link>
@@ -67,13 +67,13 @@ export default function ResourceTopicPage({ params }: { params: { slug: string }
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="flex items-start gap-4 border border-gray-200 rounded-lg p-4 hover:border-teal-300 hover:shadow-sm transition-all group"
+                className="flex items-start gap-4 border border-gray-200 rounded-lg p-4 hover:border-[#2A9D8F] hover:shadow-sm transition-all group"
               >
-                <span className="text-xs font-medium bg-teal-50 text-teal-700 px-2 py-1 rounded-full capitalize whitespace-nowrap mt-0.5">
+                <span className="text-xs font-medium bg-[#E8F5F4] text-[#13665A] px-2 py-1 rounded-full capitalize whitespace-nowrap mt-0.5">
                   {post.category.replace(/-/g, ' ')}
                 </span>
                 <div>
-                  <p className="font-medium text-gray-900 group-hover:text-teal-700 leading-snug">{post.title}</p>
+                  <p className="font-medium text-gray-900 group-hover:text-[#13665A] leading-snug">{post.title}</p>
                   <p className="text-sm text-gray-500 mt-1">{post.readTimeMinutes} min read · {post.author}</p>
                 </div>
               </Link>

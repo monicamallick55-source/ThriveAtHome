@@ -24,11 +24,11 @@ interface Props {
 }
 
 const STATUS_LABELS: Record<string, { label: string; color: string; desc: string }> = {
-  inquiring:  { label: 'Inquiry Received',    color: 'bg-blue-100 text-blue-700',    desc: "We've received your interest. A navigator will be in touch soon." },
+  inquiring:  { label: 'Inquiry Received',    color: 'bg-[#E9EEF6] text-[#122848]',    desc: "We've received your interest. A navigator will be in touch soon." },
   screening:  { label: 'Under Review',        color: 'bg-[#E8F5F4] text-[#1B3A6B]', desc: "We're reviewing your information and may schedule a call." },
   matched:    { label: 'Match Found',         color: 'bg-orange-100 text-orange-700', desc: "We've identified a potential match. A navigator will connect you." },
-  trial:      { label: 'Trial Period',        color: 'bg-teal-100 text-teal-700',    desc: 'A trial home share arrangement is in place.' },
-  active:     { label: 'Active Arrangement',  color: 'bg-green-100 text-green-700',  desc: 'Your home share is confirmed and active.' },
+  trial:      { label: 'Trial Period',        color: 'bg-[#E8F5F4] text-[#13665A]',    desc: 'A trial home share arrangement is in place.' },
+  active:     { label: 'Active Arrangement',  color: 'bg-[#E8F5F4] text-[#13665A]',  desc: 'Your home share is confirmed and active.' },
   paused:     { label: 'On Hold',             color: 'bg-yellow-100 text-yellow-700', desc: 'Your inquiry is temporarily paused.' },
   closed:     { label: 'Closed',              color: 'bg-gray-100 text-gray-500',    desc: 'This inquiry has been closed.' },
 }
@@ -106,7 +106,7 @@ export default function HomeSharingMemberClient({ referral: initialReferral }: P
               {STEPS.map((s, i) => (
                 <div key={s} className="flex-1 flex flex-col items-center">
                   <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold mb-1
-                    ${i <= stepIdx ? 'bg-teal-600 text-white' : 'bg-gray-200 text-gray-400'}`}>
+                    ${i <= stepIdx ? 'bg-[#1A7A6A] text-white' : 'bg-gray-200 text-gray-400'}`}>
                     {i < stepIdx ? '✓' : i + 1}
                   </div>
                   <span className="text-[10px] text-gray-500 text-center leading-tight hidden sm:block">
@@ -117,7 +117,7 @@ export default function HomeSharingMemberClient({ referral: initialReferral }: P
             </div>
             <div className="h-1 bg-gray-200 rounded-full relative mt-1">
               <div
-                className="h-1 bg-teal-600 rounded-full transition-all"
+                className="h-1 bg-[#1A7A6A] rounded-full transition-all"
                 style={{ width: `${Math.max(0, (stepIdx / (STEPS.length - 1)) * 100)}%` }}
               />
             </div>
@@ -162,7 +162,7 @@ export default function HomeSharingMemberClient({ referral: initialReferral }: P
           )}
         </div>
 
-        <div className="mt-6 border border-teal-100 bg-teal-50 rounded-xl p-4 text-sm text-teal-800">
+        <div className="mt-6 border border-[#E8F5F4] bg-[#E8F5F4] rounded-xl p-4 text-sm text-[#13665A]">
           <p className="font-medium mb-1">Questions?</p>
           <p>Contact your navigator or call the ThriveAtHome care line. We'll help match you with the right home sharing partner.</p>
         </div>
@@ -186,7 +186,7 @@ export default function HomeSharingMemberClient({ referral: initialReferral }: P
             key={r}
             onClick={() => setRole(r)}
             className={`rounded-xl border-2 p-4 text-left transition-colors
-              ${role === r ? 'border-teal-600 bg-teal-50' : 'border-gray-200 hover:border-gray-300'}`}
+              ${role === r ? 'border-[#1A7A6A] bg-[#E8F5F4]' : 'border-gray-200 hover:border-gray-300'}`}
           >
             <p className="font-semibold text-gray-900 capitalize">{r === 'host' ? '🏠 I have a home to share' : "🔍 I'm looking for a home"}</p>
             <p className="text-xs text-gray-500 mt-1">
@@ -290,7 +290,7 @@ export default function HomeSharingMemberClient({ referral: initialReferral }: P
             type="checkbox"
             checked={form.consent_shared}
             onChange={e => field('consent_shared', e.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-gray-300 text-teal-600"
+            className="mt-0.5 h-4 w-4 rounded border-gray-300 text-[#1A7A6A]"
             required
           />
           <span className="text-xs text-gray-600">
@@ -303,7 +303,7 @@ export default function HomeSharingMemberClient({ referral: initialReferral }: P
         <button
           type="submit"
           disabled={saving || !form.consent_shared}
-          className="w-full py-3 bg-teal-600 text-white rounded-xl font-semibold text-sm disabled:opacity-50"
+          className="w-full py-3 bg-[#1A7A6A] text-white rounded-xl font-semibold text-sm disabled:opacity-50"
         >
           {saving ? 'Submitting…' : 'Submit Home Sharing Interest'}
         </button>

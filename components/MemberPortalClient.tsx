@@ -1220,7 +1220,7 @@ export default function MemberPortalClient({
                         </div>
                       )}
                     </div>
-                    <div style={{ padding: '4px 14px', backgroundColor: s.status === 'confirmed' ? '#F0FFF4' : '#FFF9F0', borderRadius: '20px', fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, color: s.status === 'confirmed' ? '#15803D' : '#92400E' }}>
+                    <div style={{ padding: '4px 14px', backgroundColor: s.status === 'confirmed' ? '#F0FFF4' : '#FFF9F0', borderRadius: '20px', fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, color: s.status === 'confirmed' ? '#13665A' : '#92400E' }}>
                       {s.status === 'confirmed' ? 'Confirmed' : 'Requested'}
                     </div>
                   </div>
@@ -1265,7 +1265,7 @@ export default function MemberPortalClient({
                   .map(row => {
                     const done = ['completed', 'fulfilled', 'closed'].includes(row.status)
                     const cancelled = ['cancelled', 'declined'].includes(row.status)
-                    const badgeColor = done ? '#15803D' : cancelled ? '#B91C1C' : '#92400E'
+                    const badgeColor = done ? '#13665A' : cancelled ? '#B91C1C' : '#92400E'
                     const badgeBg = done ? '#F0FFF4' : cancelled ? '#FEF2F2' : '#FFF9F0'
                     return (
                       <div key={row.key} style={{ ...card, marginBottom: 0, padding: '18px 22px', display: 'flex', alignItems: 'center', gap: '14px' }}>
@@ -1326,11 +1326,11 @@ export default function MemberPortalClient({
               </div>
             )}
             {circlesLoaded && ageCircle && ageCircleJoined && (
-              <div style={{ backgroundColor: '#F0FFF4', border: '1px solid #86EFAC', borderRadius: '12px', padding: '14px 20px', marginBottom: '20px', display: 'flex', gap: '12px', alignItems: 'center' }}>
+              <div style={{ backgroundColor: '#F0FFF4', border: '1px solid #BFE3DE', borderRadius: '12px', padding: '14px 20px', marginBottom: '20px', display: 'flex', gap: '12px', alignItems: 'center' }}>
                 <span style={{ fontSize: '22px' }}>{ageCircle.emoji ?? '🌿'}</span>
                 <div>
-                  <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600, color: '#15803D' }}>You're a member of </span>
-                  <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 700, color: '#15803D' }}>{ageCircle.circle_name}</span>
+                  <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600, color: '#13665A' }}>You're a member of </span>
+                  <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 700, color: '#13665A' }}>{ageCircle.circle_name}</span>
                 </div>
               </div>
             )}
@@ -1390,7 +1390,7 @@ export default function MemberPortalClient({
                 <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'var(--color-text-secondary)' }}>Join a community first to post a need here.</p>
               ) : (
               <>
-              {needSuccess && <div style={{ padding: '12px 16px', backgroundColor: '#F0FFF4', border: '1px solid #86EFAC', borderRadius: '10px', marginBottom: '16px', fontFamily: 'var(--font-body)', fontSize: '15px', color: '#15803D' }}>✓ Your need has been posted.</div>}
+              {needSuccess && <div style={{ padding: '12px 16px', backgroundColor: '#F0FFF4', border: '1px solid #BFE3DE', borderRadius: '10px', marginBottom: '16px', fontFamily: 'var(--font-body)', fontSize: '15px', color: '#13665A' }}>✓ Your need has been posted.</div>}
               {!showNeedForm ? (
                 <button onClick={() => { setShowNeedForm(true); setNeedSuccess(false) }} style={{ padding: '10px 24px', backgroundColor: 'var(--color-teal)', color: 'white', border: 'none', borderRadius: '10px', fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 600, cursor: 'pointer' }}>+ Post a need</button>
               ) : (
@@ -1685,7 +1685,7 @@ export default function MemberPortalClient({
                   </div>
 
                   {buddyRequestSent && !showBuddyRequestForm && (
-                    <div style={{ padding: '12px 16px', backgroundColor: '#F0FFF4', border: '1px solid #86EFAC', borderRadius: '10px', marginBottom: '16px', fontFamily: 'var(--font-body)', fontSize: '15px', color: '#15803D' }}>✓ Your request has been sent.</div>
+                    <div style={{ padding: '12px 16px', backgroundColor: '#F0FFF4', border: '1px solid #BFE3DE', borderRadius: '10px', marginBottom: '16px', fontFamily: 'var(--font-body)', fontSize: '15px', color: '#13665A' }}>✓ Your request has been sent.</div>
                   )}
                   {!showBuddyRequestForm ? (
                     <button onClick={() => { setShowBuddyRequestForm(true); setBuddyRequestSent(false) }} style={{ padding: '9px 18px', backgroundColor: 'var(--color-teal)', color: 'white', border: 'none', borderRadius: '10px', fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600, cursor: 'pointer' }}>

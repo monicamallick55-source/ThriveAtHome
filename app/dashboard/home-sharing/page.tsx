@@ -43,8 +43,8 @@ const STATUS_LABELS: Record<string, string> = {
 const STATUS_COLORS: Record<string, string> = {
   referred: 'var(--color-teal)',
   application_submitted: '#f59e0b',
-  enrolled: '#10b981',
-  completed: '#3b82f6',
+  enrolled: '#1A7A6A',
+  completed: '#1B3A6B',
   withdrawn: '#6b7280',
   not_eligible: '#ef4444',
 }
@@ -266,7 +266,7 @@ export default function HomeSharingPage() {
         <div>
           <h2 style={{ fontSize: '1.2rem', fontWeight: 600, marginBottom: 16 }}>How home sharing works safely</h2>
 
-          <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 10, padding: 16, marginBottom: 16 }}>
+          <div style={{ background: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: 10, padding: 16, marginBottom: 16 }}>
             <p style={{ fontWeight: 600, marginBottom: 8 }}>✅ Safety first</p>
             <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 1.8, fontSize: '0.9rem' }}>
               <li>The partner programme screens both parties — references, background check, and photo ID</li>

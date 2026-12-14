@@ -14,7 +14,7 @@ export default function TermsPage() {
   return (
     <div style={{ maxWidth: '780px', margin: '0 auto', padding: '48px 24px 80px', fontFamily: 'Georgia, serif', color: '#1a1a1a', lineHeight: 1.8 }}>
       <div style={{ marginBottom: '40px' }}>
-        <Link href="/" style={{ fontSize: '13px', color: '#2d6a4f', textDecoration: 'none', fontFamily: 'var(--font-body)' }}>
+        <Link href="/" style={{ fontSize: '13px', color: '#13665A', textDecoration: 'none', fontFamily: 'var(--font-body)' }}>
           ← ThriveAtHome
         </Link>
       </div>
@@ -184,7 +184,7 @@ export default function TermsPage() {
 
       <Section title="10. Privacy">
         <p>
-          Our <Link href="/privacy" style={{ color: '#2d6a4f' }}>Privacy Policy</Link> describes how we collect, use, and share your personal information and is incorporated into these Terms by reference. By using our Services, you agree to our Privacy Policy.
+          Our <Link href="/privacy" style={{ color: '#13665A' }}>Privacy Policy</Link> describes how we collect, use, and share your personal information and is incorporated into these Terms by reference. By using our Services, you agree to our Privacy Policy.
         </p>
       </Section>
 
@@ -267,7 +267,7 @@ export default function TermsPage() {
       </Section>
 
       <div style={{ marginTop: '48px', paddingTop: '24px', borderTop: '1px solid #e8e8e8', display: 'flex', gap: '24px', fontSize: '13px', fontFamily: 'var(--font-body)' }}>
-        <Link href="/privacy" style={{ color: '#2d6a4f', textDecoration: 'none' }}>Privacy Policy</Link>
+        <Link href="/privacy" style={{ color: '#13665A', textDecoration: 'none' }}>Privacy Policy</Link>
         <Link href="/" style={{ color: '#888', textDecoration: 'none' }}>← Home</Link>
       </div>
     </div>

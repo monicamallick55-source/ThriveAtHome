@@ -33,8 +33,8 @@ export default function ContactPage() {
       {/* Header */}
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="text-lg font-semibold text-teal-700">ThriveAtHome</Link>
-          <Link href="/signup" className="bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 text-sm font-medium">
+          <Link href="/" className="text-lg font-semibold text-[#13665A]">ThriveAtHome</Link>
+          <Link href="/signup" className="bg-[#1A7A6A] text-white px-4 py-2 rounded-lg hover:bg-[#13665A] text-sm font-medium">
             Sign up free
           </Link>
         </div>
@@ -50,13 +50,13 @@ export default function ContactPage() {
           {/* Form */}
           <div className="md:col-span-2">
             {status === 'success' ? (
-              <div className="bg-green-50 border border-green-200 rounded-2xl p-8 text-center">
+              <div className="bg-[#E8F5F4] border border-[#BFE3DE] rounded-2xl p-8 text-center">
                 <div className="text-4xl mb-4">✅</div>
-                <h2 className="text-xl font-semibold text-green-800 mb-2">Message sent!</h2>
-                <p className="text-green-700 mb-6">Thank you for reaching out. We&apos;ll get back to you within one business day.</p>
+                <h2 className="text-xl font-semibold text-[#13665A] mb-2">Message sent!</h2>
+                <p className="text-[#13665A] mb-6">Thank you for reaching out. We&apos;ll get back to you within one business day.</p>
                 <button
                   onClick={() => setStatus('idle')}
-                  className="text-sm text-green-700 underline hover:no-underline"
+                  className="text-sm text-[#13665A] underline hover:no-underline"
                 >
                   Send another message
                 </button>
@@ -75,7 +75,7 @@ export default function ContactPage() {
                       value={form.name}
                       onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
                       placeholder="Your name"
-                      className="w-full px-4 py-2.5 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent text-sm"
+                      className="w-full px-4 py-2.5 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1A7A6A] focus:border-transparent text-sm"
                     />
                   </div>
                   <div>
@@ -89,7 +89,7 @@ export default function ContactPage() {
                       value={form.email}
                       onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
                       placeholder="you@example.com"
-                      className="w-full px-4 py-2.5 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent text-sm"
+                      className="w-full px-4 py-2.5 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1A7A6A] focus:border-transparent text-sm"
                     />
                   </div>
                 </div>
@@ -104,7 +104,7 @@ export default function ContactPage() {
                     value={form.subject}
                     onChange={e => setForm(f => ({ ...f, subject: e.target.value }))}
                     placeholder="What's this about?"
-                    className="w-full px-4 py-2.5 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent text-sm"
+                    className="w-full px-4 py-2.5 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1A7A6A] focus:border-transparent text-sm"
                   />
                 </div>
 
@@ -119,7 +119,7 @@ export default function ContactPage() {
                     value={form.message}
                     onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
                     placeholder="Tell us how we can help…"
-                    className="w-full px-4 py-2.5 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent text-sm resize-none"
+                    className="w-full px-4 py-2.5 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1A7A6A] focus:border-transparent text-sm resize-none"
                   />
                 </div>
 
@@ -130,7 +130,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="w-full bg-teal-600 text-white font-semibold py-3 rounded-xl hover:bg-teal-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                  className="w-full bg-[#1A7A6A] text-white font-semibold py-3 rounded-xl hover:bg-[#13665A] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
                 >
                   {status === 'submitting' ? 'Sending…' : 'Send message'}
                 </button>
@@ -158,12 +158,12 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="bg-teal-50 rounded-2xl border border-teal-200 p-6">
-              <h2 className="font-semibold text-teal-900 mb-2">Already a member?</h2>
-              <p className="text-teal-800 text-sm mb-4">Log in to reach your Care Navigator directly — usually a same-day response.</p>
+            <div className="bg-[#E8F5F4] rounded-2xl border border-[#BFE3DE] p-6">
+              <h2 className="font-semibold text-[#13665A] mb-2">Already a member?</h2>
+              <p className="text-[#13665A] text-sm mb-4">Log in to reach your Care Navigator directly — usually a same-day response.</p>
               <Link
                 href="/dashboard"
-                className="block text-center bg-teal-600 text-white text-sm font-semibold py-2.5 rounded-lg hover:bg-teal-700 transition-colors"
+                className="block text-center bg-[#1A7A6A] text-white text-sm font-semibold py-2.5 rounded-lg hover:bg-[#13665A] transition-colors"
               >
                 Go to dashboard
               </Link>

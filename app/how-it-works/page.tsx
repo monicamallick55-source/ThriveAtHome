@@ -58,7 +58,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 const AI_ROLES = [
   {
-    role: 'Member', color: '#1e3a5f', bg: 'rgba(30,58,95,0.06)', flows: [
+    role: 'Member', color: '#1B3A6B', bg: 'rgba(30,58,95,0.06)', flows: [
       'Daily Aria morning check-in call', 'Mood, energy, sleep, pain & appetite tracking',
       'Medication reminder & adherence check', 'Missed call escalation (1→2→welfare check)',
       'Grief & transition support (9 pathways)', 'Benefits finder (15+ programs)',

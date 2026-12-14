@@ -23,7 +23,7 @@ export default function MoodTimelineWidget({ memberId }: { memberId: string }) {
       <div className="flex items-end gap-1 h-24">
         {calls.map((c,i) => (
           <div key={i} className="flex-1 flex flex-col justify-end" title={`Mood: ${c.mood_score}/10\n${c.ai_summary??''}`} data-testid={`mood-bar-${i}`}>
-            <div style={{height:`${((c.mood_score??0)/10)*80}px`,background:'#3b82f6',borderRadius:'2px 2px 0 0'}} />
+            <div style={{height:`${((c.mood_score??0)/10)*80}px`,background:'#1B3A6B',borderRadius:'2px 2px 0 0'}} />
           </div>
         ))}
       </div>

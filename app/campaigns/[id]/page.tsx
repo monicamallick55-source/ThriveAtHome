@@ -62,9 +62,9 @@ function CampaignDetailContent() {
       <Link href="/campaigns" className="text-[#1A7A6A] text-sm hover:underline mb-6 inline-block">← All Campaigns</Link>
 
       {submitted && (
-        <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl p-4 mb-6">
-          <p className="text-green-800 dark:text-green-300 font-medium">✅ Campaign submitted for review!</p>
-          <p className="text-green-700 dark:text-green-400 text-sm mt-1">A navigator will review your campaign within 2 business days.</p>
+        <div className="bg-[#E8F5F4] dark:bg-[#13665A]/20 border border-[#BFE3DE] dark:border-[#13665A] rounded-xl p-4 mb-6">
+          <p className="text-[#13665A] dark:text-[#2A9D8F] font-medium">✅ Campaign submitted for review!</p>
+          <p className="text-[#13665A] dark:text-[#2A9D8F] text-sm mt-1">A navigator will review your campaign within 2 business days.</p>
         </div>
       )}
       {donated && (

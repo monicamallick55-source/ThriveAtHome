@@ -38,10 +38,10 @@ const CATEGORY_LABELS: Record<string, string> = {
 }
 
 const PLAN_BADGE: Record<string, { label: string; color: string }> = {
-  basics:   { label: 'Basics+', color: '#2563eb' },
+  basics:   { label: 'Basics+', color: '#1B3A6B' },
   complete: { label: 'Complete+', color: '#1A7A6A' },
   premier:  { label: 'Premier', color: '#d97706' },
-  any:      { label: 'All Plans', color: '#059669' },
+  any:      { label: 'All Plans', color: '#1A7A6A' },
 }
 
 export default function MarketplacePage() {
@@ -115,7 +115,7 @@ export default function MarketplacePage() {
               padding: '6px 14px',
               borderRadius: 20,
               border: '1px solid #e5e7eb',
-              background: activeCategory === cat ? '#2563eb' : '#fff',
+              background: activeCategory === cat ? '#1B3A6B' : '#fff',
               color: activeCategory === cat ? '#fff' : '#374151',
               fontSize: 13,
               fontWeight: 500,
@@ -170,7 +170,7 @@ export default function MarketplacePage() {
                 href={p.booking_url ?? '/dashboard/plan'}
                 target={p.booking_url ? '_blank' : undefined}
                 rel="noopener noreferrer"
-                style={{ display: 'block', textAlign: 'center', padding: '8px 0', background: '#2563eb', color: '#fff', borderRadius: 8, fontSize: 13, fontWeight: 600, textDecoration: 'none', marginTop: 4 }}
+                style={{ display: 'block', textAlign: 'center', padding: '8px 0', background: '#1B3A6B', color: '#fff', borderRadius: 8, fontSize: 13, fontWeight: 600, textDecoration: 'none', marginTop: 4 }}
               >
                 {p.booking_url ? 'Book Now' : 'Learn More'}
               </a>

@@ -56,7 +56,7 @@ export function UpgradePlanCard({ currentPlan, memberName }: Props) {
     return (
       <div style={{ background: '#f0faf4', borderRadius: '16px', padding: '24px', border: '2px solid #52b788', textAlign: 'center' }}>
         <div style={{ fontSize: '36px', marginBottom: '8px' }}>🎉</div>
-        <div style={{ fontWeight: 800, fontSize: '18px', color: '#2d6a4f', marginBottom: '4px' }}>
+        <div style={{ fontWeight: 800, fontSize: '18px', color: '#13665A', marginBottom: '4px' }}>
           You're now on Thrive Complete!
         </div>
         <div style={{ fontSize: '14px', color: '#555' }}>
@@ -67,9 +67,9 @@ export function UpgradePlanCard({ currentPlan, memberName }: Props) {
   }
 
   return (
-    <div style={{ background: 'linear-gradient(135deg, #f0faf4 0%, #e8f5e9 100%)', borderRadius: '16px', padding: '24px', border: '2px solid #52b788' }}>
+    <div style={{ background: 'linear-gradient(135deg, #f0faf4 0%, #E8F5F4 100%)', borderRadius: '16px', padding: '24px', border: '2px solid #52b788' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-        <ArrowUpCircle size={24} color="#2d6a4f" />
+        <ArrowUpCircle size={24} color="#13665A" />
         <div style={{ fontWeight: 800, fontSize: '18px', color: '#1a1a1a' }}>
           Upgrade to Thrive Complete
         </div>
@@ -90,11 +90,11 @@ export function UpgradePlanCard({ currentPlan, memberName }: Props) {
       </ul>
 
       {/* Billing toggle */}
-      <div style={{ display: 'flex', background: '#fff', borderRadius: '8px', padding: '3px', marginBottom: '14px', width: 'fit-content', border: '1px solid #c8e6c9' }}>
+      <div style={{ display: 'flex', background: '#fff', borderRadius: '8px', padding: '3px', marginBottom: '14px', width: 'fit-content', border: '1px solid #BFE3DE' }}>
         {(['monthly', 'annual'] as const).map(b => (
           <button key={b} onClick={() => setBilling(b)} style={{
             padding: '6px 14px', borderRadius: '6px', border: 'none', cursor: 'pointer',
-            background: billing === b ? '#2d6a4f' : 'transparent',
+            background: billing === b ? '#13665A' : 'transparent',
             color: billing === b ? '#fff' : '#555',
             fontWeight: 600, fontSize: '13px', transition: 'all 0.15s',
           }}>
@@ -111,7 +111,7 @@ export function UpgradePlanCard({ currentPlan, memberName }: Props) {
 
       <button onClick={handleUpgrade} disabled={loading} style={{
         width: '100%', padding: '12px', borderRadius: '10px',
-        background: loading ? '#ccc' : '#2d6a4f', color: '#fff', border: 'none',
+        background: loading ? '#ccc' : '#13665A', color: '#fff', border: 'none',
         cursor: loading ? 'not-allowed' : 'pointer',
         fontWeight: 700, fontSize: '15px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
         transition: 'background 0.2s',

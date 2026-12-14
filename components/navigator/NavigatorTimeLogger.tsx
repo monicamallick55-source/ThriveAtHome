@@ -154,7 +154,7 @@ export default function NavigatorTimeLogger({ members, isAdmin = false }: Props)
       </div>
 
       {successMsg && (
-        <div className="rounded-xl bg-green-50 border border-green-200 px-4 py-2 text-sm text-green-800">
+        <div className="rounded-xl bg-[#E8F5F4] border border-[#BFE3DE] px-4 py-2 text-sm text-[#13665A]">
           {successMsg}
         </div>
       )}
@@ -264,7 +264,7 @@ export default function NavigatorTimeLogger({ members, isAdmin = false }: Props)
           {logs.map(log => (
             <div
               key={log.id}
-              className={`rounded-xl border p-4 ${log.approved ? 'border-green-200 bg-green-50' : 'border-gray-200 bg-white'}`}
+              className={`rounded-xl border p-4 ${log.approved ? 'border-[#BFE3DE] bg-[#E8F5F4]' : 'border-gray-200 bg-white'}`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
@@ -293,7 +293,7 @@ export default function NavigatorTimeLogger({ members, isAdmin = false }: Props)
                       : `${log.duration_minutes}m`}
                   </p>
                   {log.approved ? (
-                    <span className="inline-block rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-700">✓ Approved</span>
+                    <span className="inline-block rounded-full bg-[#E8F5F4] px-2 py-0.5 text-xs text-[#13665A]">✓ Approved</span>
                   ) : isAdmin ? (
                     <button
                       onClick={() => handleApprove(log.id, true)}

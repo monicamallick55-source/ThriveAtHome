@@ -139,7 +139,7 @@ export default function AIAssistantPage() {
               const isSelected = activeTab === agent.type
               return (
                 <div key={agent.type} style={{
-                  border: `2px solid ${isSelected ? '#2563eb' : isActive ? '#1a7f4b' : '#e5e7eb'}`,
+                  border: `2px solid ${isSelected ? '#1B3A6B' : isActive ? '#1a7f4b' : '#e5e7eb'}`,
                   borderRadius: 10, padding: '1rem', cursor: 'pointer', background: '#fff',
                   transition: 'all 0.15s',
                 }} onClick={() => setActiveTab(isSelected ? null : agent.type)}>
@@ -160,7 +160,7 @@ export default function AIAssistantPage() {
                     </label>
                   </div>
                   {cfg.persona_name && (
-                    <div style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: '#2563eb' }}>
+                    <div style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: '#1B3A6B' }}>
                       ✓ Configured as "{cfg.persona_name}"
                     </div>
                   )}
@@ -197,9 +197,9 @@ export default function AIAssistantPage() {
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
                   {TONE_OPTIONS.map(t => (
                     <label key={t.value} style={{
-                      border: `2px solid ${activeCfg.tone === t.value ? '#2563eb' : '#e5e7eb'}`,
+                      border: `2px solid ${activeCfg.tone === t.value ? '#1B3A6B' : '#e5e7eb'}`,
                       borderRadius: 8, padding: '0.5rem 0.75rem', cursor: 'pointer',
-                      background: activeCfg.tone === t.value ? '#eff6ff' : '#fff',
+                      background: activeCfg.tone === t.value ? '#E9EEF6' : '#fff',
                     }}>
                       <input type="radio" name="tone" value={t.value}
                         checked={activeCfg.tone === t.value}
@@ -265,7 +265,7 @@ export default function AIAssistantPage() {
             {/* Actions */}
             <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.5rem', flexWrap: 'wrap' }}>
               <button onClick={() => saveConfig(activeTab)} disabled={saving === activeTab}
-                style={{ background: '#2563eb', color: '#fff', border: 'none', borderRadius: 8,
+                style={{ background: '#1B3A6B', color: '#fff', border: 'none', borderRadius: 8,
                   padding: '0.6rem 1.5rem', fontWeight: 600, cursor: 'pointer', fontSize: '0.95rem' }}>
                 {saving === activeTab ? 'Saving...' : 'Save Configuration'}
               </button>

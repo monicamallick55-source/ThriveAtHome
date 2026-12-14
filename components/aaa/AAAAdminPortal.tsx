@@ -61,7 +61,7 @@ const GENDER_OPTIONS = [
 
 const CATEGORY_COLORS: Record<string, string> = {
   'III-B': '#1B3A6B',
-  'III-C1': '#2D6A4F',
+  'III-C1': '#13665A',
   'III-C2': '#40916C',
   'III-D': '#9B2335',
   'III-E': '#7B4F9E',
@@ -256,7 +256,7 @@ export default function AAAAdminPortal({ aaa, initialUnits, stats }: Props) {
       <main style={{ flex: 1, padding: '32px', maxWidth: '1200px', width: '100%', margin: '0 auto' }}>
         {/* Success / error banners */}
         {formSuccess && (
-          <div style={{ backgroundColor: '#D1FAE5', border: '1px solid #6EE7B7', borderRadius: '8px', padding: '12px 16px', marginBottom: '20px', fontSize: '14px', color: '#065F46', fontFamily: 'var(--font-body)' }}>
+          <div style={{ backgroundColor: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: '8px', padding: '12px 16px', marginBottom: '20px', fontSize: '14px', color: '#13665A', fontFamily: 'var(--font-body)' }}>
             ✓ {formSuccess}
           </div>
         )}

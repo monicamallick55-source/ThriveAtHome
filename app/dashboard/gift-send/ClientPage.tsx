@@ -75,7 +75,7 @@ export default function ClientPage() {
         )}
         <button
           onClick={() => { setStatus('idle'); setSelectedItem(''); setMessage('') }}
-          className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700"
+          className="bg-[#1B3A6B] text-white px-6 py-2 rounded-lg hover:bg-[#122848]"
         >
           Send Another Gift
         </button>
@@ -120,7 +120,7 @@ export default function ClientPage() {
                 onClick={() => setSelectedItem(item.id)}
                 className={`text-left border rounded-xl p-4 transition-all ${
                   selectedItem === item.id
-                    ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-200'
+                    ? 'border-[#1B3A6B] bg-[#E9EEF6] ring-2 ring-[#C9D6E8]'
                     : 'border-gray-200 hover:border-gray-300'
                 }`}
               >
@@ -129,7 +129,7 @@ export default function ClientPage() {
                   <div>
                     <div className="font-medium text-sm">{item.title}</div>
                     <div className="text-xs text-gray-500 mt-0.5">{item.description}</div>
-                    <div className="text-sm font-semibold text-blue-600 mt-1">
+                    <div className="text-sm font-semibold text-[#1B3A6B] mt-1">
                       {item.price_cents === 0 ? 'Free' : `$${(item.price_cents / 100).toFixed(2)}`}
                     </div>
                     {needsFamilyApproval(item) && (
@@ -171,7 +171,7 @@ export default function ClientPage() {
         <button
           type="submit"
           disabled={!selectedRecipient || !selectedItem || status === 'submitting'}
-          className="w-full bg-blue-600 text-white py-3 rounded-xl font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full bg-[#1B3A6B] text-white py-3 rounded-xl font-medium hover:bg-[#122848] disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {status === 'submitting' ? 'Sending…' : needsApproval ? 'Request Gift (needs approval)' : 'Send Gift'}
         </button>

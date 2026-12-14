@@ -486,7 +486,7 @@ export default function EmployerDashboardClient({ account, employees, invitation
               </div>
             </form>
             {inviteSuccess && (
-              <p style={{ marginTop: '12px', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#166534', backgroundColor: '#DCFCE7', padding: '10px 14px', borderRadius: '6px' }}>
+              <p style={{ marginTop: '12px', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A', backgroundColor: '#E8F5F4', padding: '10px 14px', borderRadius: '6px' }}>
                 {inviteSuccess}
               </p>
             )}
@@ -508,8 +508,8 @@ export default function EmployerDashboardClient({ account, employees, invitation
                       <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'var(--color-navy)' }}>{inv.email}</span>
                       <span style={{
                         fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, padding: '3px 10px', borderRadius: '20px',
-                        backgroundColor: inv.status === 'accepted' ? '#DCFCE7' : inv.status === 'expired' ? '#F1F5F9' : '#FEF9C3',
-                        color: inv.status === 'accepted' ? '#166534' : inv.status === 'expired' ? '#64748B' : '#713F12',
+                        backgroundColor: inv.status === 'accepted' ? '#E8F5F4' : inv.status === 'expired' ? '#F1F5F9' : '#FEF9C3',
+                        color: inv.status === 'accepted' ? '#13665A' : inv.status === 'expired' ? '#64748B' : '#713F12',
                       }}>
                         {inv.status}
                       </span>
@@ -544,7 +544,7 @@ export default function EmployerDashboardClient({ account, employees, invitation
                         {emp.email}
                       </p>
                     </div>
-                    <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: emp.member_id ? '#166534' : '#7A7268', backgroundColor: emp.member_id ? '#DCFCE7' : '#F1F5F9', padding: '3px 10px', borderRadius: '20px', fontWeight: 600 }}>
+                    <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: emp.member_id ? '#13665A' : '#7A7268', backgroundColor: emp.member_id ? '#E8F5F4' : '#F1F5F9', padding: '3px 10px', borderRadius: '20px', fontWeight: 600 }}>
                       {emp.member_id ? 'enrolled' : 'account only'}
                     </span>
                   </div>
@@ -677,8 +677,8 @@ export default function EmployerDashboardClient({ account, employees, invitation
                               <td style={{ padding: '12px 12px' }}>
                                 <span style={{
                                   padding: '3px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: 600,
-                                  backgroundColor: s.verified_hours > 0 ? '#DCFCE7' : '#FEF9C3',
-                                  color: s.verified_hours > 0 ? '#166534' : '#713F12',
+                                  backgroundColor: s.verified_hours > 0 ? '#E8F5F4' : '#FEF9C3',
+                                  color: s.verified_hours > 0 ? '#13665A' : '#713F12',
                                 }}>
                                   {s.verified_hours > 0 ? `${s.verified_hours.toFixed(1)} verified` : 'pending'}
                                 </span>

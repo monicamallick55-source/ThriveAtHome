@@ -76,11 +76,11 @@ export default function CorporateTierProgress({ companyName, volunteers }: Props
       {/* Tier summary */}
       <div style={{ display: 'flex', gap: 12, marginTop: 18, marginBottom: 24, flexWrap: 'wrap' }}>
         <div style={{ border: '1px solid #e5e7eb', borderRadius: 10, padding: '14px 18px', background: '#fff', flex: 1, minWidth: 120 }}>
-          <div style={{ fontSize: 24, fontWeight: 800, color: '#1d4ed8' }}>{volunteers.length}</div>
+          <div style={{ fontSize: 24, fontWeight: 800, color: '#1B3A6B' }}>{volunteers.length}</div>
           <div style={{ fontSize: 12, color: '#6b7280' }}>Employees</div>
         </div>
         <div style={{ border: '1px solid #e5e7eb', borderRadius: 10, padding: '14px 18px', background: '#fff', flex: 1, minWidth: 120 }}>
-          <div style={{ fontSize: 24, fontWeight: 800, color: '#059669' }}>{totalHours.toFixed(0)}h</div>
+          <div style={{ fontSize: 24, fontWeight: 800, color: '#1A7A6A' }}>{totalHours.toFixed(0)}h</div>
           <div style={{ fontSize: 12, color: '#6b7280' }}>Total hours</div>
         </div>
         {tierCounts.map((t) => (
@@ -105,7 +105,7 @@ export default function CorporateTierProgress({ companyName, volunteers }: Props
         />
         <button
           onClick={() => downloadCsv(filtered, companyName)}
-          style={{ padding: '8px 16px', background: '#1d4ed8', color: '#fff', border: 'none', borderRadius: 7, fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
+          style={{ padding: '8px 16px', background: '#1B3A6B', color: '#fff', border: 'none', borderRadius: 7, fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
         >↓ Export</button>
       </div>
 
@@ -140,12 +140,12 @@ export default function CorporateTierProgress({ companyName, volunteers }: Props
                     <span>{hoursToNext.toFixed(1)}h to go</span>
                   </div>
                   <div style={{ height: 6, background: '#e5e7eb', borderRadius: 3, overflow: 'hidden' }}>
-                    <div style={{ height: '100%', width: `${pct}%`, background: '#1d4ed8', borderRadius: 3 }} />
+                    <div style={{ height: '100%', width: `${pct}%`, background: '#1B3A6B', borderRadius: 3 }} />
                   </div>
                 </div>
               )}
               {!nextTier && (
-                <div style={{ marginTop: 6, fontSize: 12, color: '#059669', fontWeight: 600 }}>✅ Highest tier achieved!</div>
+                <div style={{ marginTop: 6, fontSize: 12, color: '#1A7A6A', fontWeight: 600 }}>✅ Highest tier achieved!</div>
               )}
             </div>
           )

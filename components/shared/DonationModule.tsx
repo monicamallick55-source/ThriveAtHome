@@ -313,7 +313,7 @@ function PastGifts({ history }: { history: PastDonation[] }) {
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--color-text-secondary)', margin: '4px 0 0', lineHeight: 1.5 }}>{d.impact}</p>
             <div style={{ marginTop: '8px' }}>
               {receiptState[d.id] === 'sent' ? (
-                <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: '#15803D', fontWeight: 600 }}>✓ Receipt emailed</span>
+                <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: '#13665A', fontWeight: 600 }}>✓ Receipt emailed</span>
               ) : (
                 <button
                   type="button"

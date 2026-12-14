@@ -45,7 +45,7 @@ function statusDot(linked: boolean) {
   return (
     <span style={{
       display: 'inline-block', width: 10, height: 10, borderRadius: '50%',
-      backgroundColor: linked ? '#16a34a' : '#dc2626',
+      backgroundColor: linked ? '#1A7A6A' : '#dc2626',
       marginRight: 8, flexShrink: 0,
     }} />
   )
@@ -122,9 +122,9 @@ export default function OrgLinkingPage() {
         {msg && (
           <div style={{
             marginBottom: 16, padding: '10px 16px', borderRadius: 8, fontSize: 14,
-            backgroundColor: msg.type === 'ok' ? '#f0fdf4' : '#fef2f2',
-            border: `1px solid ${msg.type === 'ok' ? '#bbf7d0' : '#fecaca'}`,
-            color: msg.type === 'ok' ? '#166534' : '#991b1b',
+            backgroundColor: msg.type === 'ok' ? '#E8F5F4' : '#fef2f2',
+            border: `1px solid ${msg.type === 'ok' ? '#BFE3DE' : '#fecaca'}`,
+            color: msg.type === 'ok' ? '#13665A' : '#991b1b',
           }}>
             {msg.text}
           </div>
@@ -194,8 +194,8 @@ export default function OrgLinkingPage() {
                           <div key={pType} style={{
                             display: 'flex', alignItems: 'center', gap: 12,
                             padding: '10px 14px', borderRadius: 8,
-                            backgroundColor: currentVal ? '#f0fdf4' : '#fff7ed',
-                            border: `1px solid ${currentVal ? '#bbf7d0' : '#fed7aa'}`,
+                            backgroundColor: currentVal ? '#E8F5F4' : '#fff7ed',
+                            border: `1px solid ${currentVal ? '#BFE3DE' : '#fed7aa'}`,
                             flexWrap: 'wrap',
                           }}>
                             <div style={{ display: 'flex', alignItems: 'center', minWidth: 200 }}>
@@ -229,7 +229,7 @@ export default function OrgLinkingPage() {
                                 href={meta.portal}
                                 target="_blank"
                                 rel="noreferrer"
-                                style={{ fontSize: 12, color: '#0284c7', textDecoration: 'none', whiteSpace: 'nowrap' }}
+                                style={{ fontSize: 12, color: '#1B3A6B', textDecoration: 'none', whiteSpace: 'nowrap' }}
                               >
                                 View portal ↗
                               </a>

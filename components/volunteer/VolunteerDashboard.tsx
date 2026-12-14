@@ -58,8 +58,8 @@ function BuddiesTab({ volunteerId }: { volunteerId: string }) {
         </div>
       )}
 
-      <div style={{ marginTop: 28, padding: '14px 18px', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 12, fontSize: '0.82rem', color: '#065f46' }}>
-        💡 <strong>Tip:</strong> Head to the <Link href="/volunteer/buddy" style={{ color: '#065f46', fontWeight: 700 }}>full Buddy Portal</Link> to log calls, view Aria briefs, and see your buddy's full history.
+      <div style={{ marginTop: 28, padding: '14px 18px', background: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: 12, fontSize: '0.82rem', color: '#13665A' }}>
+        💡 <strong>Tip:</strong> Head to the <Link href="/volunteer/buddy" style={{ color: '#13665A', fontWeight: 700 }}>full Buddy Portal</Link> to log calls, view Aria briefs, and see your buddy's full history.
       </div>
     </div>
   )

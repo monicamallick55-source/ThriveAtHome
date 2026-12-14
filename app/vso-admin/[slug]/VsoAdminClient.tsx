@@ -47,7 +47,7 @@ export default function VsoAdminClient({ partner, volunteers }: { partner: Partn
           { label: 'Active', value: volunteers.filter((v) => v.status === 'active').length },
         ].map((s) => (
           <div key={s.label} style={{ border: '1px solid #e5e7eb', borderRadius: 10, padding: '14px 18px', background: '#fff', flex: 1 }}>
-            <div style={{ fontSize: 24, fontWeight: 800, color: '#1d4ed8' }}>{s.value}</div>
+            <div style={{ fontSize: 24, fontWeight: 800, color: '#1B3A6B' }}>{s.value}</div>
             <div style={{ fontSize: 13, color: '#6b7280' }}>{s.label}</div>
           </div>
         ))}
@@ -62,7 +62,7 @@ export default function VsoAdminClient({ partner, volunteers }: { partner: Partn
         <button
           onClick={() => downloadVavsCsv(filtered, partner.name)}
           style={{
-            padding: '8px 16px', background: '#1d4ed8', color: '#fff',
+            padding: '8px 16px', background: '#1B3A6B', color: '#fff',
             border: 'none', borderRadius: 7, fontSize: 13, fontWeight: 600, cursor: 'pointer',
           }}
         >↓ VAVS Export</button>
@@ -86,8 +86,8 @@ export default function VsoAdminClient({ partner, volunteers }: { partner: Partn
                 <td style={{ padding: '10px 14px' }}>
                   <span style={{
                     fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 10,
-                    background: v.status === 'active' ? '#dcfce7' : '#f3f4f6',
-                    color: v.status === 'active' ? '#166534' : '#6b7280',
+                    background: v.status === 'active' ? '#E8F5F4' : '#f3f4f6',
+                    color: v.status === 'active' ? '#13665A' : '#6b7280',
                   }}>{v.status}</span>
                 </td>
                 <td style={{ padding: '10px 14px', color: '#9ca3af' }}>{new Date(v.created_at).toLocaleDateString('en-US')}</td>

@@ -32,7 +32,7 @@ export default async function BuddyPortalPage() {
           <p className="text-sm mt-1">Your coordinator will assign seniors to you once you're matched.</p>
         </div>
       )}
-      <div className="mt-8 p-5 bg-blue-50 border border-blue-100 rounded-2xl text-sm text-blue-800">
+      <div className="mt-8 p-5 bg-[#E9EEF6] border border-[#E9EEF6] rounded-2xl text-sm text-[#122848]">
         <p className="font-semibold mb-1">Your role as a buddy 🌟</p>
         <p>Your job is the relationship — not to solve problems or give advice. If you hear something concerning, log it and let the navigator know. They handle the response. You handle the friendship.</p>
       </div>

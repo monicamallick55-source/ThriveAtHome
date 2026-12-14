@@ -32,13 +32,13 @@ export default function AriaBriefCard({ memberId, memberName }: { memberId: stri
   }
 
   return (
-    <div className="p-4 bg-teal-50 border border-teal-200 rounded-xl">
+    <div className="p-4 bg-[#E8F5F4] border border-[#BFE3DE] rounded-xl">
       <div className="flex items-center gap-2 mb-2">
-        <span className="text-teal-600">🌟</span>
-        <span className="text-sm font-semibold text-teal-800">Before you call {memberName}</span>
+        <span className="text-[#1A7A6A]">🌟</span>
+        <span className="text-sm font-semibold text-[#13665A]">Before you call {memberName}</span>
       </div>
-      <p className="text-sm text-teal-900 leading-relaxed">{brief}</p>
-      <p className="text-xs text-teal-600 mt-2">From Aria's recent check-ins · Just for you</p>
+      <p className="text-sm text-[#13665A] leading-relaxed">{brief}</p>
+      <p className="text-xs text-[#1A7A6A] mt-2">From Aria's recent check-ins · Just for you</p>
     </div>
   )
 }

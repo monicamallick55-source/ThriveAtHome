@@ -38,7 +38,7 @@ export default function DonatePage() {
                 {AMOUNTS.map(a => (
                   <button key={a} type="button"
                     onClick={() => { setSelected(a); setCustom('') }}
-                    className={`py-2 rounded-lg border text-sm font-medium transition ${selected === a && !custom ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-200 text-gray-700 hover:border-blue-400'}`}>
+                    className={`py-2 rounded-lg border text-sm font-medium transition ${selected === a && !custom ? 'bg-[#1B3A6B] text-white border-[#1B3A6B]' : 'border-gray-200 text-gray-700 hover:border-[#6F8BB5]'}`}>
                     ${a}
                   </button>
                 ))}
@@ -46,13 +46,13 @@ export default function DonatePage() {
               <input type="number" placeholder="Custom amount" value={custom}
                 onChange={e => { setCustom(e.target.value); setSelected(null) }}
                 aria-label="amount"
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-400" />
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#6F8BB5]" />
             </div>
 
             <div className="mb-4">
               <label className="flex items-center gap-3 cursor-pointer">
                 <input type="checkbox" checked={recurring} onChange={e => setRecurring(e.target.checked)}
-                  className="w-4 h-4 rounded border-gray-300 text-blue-600" />
+                  className="w-4 h-4 rounded border-gray-300 text-[#1B3A6B]" />
                 <span className="text-sm text-gray-700">Make this a <strong>monthly</strong> recurring donation</span>
               </label>
             </div>
@@ -60,19 +60,19 @@ export default function DonatePage() {
             <div className="mb-4">
               <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
               <input type="text" value={name} onChange={e => setName(e.target.value)}
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-400"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#6F8BB5]"
                 placeholder="Your name" />
             </div>
 
             <div className="mb-6">
               <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
               <input type="email" value={email} onChange={e => setEmail(e.target.value)}
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-400"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#6F8BB5]"
                 placeholder="your@email.com" />
             </div>
 
             <button type="submit" disabled={!amount || amount <= 0}
-              className="w-full bg-blue-600 text-white rounded-lg py-3 font-semibold text-sm disabled:opacity-50 hover:bg-blue-700 transition">
+              className="w-full bg-[#1B3A6B] text-white rounded-lg py-3 font-semibold text-sm disabled:opacity-50 hover:bg-[#122848] transition">
               {recurring ? `Donate $${amount || '—'}/month` : `Donate $${amount || '—'}`}
             </button>
 

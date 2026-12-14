@@ -202,9 +202,9 @@ export default function OrgAdminPage() {
         <div>
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 24 }}>
             <StatCard label="Total Members" value={stats.total_members} color="#1A7A6A" />
-            <StatCard label="Active Members" value={stats.active_members} sub={`${Math.round((stats.active_members / Math.max(stats.total_members, 1)) * 100)}% active`} color="#10b981" />
+            <StatCard label="Active Members" value={stats.active_members} sub={`${Math.round((stats.active_members / Math.max(stats.total_members, 1)) * 100)}% active`} color="#1A7A6A" />
             <StatCard label="Pending Invites" value={stats.pending_invitations} color="#f59e0b" />
-            <StatCard label="Calls This Month" value={stats.calls_this_month} color="#3b82f6" />
+            <StatCard label="Calls This Month" value={stats.calls_this_month} color="#1B3A6B" />
             {stats.avg_wellbeing_score !== undefined && (
               <StatCard label="Avg Wellbeing" value={`${stats.avg_wellbeing_score.toFixed(1)}/10`} color="#1A7A6A" />
             )}
@@ -271,7 +271,7 @@ export default function OrgAdminPage() {
                   Deactivate ({selectedMembers.size})
                 </button>
                 <button onClick={() => bulkAction('resend_invite')}
-                  style={{ padding: '9px 16px', border: '1px solid #93c5fd', borderRadius: 8, background: '#dbeafe', color: '#1e40af', fontWeight: 600, fontSize: '0.82rem', cursor: 'pointer' }}>
+                  style={{ padding: '9px 16px', border: '1px solid #C9D6E8', borderRadius: 8, background: '#E9EEF6', color: '#122848', fontWeight: 600, fontSize: '0.82rem', cursor: 'pointer' }}>
                   Resend Invite ({selectedMembers.size})
                 </button>
               </div>
@@ -315,8 +315,8 @@ export default function OrgAdminPage() {
                     <td style={{ padding: '10px 14px' }}>
                       <span style={{
                         fontSize: '0.72rem', fontWeight: 700, padding: '2px 10px', borderRadius: 99,
-                        background: m.status === 'active' ? '#d1fae5' : m.status === 'pending' ? '#fef3c7' : '#f3f4f6',
-                        color: m.status === 'active' ? '#065f46' : m.status === 'pending' ? '#92400e' : '#6b7280',
+                        background: m.status === 'active' ? '#E8F5F4' : m.status === 'pending' ? '#fef3c7' : '#f3f4f6',
+                        color: m.status === 'active' ? '#13665A' : m.status === 'pending' ? '#92400e' : '#6b7280',
                       }}>{m.status}</span>
                     </td>
                     <td style={{ padding: '10px 14px', color: '#6b7280', fontSize: '0.8rem' }}>
@@ -421,7 +421,7 @@ export default function OrgAdminPage() {
             </label>
           </div>
 
-          <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 10, padding: '14px 18px', fontSize: '0.82rem', color: '#065f46' }}>
+          <div style={{ background: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: 10, padding: '14px 18px', fontSize: '0.82rem', color: '#13665A' }}>
             <strong>CSV template:</strong>
             <pre style={{ marginTop: 6, fontFamily: 'monospace', fontSize: '0.78rem', overflowX: 'auto' }}>
 {`first_name,last_name,email,phone,date_of_birth
@@ -435,7 +435,7 @@ Robert,Williams,rwilliams@email.com,555-234-5678,1938-11-02`}
               a.href = URL.createObjectURL(blob)
               a.download = 'member-import-template.csv'
               a.click()
-            }} style={{ marginTop: 10, background: 'none', border: 'none', color: '#065f46', fontWeight: 700, cursor: 'pointer', fontSize: '0.8rem', padding: 0 }}>
+            }} style={{ marginTop: 10, background: 'none', border: 'none', color: '#13665A', fontWeight: 700, cursor: 'pointer', fontSize: '0.8rem', padding: 0 }}>
               ⬇ Download template
             </button>
           </div>

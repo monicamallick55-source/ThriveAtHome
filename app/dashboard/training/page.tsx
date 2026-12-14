@@ -121,14 +121,14 @@ export default function TrainingPage() {
               Required modules: {summary.required_completed} / {summary.required_total}
             </span>
             {summary.all_required_done && (
-              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#10b981' }}>🎉 Certified!</span>
+              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#1A7A6A' }}>🎉 Certified!</span>
             )}
           </div>
           <div style={{ background: '#e5e7eb', borderRadius: 99, height: 10, overflow: 'hidden' }}>
             <div style={{
               height: '100%', borderRadius: 99,
               width: `${summary.required_total > 0 ? (summary.required_completed / summary.required_total) * 100 : 0}%`,
-              background: summary.all_required_done ? '#10b981' : 'var(--color-teal)',
+              background: summary.all_required_done ? '#1A7A6A' : 'var(--color-teal)',
               transition: 'width 0.4s ease',
             }} />
           </div>
@@ -173,7 +173,7 @@ export default function TrainingPage() {
         </>
       )}
 
-      <div style={{ marginTop: 32, padding: '14px 18px', background: '#f0fdf4', borderRadius: 10, fontSize: '0.82rem', color: '#16a34a', lineHeight: 1.6 }}>
+      <div style={{ marginTop: 32, padding: '14px 18px', background: '#E8F5F4', borderRadius: 10, fontSize: '0.82rem', color: '#1A7A6A', lineHeight: 1.6 }}>
         <strong>Need your training materials?</strong><br />
         Your navigator will share module guides, videos, and resources via email and your Thrive portal.
         Mark each module complete after finishing it.
@@ -194,8 +194,8 @@ function ModuleRow({
     <div style={{
       border: '1px solid #e5e7eb', borderRadius: 10, padding: '14px 16px',
       display: 'flex', alignItems: 'center', gap: 14,
-      background: mod.completed ? '#f0fdf4' : '#fff',
-      borderLeft: `4px solid ${mod.completed ? '#10b981' : mod.required ? 'var(--color-teal)' : '#e5e7eb'}`,
+      background: mod.completed ? '#E8F5F4' : '#fff',
+      borderLeft: `4px solid ${mod.completed ? '#1A7A6A' : mod.required ? 'var(--color-teal)' : '#e5e7eb'}`,
     }}>
       <div style={{ fontSize: '1.4rem', flexShrink: 0 }}>
         {mod.completed ? '✅' : mod.required ? '📘' : '📄'}

@@ -79,11 +79,11 @@ export default function RetiredProsSection() {
                     <div style={{ fontSize: '0.78rem', color: '#6b7280', marginTop: 2 }}>Retired {pro.specialty_label}{pro.location ? ` · ${pro.location}` : ''}</div>
                     {pro.total_hours > 0 && <div style={{ fontSize: '0.72rem', color: 'var(--color-teal)', fontWeight: 600, marginTop: 2 }}>{pro.total_hours.toFixed(0)}h donated</div>}
                   </div>
-                  <span style={{ fontSize: '0.68rem', background: '#f0fdf4', color: '#065f46', padding: '2px 8px', borderRadius: 99, fontWeight: 700, flexShrink: 0 }}>Free</span>
+                  <span style={{ fontSize: '0.68rem', background: '#E8F5F4', color: '#13665A', padding: '2px 8px', borderRadius: 99, fontWeight: 700, flexShrink: 0 }}>Free</span>
                 </div>
                 {pro.bio && <p style={{ fontSize: '0.8rem', color: '#374151', marginBottom: 10, lineHeight: 1.5 }}>{pro.bio}</p>}
                 <button onClick={() => !isSent && requestConsult(pro)} disabled={isSent || isRequesting}
-                  style={{ width: '100%', padding: '8px', border: 'none', borderRadius: 8, background: isSent ? '#d1fae5' : isRequesting ? '#e5e7eb' : 'var(--color-teal)', color: isSent ? '#065f46' : isRequesting ? '#9ca3af' : '#fff', fontWeight: 700, fontSize: '0.82rem', cursor: isSent || isRequesting ? 'default' : 'pointer' }}>
+                  style={{ width: '100%', padding: '8px', border: 'none', borderRadius: 8, background: isSent ? '#E8F5F4' : isRequesting ? '#e5e7eb' : 'var(--color-teal)', color: isSent ? '#13665A' : isRequesting ? '#9ca3af' : '#fff', fontWeight: 700, fontSize: '0.82rem', cursor: isSent || isRequesting ? 'default' : 'pointer' }}>
                   {isSent ? '✓ Request Sent' : isRequesting ? 'Sending…' : 'Request Free Consultation'}
                 </button>
               </div>

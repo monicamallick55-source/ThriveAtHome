@@ -146,9 +146,9 @@ export default function MemberPlanCard() {
           <h2 className="text-lg font-semibold text-gray-900 mb-4">Your Add-ons</h2>
           <div className="space-y-2">
             {memberAddons.map(a => (
-              <div key={a.id} className="flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 px-4 py-3">
-                <span className="text-green-600">✓</span>
-                <p className="text-sm font-medium text-green-900">{a.addon_skus.name}</p>
+              <div key={a.id} className="flex items-center gap-3 rounded-xl border border-[#BFE3DE] bg-[#E8F5F4] px-4 py-3">
+                <span className="text-[#1A7A6A]">✓</span>
+                <p className="text-sm font-medium text-[#13665A]">{a.addon_skus.name}</p>
               </div>
             ))}
           </div>
@@ -165,14 +165,14 @@ export default function MemberPlanCard() {
               <div
                 key={addon.id}
                 className={`rounded-xl border p-4 flex items-center gap-4 ${
-                  isActive ? 'border-green-200 bg-green-50' : 'border-gray-200 bg-white'
+                  isActive ? 'border-[#BFE3DE] bg-[#E8F5F4]' : 'border-gray-200 bg-white'
                 }`}
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <p className="font-medium text-gray-900 text-sm">{addon.name}</p>
                     {isActive && (
-                      <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-700 font-medium">Active</span>
+                      <span className="rounded-full bg-[#E8F5F4] px-2 py-0.5 text-xs text-[#13665A] font-medium">Active</span>
                     )}
                   </div>
                   <p className="text-xs text-gray-500 mt-0.5">{addon.description}</p>

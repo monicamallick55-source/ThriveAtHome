@@ -172,7 +172,7 @@ export default function VSOAdminPage() {
         >⬇ Export CSV</button>
         <button
           onClick={() => setShowCreateModal(true)} data-testid="add-program-btn"
-          className="bg-olive-700 bg-green-800 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-900"
+          className="bg-olive-700 bg-[#13665A] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#13665A]"
         >
           + Add VSO Program
         </button>
@@ -180,24 +180,24 @@ export default function VSOAdminPage() {
       </div>
 
       {msg && (
-        <div className="mb-4 bg-green-50 border border-green-200 text-green-800 px-4 py-2 rounded-lg text-sm">
+        <div className="mb-4 bg-[#E8F5F4] border border-[#BFE3DE] text-[#13665A] px-4 py-2 rounded-lg text-sm">
           {msg}
         </div>
       )}
 
       {/* Stats */}
       <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="bg-green-50 rounded-xl p-4 text-center">
-          <div className="text-3xl font-bold text-green-800">{programs.length}</div>
-          <div className="text-sm text-green-700 mt-1">Programs Available</div>
+        <div className="bg-[#E8F5F4] rounded-xl p-4 text-center">
+          <div className="text-3xl font-bold text-[#13665A]">{programs.length}</div>
+          <div className="text-sm text-[#13665A] mt-1">Programs Available</div>
         </div>
         <div className="bg-amber-50 rounded-xl p-4 text-center">
           <div className="text-3xl font-bold text-amber-700">{Object.keys(grouped).length}</div>
           <div className="text-sm text-amber-600 mt-1">Partner VSOs</div>
         </div>
-        <div className="bg-blue-50 rounded-xl p-4 text-center">
-          <div className="text-3xl font-bold text-blue-700">{enrollments.filter(e => e.status === 'active').length}</div>
-          <div className="text-sm text-blue-600 mt-1">My Enrollments</div>
+        <div className="bg-[#E9EEF6] rounded-xl p-4 text-center">
+          <div className="text-3xl font-bold text-[#122848]">{enrollments.filter(e => e.status === 'active').length}</div>
+          <div className="text-sm text-[#1B3A6B] mt-1">My Enrollments</div>
         </div>
       </div>
 
@@ -239,7 +239,7 @@ export default function VSOAdminPage() {
           ) : Object.entries(grouped).map(([vsoName, vsoPrograms]) => (
             <div key={vsoName} className="mb-6">
               <div className="flex items-center gap-3 mb-3">
-                <div className="bg-green-800 text-white text-xs font-bold px-3 py-1 rounded-full">
+                <div className="bg-[#13665A] text-white text-xs font-bold px-3 py-1 rounded-full">
                   {vsoName}
                 </div>
                 <div className="h-px bg-gray-200 flex-1" />
@@ -251,7 +251,7 @@ export default function VSOAdminPage() {
                       <div className="flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
                           <h3 className="font-semibold text-gray-900">{p.name}</h3>
-                          <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">
+                          <span className="text-xs bg-[#E8F5F4] text-[#13665A] px-2 py-0.5 rounded-full">
                             {TYPE_LABELS[p.program_type] ?? p.program_type}
                           </span>
                         </div>
@@ -273,12 +273,12 @@ export default function VSOAdminPage() {
                       </div>
                       <div className="ml-4">
                         {p.my_enrollment_status ? (
-                          <span className="text-xs bg-green-100 text-green-700 px-3 py-1.5 rounded-full font-medium">
+                          <span className="text-xs bg-[#E8F5F4] text-[#13665A] px-3 py-1.5 rounded-full font-medium">
                             Enrolled
                           </span>
                         ) : (
                           <button onClick={() => setEnrollTarget(p)} disabled={saving}
-                            className="bg-green-800 text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-green-900">
+                            className="bg-[#13665A] text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-[#13665A]">
                             Enroll
                           </button>
                         )}
@@ -287,7 +287,7 @@ export default function VSOAdminPage() {
                     {(p.contact_name || p.website_url) && (
                       <div className="mt-2 pt-2 border-t border-gray-100 flex items-center gap-4 text-xs text-gray-400">
                         {p.contact_name && <span>Contact: {p.contact_name}{p.contact_email ? ` · ${p.contact_email}` : ''}</span>}
-                        {p.website_url && <a href={p.website_url} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">Visit site →</a>}
+                        {p.website_url && <a href={p.website_url} target="_blank" rel="noopener noreferrer" className="text-[#1B3A6B] hover:underline">Visit site →</a>}
                       </div>
                     )}
                   </div>
@@ -315,7 +315,7 @@ export default function VSOAdminPage() {
               </div>
               <div className="text-right">
                 <span className={`text-xs px-2 py-1 rounded-full font-medium ${
-                  e.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'
+                  e.status === 'active' ? 'bg-[#E8F5F4] text-[#13665A]' : 'bg-gray-100 text-gray-500'
                 }`}>
                   {e.status}
                 </span>
@@ -345,7 +345,7 @@ export default function VSOAdminPage() {
                 Cancel
               </button>
               <button onClick={() => enroll(enrollTarget)} disabled={saving}
-                className="flex-1 bg-green-800 text-white py-2 rounded-lg text-sm disabled:opacity-50">
+                className="flex-1 bg-[#13665A] text-white py-2 rounded-lg text-sm disabled:opacity-50">
                 {saving ? 'Enrolling…' : 'Confirm Enrollment'}
               </button>
             </div>
@@ -420,7 +420,7 @@ export default function VSOAdminPage() {
             <div className="flex gap-3 mt-5">
               <button onClick={() => setShowCreateModal(false)} className="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg text-sm">Cancel</button>
               <button onClick={createProgram} disabled={saving || !form.vso_name || !form.name}
-                className="flex-1 bg-green-800 text-white py-2 rounded-lg text-sm disabled:opacity-50">
+                className="flex-1 bg-[#13665A] text-white py-2 rounded-lg text-sm disabled:opacity-50">
                 {saving ? 'Adding…' : 'Add Program'}
               </button>
             </div>

@@ -58,10 +58,10 @@ export default function B2BFaqPage() {
           </div>
         </div>
       ))}
-      <div style={{ marginTop: 32, background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 12, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 20 }}>
+      <div style={{ marginTop: 32, background: '#E9EEF6', border: '1px solid #C9D6E8', borderRadius: 12, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 20 }}>
         <div style={{ flex: 1 }}>
-          <p style={{ fontWeight: 700, color: '#1e40af', margin: '0 0 4px' }}>Need more help?</p>
-          <p style={{ fontSize: '0.85rem', color: '#3b82f6', margin: 0 }}>Urgent issues escalated to your Account Manager within 2 hours. Call Jordan 24/7 for critical issues.</p>
+          <p style={{ fontWeight: 700, color: '#122848', margin: '0 0 4px' }}>Need more help?</p>
+          <p style={{ fontSize: '0.85rem', color: '#1B3A6B', margin: 0 }}>Urgent issues escalated to your Account Manager within 2 hours. Call Jordan 24/7 for critical issues.</p>
         </div>
         <Link href="/org-admin/support" style={{ padding: '10px 20px', background: '#1A7A6A', color: '#fff', borderRadius: 8, fontWeight: 700, fontSize: '0.875rem', textDecoration: 'none', whiteSpace: 'nowrap' }}>Submit Ticket</Link>
       </div>

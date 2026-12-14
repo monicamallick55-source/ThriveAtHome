@@ -43,7 +43,7 @@ const WORK_TYPE_LABELS: Record<WorkType, string> = {
 }
 
 const STATUS_COLORS: Record<OppStatus, string> = {
-  active: 'bg-green-100 text-green-800',
+  active: 'bg-[#E8F5F4] text-[#13665A]',
   draft: 'bg-yellow-100 text-yellow-800',
   closed: 'bg-gray-100 text-gray-600',
 }
@@ -214,7 +214,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
         </div>
         <button
           onClick={openNew}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700"
+          className="bg-[#1B3A6B] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#122848]"
         >
           + Post Opportunity
         </button>
@@ -232,7 +232,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                   onClick={() => setFilterStatus(s)}
                   className={`flex-1 py-1.5 rounded text-xs font-medium transition-colors ${
                     filterStatus === s
-                      ? 'bg-blue-600 text-white'
+                      ? 'bg-[#1B3A6B] text-white'
                       : 'text-gray-600 hover:bg-gray-100'
                   }`}
                 >
@@ -251,7 +251,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
               <div
                 key={opp.id}
                 onClick={() => { setSelected(opp); setShowForm(false) }}
-                className={`p-4 border-b cursor-pointer hover:bg-gray-50 transition-colors ${selected?.id === opp.id ? 'bg-blue-50' : ''}`}
+                className={`p-4 border-b cursor-pointer hover:bg-gray-50 transition-colors ${selected?.id === opp.id ? 'bg-[#E9EEF6]' : ''}`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
@@ -264,7 +264,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                 </div>
                 <div className="flex items-center gap-2 mt-2">
                   <span className="text-[10px] text-gray-400">{WORK_TYPE_LABELS[opp.work_type]}</span>
-                  {opp.remote_ok && <span className="text-[10px] text-blue-500">Remote OK</span>}
+                  {opp.remote_ok && <span className="text-[10px] text-[#1B3A6B]">Remote OK</span>}
                   {countMap[opp.id] && (
                     <span className="text-[10px] text-[#1A7A6A] ml-auto">{countMap[opp.id]} interested</span>
                   )}
@@ -293,7 +293,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                     type="text"
                     value={form.title}
                     onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
                     placeholder="e.g. Part-time Bookkeeper"
                   />
                 </div>
@@ -304,7 +304,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                     type="text"
                     value={form.organization}
                     onChange={e => setForm(f => ({ ...f, organization: e.target.value }))}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
                     placeholder="Company or nonprofit name"
                   />
                 </div>
@@ -314,7 +314,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                   <select
                     value={form.work_type}
                     onChange={e => setForm(f => ({ ...f, work_type: e.target.value as WorkType }))}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
                   >
                     {Object.entries(WORK_TYPE_LABELS).map(([v, label]) => (
                       <option key={v} value={v}>{label}</option>
@@ -327,7 +327,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                   <select
                     value={form.status}
                     onChange={e => setForm(f => ({ ...f, status: e.target.value as OppStatus }))}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
                   >
                     <option value="active">Active</option>
                     <option value="draft">Draft</option>
@@ -341,7 +341,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                     type="text"
                     value={form.location}
                     onChange={e => setForm(f => ({ ...f, location: e.target.value }))}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
                     placeholder="City, State"
                   />
                 </div>
@@ -352,7 +352,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                     type="checkbox"
                     checked={form.remote_ok}
                     onChange={e => setForm(f => ({ ...f, remote_ok: e.target.checked }))}
-                    className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    className="w-4 h-4 rounded border-gray-300 text-[#1B3A6B] focus:ring-[#1B3A6B]"
                   />
                   <label htmlFor="remote_ok" className="text-sm text-gray-700">Remote OK</label>
                 </div>
@@ -363,7 +363,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                     type="number"
                     value={form.hours_per_week}
                     onChange={e => setForm(f => ({ ...f, hours_per_week: e.target.value }))}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
                     placeholder="e.g. 20"
                     min={1}
                     max={40}
@@ -376,7 +376,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                     type="text"
                     value={form.pay}
                     onChange={e => setForm(f => ({ ...f, pay: e.target.value }))}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
                     placeholder="e.g. $25/hr or Volunteer"
                   />
                 </div>
@@ -387,7 +387,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                     type="date"
                     value={form.closes_on}
                     onChange={e => setForm(f => ({ ...f, closes_on: e.target.value }))}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
                   />
                 </div>
 
@@ -397,7 +397,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                     type="url"
                     value={form.apply_url}
                     onChange={e => setForm(f => ({ ...f, apply_url: e.target.value }))}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
                     placeholder="https://..."
                   />
                 </div>
@@ -408,7 +408,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                     type="email"
                     value={form.apply_email}
                     onChange={e => setForm(f => ({ ...f, apply_email: e.target.value }))}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
                     placeholder="jobs@example.com"
                   />
                 </div>
@@ -419,7 +419,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                     type="text"
                     value={form.skills_desired}
                     onChange={e => setForm(f => ({ ...f, skills_desired: e.target.value }))}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
                     placeholder="Bookkeeping, QuickBooks, Excel (comma-separated)"
                   />
                 </div>
@@ -430,7 +430,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                     type="text"
                     value={form.industries}
                     onChange={e => setForm(f => ({ ...f, industries: e.target.value }))}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
                     placeholder="Finance, Nonprofit, Education (comma-separated)"
                   />
                 </div>
@@ -441,7 +441,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                     value={form.description}
                     onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
                     rows={5}
-                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
                     placeholder="Role description, responsibilities, ideal candidate..."
                   />
                 </div>
@@ -451,7 +451,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="bg-blue-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50"
+                  className="bg-[#1B3A6B] text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-[#122848] disabled:opacity-50"
                 >
                   {saving ? 'Saving…' : editingId ? 'Save Changes' : 'Post Opportunity'}
                 </button>
@@ -489,7 +489,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                     </div>
                   )}
                   {selected.remote_ok && (
-                    <div><span className="font-medium text-blue-600">Remote OK</span></div>
+                    <div><span className="font-medium text-[#1B3A6B]">Remote OK</span></div>
                   )}
                   {selected.hours_per_week && (
                     <div>
@@ -520,7 +520,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                     <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">Skills</p>
                     <div className="flex flex-wrap gap-1">
                       {selected.skills_desired!.map(s => (
-                        <span key={s} className="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">{s}</span>
+                        <span key={s} className="text-xs bg-[#E9EEF6] text-[#122848] px-2 py-0.5 rounded-full">{s}</span>
                       ))}
                     </div>
                   </div>
@@ -543,7 +543,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                     {countMap[selected.id] ? ` · ${countMap[selected.id]} member${countMap[selected.id] !== 1 ? 's' : ''} interested` : ''}
                   </p>
                   {selected.apply_url && (
-                    <p className="text-xs text-gray-500 mt-1">Apply URL: <a href={selected.apply_url} target="_blank" rel="noreferrer" className="text-blue-600 underline">{selected.apply_url}</a></p>
+                    <p className="text-xs text-gray-500 mt-1">Apply URL: <a href={selected.apply_url} target="_blank" rel="noreferrer" className="text-[#1B3A6B] underline">{selected.apply_url}</a></p>
                   )}
                   {selected.apply_email && (
                     <p className="text-xs text-gray-500 mt-1">Apply Email: {selected.apply_email}</p>
@@ -555,7 +555,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
               <div className="flex gap-3">
                 <button
                   onClick={() => openEdit(selected)}
-                  className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700"
+                  className="bg-[#1B3A6B] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#122848]"
                 >
                   Edit
                 </button>
@@ -569,7 +569,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                 ) : (
                   <button
                     onClick={() => handleReactivate(selected.id)}
-                    className="border border-green-300 text-green-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-50"
+                    className="border border-[#2A9D8F] text-[#13665A] px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#E8F5F4]"
                   >
                     Reactivate
                   </button>

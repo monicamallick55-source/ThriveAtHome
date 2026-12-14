@@ -34,11 +34,11 @@ export default function BuddySection({ memberId, memberName, planTier, hasActive
   if (!assignment || !hasActiveBuddy) return (
     <div className="bg-white rounded-2xl border border-gray-200 p-5">
       <div className="flex items-center gap-3 mb-3">
-        <div className="w-10 h-10 bg-teal-50 rounded-full flex items-center justify-center text-xl">🤝</div>
-        <div><div className="font-semibold text-gray-900">{memberName}'s buddy</div><div className="text-sm text-teal-600">Coming soon</div></div>
+        <div className="w-10 h-10 bg-[#E8F5F4] rounded-full flex items-center justify-center text-xl">🤝</div>
+        <div><div className="font-semibold text-gray-900">{memberName}'s buddy</div><div className="text-sm text-[#1A7A6A]">Coming soon</div></div>
       </div>
       <p className="text-sm text-gray-600">We're matching {memberName} with a buddy now — typically takes 5–7 days. You'll get an email as soon as they're introduced.</p>
-      <div className="mt-3 h-1.5 bg-gray-100 rounded-full overflow-hidden"><div className="h-full bg-teal-400 rounded-full w-1/3 animate-pulse" /></div>
+      <div className="mt-3 h-1.5 bg-gray-100 rounded-full overflow-hidden"><div className="h-full bg-[#2A9D8F] rounded-full w-1/3 animate-pulse" /></div>
       <p className="text-xs text-gray-400 mt-1.5">Matching in progress…</p>
     </div>
   )
@@ -61,7 +61,7 @@ export default function BuddySection({ memberId, memberName, planTier, hasActive
         </div>
       </div>
       {assignment.preferred_call_day && (
-        <div className="flex items-center gap-2 text-sm text-gray-600 mb-4 p-3 bg-teal-50 rounded-xl">
+        <div className="flex items-center gap-2 text-sm text-gray-600 mb-4 p-3 bg-[#E8F5F4] rounded-xl">
           <span>📅</span><span>Calls every <strong>{assignment.preferred_call_day}</strong>{assignment.preferred_call_time && <> at <strong>{assignment.preferred_call_time}</strong></>}</span>
         </div>
       )}
@@ -80,7 +80,7 @@ export default function BuddySection({ memberId, memberName, planTier, hasActive
               <div key={call.id} className="text-sm text-gray-700 py-2 border-b border-gray-100 last:border-0">
                 <div className="flex justify-between"><span className="text-gray-500 text-xs">{new Date(call.created_at).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</span>{call.duration_minutes && <span className="text-xs text-gray-400">{call.duration_minutes} min</span>}</div>
                 {call.buddy_notes && <p className="mt-0.5">{call.buddy_notes}</p>}
-                {call.family_note && <div className="mt-1.5 p-2 bg-blue-50 rounded-lg"><span className="text-xs text-blue-600 font-medium">Note from {buddyName}: </span><span className="text-xs text-blue-800">{call.family_note}</span></div>}
+                {call.family_note && <div className="mt-1.5 p-2 bg-[#E9EEF6] rounded-lg"><span className="text-xs text-[#1B3A6B] font-medium">Note from {buddyName}: </span><span className="text-xs text-[#122848]">{call.family_note}</span></div>}
                 {call.milestone_flag && <div className="text-xs text-amber-600 mt-1">✨ {call.milestone_description}</div>}
               </div>
             ))}

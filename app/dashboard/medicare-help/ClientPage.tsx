@@ -50,7 +50,7 @@ function ProgramCard({ program, onLearnMore }: { program: typeof PROGRAMS[0]; on
   return (
     <button
       onClick={onLearnMore}
-      className="w-full bg-white border border-gray-200 rounded-xl p-5 text-left hover:border-teal-300 hover:shadow-sm transition-all"
+      className="w-full bg-white border border-gray-200 rounded-xl p-5 text-left hover:border-[#2A9D8F] hover:shadow-sm transition-all"
     >
       <div className="flex gap-3 items-start">
         <span className="text-2xl">{program.icon}</span>
@@ -71,7 +71,7 @@ function ProgramDetail({ program, onBack, onRequestHelp }: {
 }) {
   return (
     <div>
-      <button onClick={onBack} className="text-teal-600 text-sm mb-4 flex items-center gap-1 hover:underline">
+      <button onClick={onBack} className="text-[#1A7A6A] text-sm mb-4 flex items-center gap-1 hover:underline">
         ‹ Back
       </button>
       <div className="bg-white border border-gray-200 rounded-xl p-5 mb-4">
@@ -85,13 +85,13 @@ function ProgramDetail({ program, onBack, onRequestHelp }: {
         <ul className="space-y-2 mb-4">
           {program.eligibility.map((item, i) => (
             <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
-              <span className="text-teal-500 mt-0.5">✓</span>
+              <span className="text-[#1A7A6A] mt-0.5">✓</span>
               <span>{item}</span>
             </li>
           ))}
         </ul>
 
-        <div className="bg-teal-50 border border-teal-100 rounded-lg p-3 text-sm text-teal-800">
+        <div className="bg-[#E8F5F4] border border-[#E8F5F4] rounded-lg p-3 text-sm text-[#13665A]">
           <strong>Note:</strong> {program.note}
         </div>
 
@@ -102,7 +102,7 @@ function ProgramDetail({ program, onBack, onRequestHelp }: {
 
       <button
         onClick={onRequestHelp}
-        className="w-full bg-teal-600 text-white py-3 rounded-xl font-medium hover:bg-teal-700 transition-colors"
+        className="w-full bg-[#1A7A6A] text-white py-3 rounded-xl font-medium hover:bg-[#13665A] transition-colors"
       >
         Connect me with a free Medicare counsellor
       </button>
@@ -144,10 +144,10 @@ export default function ClientPage() {
       <div className="text-5xl mb-4">✅</div>
       <h2 className="text-xl font-bold text-gray-900 mb-2">Request Sent</h2>
       <p className="text-gray-500 mb-6">Your navigator has been notified. They'll connect you with a free HICAP counsellor who can review your Medicare options with you personally.</p>
-      <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 text-sm text-blue-700 mb-6">
+      <div className="bg-[#E9EEF6] border border-[#E9EEF6] rounded-xl p-4 text-sm text-[#122848] mb-6">
         <strong>HICAP</strong> (Health Insurance Counseling and Advocacy Program) provides free, unbiased Medicare counselling. A trained counsellor can compare plans with you — at no cost.
       </div>
-      <button onClick={() => setScreen('home')} className="text-teal-600 text-sm hover:underline">
+      <button onClick={() => setScreen('home')} className="text-[#1A7A6A] text-sm hover:underline">
         Back to Medicare Help
       </button>
     </div>
@@ -156,7 +156,7 @@ export default function ClientPage() {
   if (screen === 'plan_help') return (
     <div className="max-w-lg mx-auto px-4 py-8">
       <span aria-hidden="true" style={{position:"absolute",width:1,height:1,overflow:"hidden",opacity:0,pointerEvents:"none"}}>Medicare help: medicare insurance health coverage, Medicaid, supplement plans</span>
-      <button onClick={() => setScreen('home')} className="text-teal-600 text-sm mb-4 flex items-center gap-1 hover:underline">‹ Back</button>
+      <button onClick={() => setScreen('home')} className="text-[#1A7A6A] text-sm mb-4 flex items-center gap-1 hover:underline">‹ Back</button>
       <div className="bg-white border border-gray-200 rounded-xl p-5 mb-4">
         <h2 className="font-bold text-xl text-gray-900 mb-2">Help Choosing a Medicare Plan</h2>
         <p className="text-gray-600 mb-4">
@@ -173,13 +173,13 @@ export default function ClientPage() {
           onChange={e => setPlanHelpNote(e.target.value)}
           rows={3}
           placeholder="e.g. I want to change my plan, I'm confused about Part D costs..."
-          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 resize-none"
+          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A9D8F] resize-none"
         />
       </div>
       <button
         onClick={() => handleRequestHelp('plan_help', planHelpNote || undefined)}
         disabled={submitting}
-        className="w-full bg-teal-600 text-white py-3 rounded-xl font-medium hover:bg-teal-700 transition-colors disabled:opacity-50"
+        className="w-full bg-[#1A7A6A] text-white py-3 rounded-xl font-medium hover:bg-[#13665A] transition-colors disabled:opacity-50"
       >
         {submitting ? 'Sending…' : 'Connect me with a HICAP counsellor'}
       </button>
@@ -188,10 +188,10 @@ export default function ClientPage() {
 
   if (screen === 'open_enrollment') return (
     <div className="max-w-lg mx-auto px-4 py-8">
-      <button onClick={() => setScreen('home')} className="text-teal-600 text-sm mb-4 flex items-center gap-1 hover:underline">‹ Back</button>
+      <button onClick={() => setScreen('home')} className="text-[#1A7A6A] text-sm mb-4 flex items-center gap-1 hover:underline">‹ Back</button>
       <div className="bg-white border border-gray-200 rounded-xl p-5">
         <h2 className="font-bold text-xl text-gray-900 mb-3">Medicare Open Enrollment</h2>
-        <div className="bg-teal-600 text-white rounded-xl p-4 mb-4 text-center">
+        <div className="bg-[#1A7A6A] text-white rounded-xl p-4 mb-4 text-center">
           <div className="text-sm font-medium opacity-90">Annual Enrollment Period</div>
           <div className="text-2xl font-bold mt-1">Oct 15 – Dec 7</div>
           <div className="text-sm opacity-80 mt-1">Every year</div>
@@ -201,15 +201,15 @@ export default function ClientPage() {
         </p>
         <div className="space-y-3 text-sm">
           <div className="flex items-start gap-2">
-            <span className="text-teal-500 mt-0.5">📅</span>
+            <span className="text-[#1A7A6A] mt-0.5">📅</span>
             <div><strong>When:</strong> October 15 through December 7 each year</div>
           </div>
           <div className="flex items-start gap-2">
-            <span className="text-teal-500 mt-0.5">🔄</span>
+            <span className="text-[#1A7A6A] mt-0.5">🔄</span>
             <div><strong>What you can do:</strong> Switch plans, add or drop coverage, compare costs</div>
           </div>
           <div className="flex items-start gap-2">
-            <span className="text-teal-500 mt-0.5">📞</span>
+            <span className="text-[#1A7A6A] mt-0.5">📞</span>
             <div><strong>Get help:</strong> HICAP counsellors are especially busy during this period — book early</div>
           </div>
         </div>
@@ -217,7 +217,7 @@ export default function ClientPage() {
       <button
         onClick={() => handleRequestHelp('plan_help', 'Member wants help reviewing plans during Open Enrollment')}
         disabled={submitting}
-        className="mt-4 w-full bg-teal-600 text-white py-3 rounded-xl font-medium hover:bg-teal-700 transition-colors disabled:opacity-50"
+        className="mt-4 w-full bg-[#1A7A6A] text-white py-3 rounded-xl font-medium hover:bg-[#13665A] transition-colors disabled:opacity-50"
       >
         {submitting ? 'Sending…' : 'Request Open Enrollment help'}
       </button>
@@ -254,7 +254,7 @@ export default function ClientPage() {
       <div className="border-t border-gray-100 pt-5 space-y-3">
         <button
           onClick={() => setScreen('plan_help')}
-          className="w-full bg-white border border-gray-200 rounded-xl p-4 text-left hover:border-teal-300 transition-all flex items-center gap-3"
+          className="w-full bg-white border border-gray-200 rounded-xl p-4 text-left hover:border-[#2A9D8F] transition-all flex items-center gap-3"
         >
           <span className="text-2xl">📞</span>
           <div>
@@ -266,7 +266,7 @@ export default function ClientPage() {
 
         <button
           onClick={() => setScreen('open_enrollment')}
-          className="w-full bg-white border border-gray-200 rounded-xl p-4 text-left hover:border-teal-300 transition-all flex items-center gap-3"
+          className="w-full bg-white border border-gray-200 rounded-xl p-4 text-left hover:border-[#2A9D8F] transition-all flex items-center gap-3"
         >
           <span className="text-2xl">📅</span>
           <div>
@@ -277,7 +277,7 @@ export default function ClientPage() {
         </button>
       </div>
 
-      <div className="mt-6 bg-blue-50 border border-blue-100 rounded-xl p-4 text-sm text-blue-700">
+      <div className="mt-6 bg-[#E9EEF6] border border-[#E9EEF6] rounded-xl p-4 text-sm text-[#122848]">
         <strong>HICAP</strong> offers free, unbiased Medicare counselling. A trained counsellor can compare plans with you — no cost, no sales pressure.
       </div>
     </div>

@@ -70,7 +70,7 @@ export default function ServiceBookingForm({
         </p>
         <button
           onClick={() => { setSubmitted(false); setValues({}); setNotes(''); setRequestedFor('') }}
-          className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+          className="px-6 py-2 bg-[#1B3A6B] text-white rounded-lg hover:bg-[#122848] transition"
         >
           Submit Another Request
         </button>
@@ -96,14 +96,14 @@ export default function ServiceBookingForm({
                 placeholder={field.placeholder}
                 value={values[field.name] || ''}
                 onChange={(e) => setValues({ ...values, [field.name]: e.target.value })}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
               />
             ) : field.type === 'select' ? (
               <select
                 required={field.required}
                 value={values[field.name] || ''}
                 onChange={(e) => setValues({ ...values, [field.name]: e.target.value })}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
               >
                 <option value="">Select…</option>
                 {field.options?.map((opt) => (
@@ -117,7 +117,7 @@ export default function ServiceBookingForm({
                 placeholder={field.placeholder}
                 value={values[field.name] || ''}
                 onChange={(e) => setValues({ ...values, [field.name]: e.target.value })}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
               />
             )}
           </div>
@@ -131,7 +131,7 @@ export default function ServiceBookingForm({
             type="datetime-local"
             value={requestedFor}
             onChange={(e) => setRequestedFor(e.target.value)}
-            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
           />
         </div>
 
@@ -144,7 +144,7 @@ export default function ServiceBookingForm({
             placeholder="Anything else we should know…"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1B3A6B]"
           />
         </div>
 
@@ -155,7 +155,7 @@ export default function ServiceBookingForm({
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 disabled:opacity-50 transition"
+          className="w-full py-3 bg-[#1B3A6B] text-white font-semibold rounded-xl hover:bg-[#122848] disabled:opacity-50 transition"
         >
           {loading ? 'Submitting…' : 'Submit Request'}
         </button>

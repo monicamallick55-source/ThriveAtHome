@@ -221,26 +221,26 @@ function ReferralForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-teal-50 border border-teal-200 rounded-xl p-5 space-y-4">
-      <h3 className="font-semibold text-teal-900 text-sm">Request a {category} referral</h3>
+    <form onSubmit={handleSubmit} className="bg-[#E8F5F4] border border-[#BFE3DE] rounded-xl p-5 space-y-4">
+      <h3 className="font-semibold text-[#13665A] text-sm">Request a {category} referral</h3>
       <div>
-        <label className="block text-xs font-medium text-teal-800 mb-1.5">
+        <label className="block text-xs font-medium text-[#13665A] mb-1.5">
           Any details for your Navigator?{' '}
-          <span className="text-teal-600 font-normal">(optional)</span>
+          <span className="text-[#1A7A6A] font-normal">(optional)</span>
         </label>
         <textarea
           rows={3}
           value={note}
           onChange={e => setNote(e.target.value)}
           placeholder={`e.g. "I need a grab bar installed in my bathroom — I live in Portland, OR"`}
-          className="w-full px-3 py-2 rounded-lg border border-teal-200 text-gray-900 text-sm placeholder-teal-400 focus:outline-none focus:ring-2 focus:ring-teal-400 resize-none bg-white"
+          className="w-full px-3 py-2 rounded-lg border border-[#BFE3DE] text-gray-900 text-sm placeholder-[#2A9D8F] focus:outline-none focus:ring-2 focus:ring-[#2A9D8F] resize-none bg-white"
         />
       </div>
       <div className="flex gap-3">
         <button
           type="submit"
           disabled={loading}
-          className="bg-teal-600 text-white text-sm font-semibold px-5 py-2 rounded-xl hover:bg-teal-700 disabled:opacity-60 transition-colors"
+          className="bg-[#1A7A6A] text-white text-sm font-semibold px-5 py-2 rounded-xl hover:bg-[#13665A] disabled:opacity-60 transition-colors"
         >
           {loading ? 'Sending…' : 'Send to my Navigator'}
         </button>
@@ -252,7 +252,7 @@ function ReferralForm({
           Cancel
         </button>
       </div>
-      <p className="text-xs text-teal-700">
+      <p className="text-xs text-[#13665A]">
         Not a member yet?{' '}
         <Link href="/signup" className="underline font-medium">
           Sign up free
@@ -297,14 +297,14 @@ export default function PartnerDirectoryPage() {
       {/* Header */}
       <header className="bg-white border-b border-gray-200 sticky top-0 z-10">
         <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="text-lg font-semibold text-teal-700">ThriveAtHome</Link>
+          <Link href="/" className="text-lg font-semibold text-[#13665A]">ThriveAtHome</Link>
           <nav className="hidden md:flex items-center gap-6 text-sm">
-            <Link href="/resources" className="text-gray-600 hover:text-teal-700">Resources</Link>
-            <Link href="/blog" className="text-gray-600 hover:text-teal-700">Blog</Link>
-            <Link href="/dashboard" className="text-gray-600 hover:text-teal-700">Dashboard</Link>
+            <Link href="/resources" className="text-gray-600 hover:text-[#13665A]">Resources</Link>
+            <Link href="/blog" className="text-gray-600 hover:text-[#13665A]">Blog</Link>
+            <Link href="/dashboard" className="text-gray-600 hover:text-[#13665A]">Dashboard</Link>
             <Link
               href="/signup"
-              className="bg-teal-600 text-white px-4 py-2 rounded-lg hover:bg-teal-700 font-medium"
+              className="bg-[#1A7A6A] text-white px-4 py-2 rounded-lg hover:bg-[#13665A] font-medium"
             >
               Sign up free
             </Link>
@@ -315,7 +315,7 @@ export default function PartnerDirectoryPage() {
       <main className="max-w-5xl mx-auto px-4 py-12">
         {/* Hero */}
         <div className="mb-10">
-          <div className="inline-flex items-center gap-2 bg-teal-50 text-teal-700 text-sm font-medium px-3 py-1.5 rounded-full mb-4">
+          <div className="inline-flex items-center gap-2 bg-[#E8F5F4] text-[#13665A] text-sm font-medium px-3 py-1.5 rounded-full mb-4">
             <span>📍</span> Local Partner Directory
           </div>
           <h1 className="text-4xl font-bold text-gray-900 mb-3">Find trusted local help</h1>
@@ -335,7 +335,7 @@ export default function PartnerDirectoryPage() {
             placeholder="Search services (e.g. 'ramp', 'caregiver', 'moving')…"
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full pl-11 pr-10 py-3.5 rounded-xl border border-gray-200 bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm shadow-sm"
+            className="w-full pl-11 pr-10 py-3.5 rounded-xl border border-gray-200 bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1A7A6A] text-sm shadow-sm"
           />
           {search && (
             <button
@@ -348,17 +348,17 @@ export default function PartnerDirectoryPage() {
         </div>
 
         {/* Navigator banner */}
-        <div className="bg-teal-700 rounded-2xl p-6 mb-10 flex flex-col md:flex-row items-start md:items-center gap-4 justify-between">
+        <div className="bg-[#13665A] rounded-2xl p-6 mb-10 flex flex-col md:flex-row items-start md:items-center gap-4 justify-between">
           <div>
             <p className="text-white font-semibold text-lg mb-1">Not sure where to start?</p>
-            <p className="text-teal-100 text-sm">
+            <p className="text-[#E8F5F4] text-sm">
               Your Care Navigator knows your situation and can recommend the right provider — often
               within the same day.
             </p>
           </div>
           <Link
             href={navigatorHref}
-            className="shrink-0 bg-white text-teal-700 font-semibold px-5 py-2.5 rounded-xl hover:bg-teal-50 transition-colors text-sm"
+            className="shrink-0 bg-white text-[#13665A] font-semibold px-5 py-2.5 rounded-xl hover:bg-[#E8F5F4] transition-colors text-sm"
           >
             {navigatorLabel}
           </Link>
@@ -386,7 +386,7 @@ export default function PartnerDirectoryPage() {
                 <div className="flex-1 min-w-0">
                   <h2 className="font-semibold text-gray-900 text-lg leading-snug">{cat.title}</h2>
                   <p className="text-gray-500 text-sm mt-1">{cat.description}</p>
-                  <p className="text-teal-600 text-xs font-medium mt-2">
+                  <p className="text-[#1A7A6A] text-xs font-medium mt-2">
                     {cat.subcategories.length} services ·{' '}
                     <span className="underline">{expanded === cat.slug ? 'hide' : 'view all'}</span>
                   </p>
@@ -411,9 +411,9 @@ export default function PartnerDirectoryPage() {
                   </div>
 
                   {referralSent[cat.slug] ? (
-                    <div className="bg-green-50 border border-green-200 rounded-xl p-4 text-center">
-                      <p className="text-green-800 font-semibold mb-1">✅ Request sent!</p>
-                      <p className="text-green-700 text-sm">
+                    <div className="bg-[#E8F5F4] border border-[#BFE3DE] rounded-xl p-4 text-center">
+                      <p className="text-[#13665A] font-semibold mb-1">✅ Request sent!</p>
+                      <p className="text-[#13665A] text-sm">
                         Your Navigator will follow up within one business day with local
                         recommendations.
                       </p>
@@ -421,7 +421,7 @@ export default function PartnerDirectoryPage() {
                         onClick={() =>
                           setReferralSent(prev => ({ ...prev, [cat.slug]: false }))
                         }
-                        className="mt-3 text-sm text-green-700 underline"
+                        className="mt-3 text-sm text-[#13665A] underline"
                       >
                         Close
                       </button>
@@ -439,7 +439,7 @@ export default function PartnerDirectoryPage() {
                     <div className="flex flex-col sm:flex-row gap-3">
                       <button
                         onClick={() => setReferralCategory(cat.slug)}
-                        className="bg-teal-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-teal-700 transition-colors"
+                        className="bg-[#1A7A6A] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#13665A] transition-colors"
                       >
                         Request a local referral
                       </button>
@@ -467,7 +467,7 @@ export default function PartnerDirectoryPage() {
             </p>
             <Link
               href="/dashboard"
-              className="bg-teal-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-teal-700 transition-colors"
+              className="bg-[#1A7A6A] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#13665A] transition-colors"
             >
               Ask my Navigator
             </Link>
@@ -484,7 +484,7 @@ export default function PartnerDirectoryPage() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/signup"
-              className="bg-teal-500 text-white font-semibold px-6 py-3 rounded-xl hover:bg-teal-400 transition-colors"
+              className="bg-[#1A7A6A] text-white font-semibold px-6 py-3 rounded-xl hover:bg-[#2A9D8F] transition-colors"
             >
               Join free — get a Navigator
             </Link>

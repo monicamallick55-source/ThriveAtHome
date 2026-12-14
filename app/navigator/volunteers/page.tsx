@@ -34,8 +34,8 @@ export default async function VolunteersAdminPage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {[
               { key: 'vfw', label: 'VFW', color: 'bg-red-50 border-red-200 text-red-800' },
-              { key: 'american_legion', label: 'American Legion', color: 'bg-blue-50 border-blue-200 text-blue-800' },
-              { key: 'dav', label: 'DAV', color: 'bg-green-50 border-green-200 text-green-800' },
+              { key: 'american_legion', label: 'American Legion', color: 'bg-[#E9EEF6] border-[#C9D6E8] text-[#122848]' },
+              { key: 'dav', label: 'DAV', color: 'bg-[#E8F5F4] border-[#BFE3DE] text-[#13665A]' },
               { key: 'amvets', label: 'AMVETS', color: 'bg-yellow-50 border-yellow-200 text-yellow-800' },
               { key: 'moaa', label: 'MOAA', color: 'bg-[#E8F5F4] border-[#E8F5F4] text-[#1B3A6B]' },
               { key: 'uso', label: 'USO', color: 'bg-orange-50 border-orange-200 text-orange-800' },

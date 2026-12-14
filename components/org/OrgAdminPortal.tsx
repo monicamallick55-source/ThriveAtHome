@@ -117,7 +117,7 @@ function HvIntegrationSection({ orgId }: { orgId: string }) {
         Connect your organization to Helpful Village or Mon Ami to sync member records automatically.
       </p>
 
-      {saved && <div style={{ marginBottom: '16px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#15803D' }}>Integration settings saved.</div>}
+      {saved && <div style={{ marginBottom: '16px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A' }}>Integration settings saved.</div>}
       {error && <p style={{ color: '#D62828', fontFamily: 'var(--font-body)', fontSize: '14px', marginBottom: '12px' }}>{error}</p>}
 
       {/* Your API key */}
@@ -719,7 +719,7 @@ export default function OrgAdminPortal({ org, programs: initialPrograms, memberN
               </button>
             </div>
 
-            {programSuccess && <div style={{ marginBottom: '16px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#15803D' }}>{programSuccess}</div>}
+            {programSuccess && <div style={{ marginBottom: '16px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A' }}>{programSuccess}</div>}
 
             {showProgramForm && (
               <div style={{ backgroundColor: 'white', borderRadius: '12px', padding: '24px', border: '1px solid #E8E4DC', marginBottom: '24px' }}>
@@ -789,7 +789,7 @@ export default function OrgAdminPortal({ org, programs: initialPrograms, memberN
                         <div style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: 'var(--color-text-secondary)' }}>Participants</div>
                       </div>
                       <div style={{ textAlign: 'center' }}>
-                        <div style={{ fontFamily: 'var(--font-body)', fontSize: '20px', fontWeight: 700, color: p.volunteers_enrolled >= p.volunteers_needed ? '#22C55E' : '#F59E0B' }}>{p.volunteers_enrolled}/{p.volunteers_needed}</div>
+                        <div style={{ fontFamily: 'var(--font-body)', fontSize: '20px', fontWeight: 700, color: p.volunteers_enrolled >= p.volunteers_needed ? '#1A7A6A' : '#F59E0B' }}>{p.volunteers_enrolled}/{p.volunteers_needed}</div>
                         <div style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: 'var(--color-text-secondary)' }}>Volunteers</div>
                       </div>
                     </div>
@@ -821,7 +821,7 @@ export default function OrgAdminPortal({ org, programs: initialPrograms, memberN
               </a>
             </p>
 
-            {needSuccess && <div style={{ marginBottom: '16px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#15803D' }}>{needSuccess}</div>}
+            {needSuccess && <div style={{ marginBottom: '16px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A' }}>{needSuccess}</div>}
 
             {showNeedForm && (
               <div style={{ backgroundColor: 'white', borderRadius: '12px', padding: '24px', border: '1px solid #E8E4DC', marginBottom: '24px' }}>
@@ -883,7 +883,7 @@ export default function OrgAdminPortal({ org, programs: initialPrograms, memberN
             <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '16px', fontWeight: 700, color: '#D62828', marginBottom: '12px' }}>🔴 Open Needs ({openNeeds.length})</h3>
             {openNeeds.length === 0 ? (
               <div style={{ backgroundColor: '#F0FFF4', borderRadius: '8px', padding: '16px', marginBottom: '24px', border: '1px solid #22C55E30' }}>
-                <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#15803D', margin: 0 }}>✅ No open needs right now — all caught up!</p>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A', margin: 0 }}>✅ No open needs right now — all caught up!</p>
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '32px' }}>
@@ -908,7 +908,7 @@ export default function OrgAdminPortal({ org, programs: initialPrograms, memberN
             {/* Fulfilled */}
             {fulfilledNeeds.length > 0 && (
               <>
-                <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '16px', fontWeight: 700, color: '#15803D', marginBottom: '12px' }}>✅ Fulfilled ({fulfilledNeeds.length})</h3>
+                <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '16px', fontWeight: 700, color: '#13665A', marginBottom: '12px' }}>✅ Fulfilled ({fulfilledNeeds.length})</h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   {fulfilledNeeds.slice(0, 10).map((need: any) => (
                     <NeedCard key={need.id} need={need} onUpdateStatus={handleNeedStatusUpdate} isUpdating={updatingNeedId === need.id} />
@@ -973,7 +973,7 @@ export default function OrgAdminPortal({ org, programs: initialPrograms, memberN
               </button>
             </div>
 
-            {duesSuccess && <div style={{ marginBottom: '16px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#15803D' }}>{duesSuccess}</div>}
+            {duesSuccess && <div style={{ marginBottom: '16px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A' }}>{duesSuccess}</div>}
 
             {/* Dues structure — reads from orgFees (live-updated) */}
             <div style={{ backgroundColor: 'white', borderRadius: '12px', padding: '24px', border: '1px solid #E8E4DC', marginBottom: '24px' }}>
@@ -1063,7 +1063,7 @@ export default function OrgAdminPortal({ org, programs: initialPrograms, memberN
               Configure your membership fee structure. Changes take effect immediately and appear in the Dues tab.
             </p>
 
-            {feeSuccess && <div style={{ marginBottom: '20px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#15803D' }}>{feeSuccess}</div>}
+            {feeSuccess && <div style={{ marginBottom: '20px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A' }}>{feeSuccess}</div>}
 
             {/* Preset fee tiers */}
             <div style={{ backgroundColor: 'white', borderRadius: '12px', padding: '24px', border: '1px solid #E8E4DC', marginBottom: '24px' }}>
@@ -1133,7 +1133,7 @@ export default function OrgAdminPortal({ org, programs: initialPrograms, memberN
                 </button>
               </div>
 
-              {tierSuccess && <div style={{ marginBottom: '16px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#15803D' }}>{tierSuccess}</div>}
+              {tierSuccess && <div style={{ marginBottom: '16px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A' }}>{tierSuccess}</div>}
 
               {showTierForm && (
                 <div style={{ backgroundColor: '#F9F6F0', borderRadius: '10px', padding: '20px', border: '1px solid #E8E4DC', marginBottom: '20px' }}>
@@ -1260,7 +1260,7 @@ export default function OrgAdminPortal({ org, programs: initialPrograms, memberN
               </button>
             </div>
 
-            {donationSuccess && <div style={{ marginBottom: '16px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#15803D' }}>{donationSuccess}</div>}
+            {donationSuccess && <div style={{ marginBottom: '16px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A' }}>{donationSuccess}</div>}
 
             {showDonationForm && (
               <div style={{ backgroundColor: 'white', borderRadius: '12px', padding: '24px', border: '1px solid #E8E4DC', marginBottom: '24px' }}>
@@ -1399,7 +1399,7 @@ export default function OrgAdminPortal({ org, programs: initialPrograms, memberN
               )}
             </div>
 
-            {emailResult && <div style={{ marginBottom: '20px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#15803D' }}>{emailResult}</div>}
+            {emailResult && <div style={{ marginBottom: '20px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A' }}>{emailResult}</div>}
             {emailError && <div style={{ marginBottom: '20px', padding: '12px 16px', backgroundColor: '#FFF5F5', borderRadius: '8px', border: '1px solid #D6282840', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#D62828' }}>{emailError}</div>}
 
             <div style={{ backgroundColor: 'white', borderRadius: '12px', padding: '24px', border: '1px solid #E8E4DC', marginBottom: '32px' }}>
@@ -1620,7 +1620,7 @@ export default function OrgAdminPortal({ org, programs: initialPrograms, memberN
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
                         <span style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 600, color: 'var(--color-navy)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{doc.title}</span>
-                        <span style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '20px', backgroundColor: doc.visibility === 'members' ? '#E8F5E9' : '#F0F0F0', color: doc.visibility === 'members' ? '#2E7D32' : '#666', flexShrink: 0 }}>
+                        <span style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '20px', backgroundColor: doc.visibility === 'members' ? '#E8F5F4' : '#F0F0F0', color: doc.visibility === 'members' ? '#1A7A6A' : '#666', flexShrink: 0 }}>
                           {doc.visibility === 'members' ? '👥 Members' : doc.visibility === 'care_team' ? '🩺 Care team' : '🔒 Admins'}
                         </span>
                       </div>
@@ -1847,7 +1847,7 @@ function TrendsTab() {
   const metrics: { key: keyof TrendBucket; label: string; color: string }[] = [
     { key: 'service_volume', label: 'Service requests', color: 'var(--color-teal)' },
     { key: 'volunteer_hours', label: 'Volunteer hours', color: '#1A7A6A' },
-    { key: 'new_members', label: 'New members', color: '#2563EB' },
+    { key: 'new_members', label: 'New members', color: '#1B3A6B' },
     { key: 'needs_posted', label: 'Needs posted', color: '#F59E0B' },
   ]
 
@@ -1928,7 +1928,7 @@ function NeedCard({ need, onUpdateStatus, isUpdating }: {
             {need.claimed_at ? ` · Claimed ${new Date(need.claimed_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}` : ''}
             {need.fulfilled_at ? ` · Fulfilled ${new Date(need.fulfilled_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}` : ''}
           </p>
-          {need.fulfillment_notes && <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: '#15803D', marginTop: '6px', fontStyle: 'italic' }}>✅ {need.fulfillment_notes}</p>}
+          {need.fulfillment_notes && <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: '#13665A', marginTop: '6px', fontStyle: 'italic' }}>✅ {need.fulfillment_notes}</p>}
         </div>
 
         {/* Action buttons */}
@@ -1940,7 +1940,7 @@ function NeedCard({ need, onUpdateStatus, isUpdating }: {
               </button>
             )}
             {isClaimed && !showFulfillForm && (
-              <button onClick={() => setShowFulfillForm(true)} style={{ padding: '8px 16px', backgroundColor: '#22C55E', color: 'white', border: 'none', borderRadius: '6px', fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>
+              <button onClick={() => setShowFulfillForm(true)} style={{ padding: '8px 16px', backgroundColor: '#1A7A6A', color: 'white', border: 'none', borderRadius: '6px', fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>
                 Mark Fulfilled
               </button>
             )}
@@ -1959,7 +1959,7 @@ function NeedCard({ need, onUpdateStatus, isUpdating }: {
           <label style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, color: 'var(--color-navy)', display: 'block', marginBottom: '6px' }}>How was this need fulfilled? (optional)</label>
           <textarea value={fulfillNotes} onChange={e => setFulfillNotes(e.target.value)} rows={2} style={{ width: '100%', padding: '8px 12px', border: '1px solid #D1C9BC', borderRadius: '6px', fontFamily: 'var(--font-body)', fontSize: '14px', resize: 'vertical', boxSizing: 'border-box' }} placeholder="e.g. James R. gave a ride to the medical appointment." />
           <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
-            <button onClick={() => { onUpdateStatus(need.id, 'fulfilled', fulfillNotes); setShowFulfillForm(false) }} style={{ padding: '8px 16px', backgroundColor: '#22C55E', color: 'white', border: 'none', borderRadius: '6px', fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>
+            <button onClick={() => { onUpdateStatus(need.id, 'fulfilled', fulfillNotes); setShowFulfillForm(false) }} style={{ padding: '8px 16px', backgroundColor: '#1A7A6A', color: 'white', border: 'none', borderRadius: '6px', fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>
               Confirm Fulfilled
             </button>
             <button onClick={() => setShowFulfillForm(false)} style={{ padding: '8px 16px', backgroundColor: 'transparent', color: 'var(--color-text-secondary)', border: '1px solid #D1C9BC', borderRadius: '6px', fontFamily: 'var(--font-body)', fontSize: '13px', cursor: 'pointer' }}>Cancel</button>
@@ -2019,8 +2019,8 @@ function TeamTab({ orgId }: { orgId: string }) {
   function badge(status: string): React.CSSProperties {
     return {
       display: 'inline-block', padding: '2px 8px', borderRadius: '12px', fontSize: '12px', fontFamily: 'var(--font-body)',
-      backgroundColor: status === 'pending' ? '#FEF3C7' : status === 'accepted' ? '#D1FAE5' : '#F3F4F6',
-      color: status === 'pending' ? '#92400E' : status === 'accepted' ? '#065F46' : '#6B7280',
+      backgroundColor: status === 'pending' ? '#FEF3C7' : status === 'accepted' ? '#E8F5F4' : '#F3F4F6',
+      color: status === 'pending' ? '#92400E' : status === 'accepted' ? '#13665A' : '#6B7280',
     }
   }
 
@@ -2032,7 +2032,7 @@ function TeamTab({ orgId }: { orgId: string }) {
           Co-admins can manage programs, members, scheduling, and org settings.
         </p>
         {error && <p style={{ color: '#D62828', fontFamily: 'var(--font-body)', fontSize: '14px', marginBottom: '12px' }}>{error}</p>}
-        {success && <p style={{ color: '#15803D', fontFamily: 'var(--font-body)', fontSize: '14px', marginBottom: '12px' }}>{success}</p>}
+        {success && <p style={{ color: '#13665A', fontFamily: 'var(--font-body)', fontSize: '14px', marginBottom: '12px' }}>{success}</p>}
         <form onSubmit={handleInvite}>
           <label style={label}>Email address</label>
           <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="colleague@example.org" required style={input} />

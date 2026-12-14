@@ -8,7 +8,7 @@ export default function PlanPage() {
       <div className="border rounded-lg p-4 mb-4">
         <div className="flex justify-between items-center mb-2">
           <h2 className="font-semibold">Current Plan</h2>
-          <span className="bg-blue-100 text-blue-700 text-sm px-3 py-1 rounded-full">Complete — $79/mo</span>
+          <span className="bg-[#E9EEF6] text-[#122848] text-sm px-3 py-1 rounded-full">Complete — $79/mo</span>
         </div>
         <p className="text-sm text-gray-600">Billing renews monthly. Next billing date shown in your account.</p>
       </div>

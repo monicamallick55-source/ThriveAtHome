@@ -215,7 +215,7 @@ export default function CelebrationPlannerClient({
               <ul className="space-y-1">
                 {tier.features.map(f => (
                   <li key={f} className="text-xs text-gray-500 flex items-start gap-1.5">
-                    <span className="text-green-500 mt-0.5">✓</span> {f}
+                    <span className="text-[#1A7A6A] mt-0.5">✓</span> {f}
                   </li>
                 ))}
               </ul>

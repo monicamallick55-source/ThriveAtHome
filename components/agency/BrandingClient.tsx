@@ -181,8 +181,8 @@ export default function BrandingClient({ agency, brandConfig }: BrandingClientPr
             </div>
 
             {/* Brand integrity notice */}
-            <div style={{ backgroundColor: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: '10px', padding: '16px', marginTop: '20px' }}>
-              <p style={{ margin: 0, fontSize: '14px', color: '#1E40AF', lineHeight: 1.6 }}>
+            <div style={{ backgroundColor: '#E9EEF6', border: '1px solid #C9D6E8', borderRadius: '10px', padding: '16px', marginTop: '20px' }}>
+              <p style={{ margin: 0, fontSize: '14px', color: '#122848', lineHeight: 1.6 }}>
                 <strong>Brand Integrity:</strong> The &ldquo;Powered by ThriveAtHome&rdquo; label is always shown on all family-facing pages. Families trust ThriveAtHome — your agency benefits from that trust.
               </p>
             </div>
@@ -194,7 +194,7 @@ export default function BrandingClient({ agency, brandConfig }: BrandingClientPr
                 disabled={isPending || saveStatus === 'saving'}
                 style={{
                   padding: '12px 28px',
-                  backgroundColor: saveStatus === 'saved' ? '#059669' : primaryColor,
+                  backgroundColor: saveStatus === 'saved' ? '#1A7A6A' : primaryColor,
                   color: 'white',
                   border: 'none',
                   borderRadius: '8px',

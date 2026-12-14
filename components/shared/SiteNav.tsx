@@ -38,13 +38,13 @@ const linkStyle: React.CSSProperties = {
 const b2bLinkStyle: React.CSSProperties = {
   fontFamily: 'var(--font-body, DM Sans, sans-serif)',
   textDecoration: 'none', padding: '8px 12px',
-  fontSize: '14px', color: 'var(--color-navy,#1e3a5f)',
+  fontSize: '14px', color: 'var(--color-navy,#1B3A6B)',
   fontWeight: 500, whiteSpace: 'nowrap',
 }
 
 const getStartedStyle: React.CSSProperties = {
   alignItems: 'center', justifyContent: 'center',
-  backgroundColor: 'var(--color-navy,#1e3a5f)', color: 'var(--color-cream,#fafaf5)',
+  backgroundColor: 'var(--color-navy,#1B3A6B)', color: 'var(--color-cream,#fafaf5)',
   fontFamily: 'var(--font-body,DM Sans,sans-serif)', fontWeight: 600, fontSize: '15px',
   padding: '10px 20px', minHeight: '44px', borderRadius: 'var(--radius-md,8px)',
   textDecoration: 'none', whiteSpace: 'nowrap',
@@ -53,7 +53,7 @@ const getStartedStyle: React.CSSProperties = {
 const mobileLinkStyle: React.CSSProperties = {
   display: 'flex', alignItems: 'center', minHeight: '52px', padding: '0 4px',
   fontFamily: 'var(--font-body, DM Sans, sans-serif)', fontSize: '18px',
-  color: 'var(--color-navy,#1e3a5f)', textDecoration: 'none',
+  color: 'var(--color-navy,#1B3A6B)', textDecoration: 'none',
   borderBottom: '1px solid var(--color-warm-grey,#e8e4dc)',
 }
 
@@ -117,7 +117,7 @@ export default function SiteNav() {
     <header style={{ position:'sticky',top:0,zIndex:50,backgroundColor:'rgba(250,250,245,0.97)',backdropFilter:'blur(8px)',borderBottom:'1px solid var(--color-warm-grey,#e8e4dc)' }}>
       <div style={{ maxWidth:1280,margin:'0 auto',padding:'0 20px',height:'68px',display:'flex',alignItems:'center',justifyContent:'space-between',gap:'16px' }}>
 
-        <Link href="/" style={{ fontFamily:'var(--font-display,Cormorant Garamond,serif)',fontSize:'22px',color:'var(--color-navy,#1e3a5f)',fontWeight:500,letterSpacing:'-0.01em',textDecoration:'none',flexShrink:0 }}>
+        <Link href="/" style={{ fontFamily:'var(--font-display,Cormorant Garamond,serif)',fontSize:'22px',color:'var(--color-navy,#1B3A6B)',fontWeight:500,letterSpacing:'-0.01em',textDecoration:'none',flexShrink:0 }}>
           ThriveAtHome
         </Link>
 
@@ -145,7 +145,7 @@ export default function SiteNav() {
                     key={l.href}
                     href={l.href}
                     onClick={() => setResourcesOpen(false)}
-                    style={{ display:'block',padding:'10px 12px',borderRadius:'8px',textDecoration:'none',color:'var(--color-navy,#1e3a5f)' }}
+                    style={{ display:'block',padding:'10px 12px',borderRadius:'8px',textDecoration:'none',color:'var(--color-navy,#1B3A6B)' }}
                     className="hover:bg-gray-50"
                   >
                     <div style={{ fontWeight:500, fontSize:'14px' }}>{l.label}</div>
@@ -162,8 +162,8 @@ export default function SiteNav() {
           ))}
           <div style={{ width:'1px',height:'20px',backgroundColor:'var(--color-warm-grey,#e8e4dc)',margin:'0 8px',flexShrink:0 }} aria-hidden="true" />
           <Link href="/donate" style={{ ...linkStyle,color:'var(--color-teal,#0d9488)',fontWeight:700 }}>♥ Donate</Link>
-          {!isSignedIn && <Link href="/login" style={{ ...linkStyle,color:'var(--color-navy,#1e3a5f)',fontWeight:500 }}>Sign in</Link>}
-          {isSignedIn && <button type="button" onClick={handleSignOut} style={{ ...linkStyle,color:'var(--color-navy,#1e3a5f)',fontWeight:500,background:'none',border:'none',cursor:'pointer' }}>Sign out</button>}
+          {!isSignedIn && <Link href="/login" style={{ ...linkStyle,color:'var(--color-navy,#1B3A6B)',fontWeight:500 }}>Sign in</Link>}
+          {isSignedIn && <button type="button" onClick={handleSignOut} style={{ ...linkStyle,color:'var(--color-navy,#1B3A6B)',fontWeight:500,background:'none',border:'none',cursor:'pointer' }}>Sign out</button>}
           <Link href={isSignedIn ? '/dashboard' : '/signup'} className="inline-flex" style={{ ...getStartedStyle, marginLeft:'6px' }}>{isSignedIn ? 'Open dashboard' : 'Get started'}</Link>
         </nav>
 
@@ -175,7 +175,7 @@ export default function SiteNav() {
             aria-expanded={open}
             aria-controls="site-nav-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            style={{ width:'48px',height:'48px',display:'inline-flex',alignItems:'center',justifyContent:'center',background:'none',border:'1px solid var(--color-warm-grey,#e8e4dc)',borderRadius:'var(--radius-md,8px)',cursor:'pointer',color:'var(--color-navy,#1e3a5f)' }}
+            style={{ width:'48px',height:'48px',display:'inline-flex',alignItems:'center',justifyContent:'center',background:'none',border:'1px solid var(--color-warm-grey,#e8e4dc)',borderRadius:'var(--radius-md,8px)',cursor:'pointer',color:'var(--color-navy,#1B3A6B)' }}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               {open

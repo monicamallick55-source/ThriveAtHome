@@ -25,7 +25,7 @@ export default async function FindLocalHelpPage() {
       desc: 'Home safety help: inspection, grab bars, smoke alarms and earthquake prep, arranged through our local partners.',
       href: '/dashboard/home-safety',
       cta: 'Start the checklist',
-      color: 'border-teal-300 bg-teal-50',
+      color: 'border-[#2A9D8F] bg-[#E8F5F4]',
     },
     {
       label: 'Home Sharing',
@@ -33,7 +33,7 @@ export default async function FindLocalHelpPage() {
       desc: 'Rent out a spare room or find affordable housing through vetted local programs like HIP Housing.',
       href: '/dashboard/home-sharing',
       cta: 'Explore home sharing',
-      color: 'border-blue-300 bg-blue-50',
+      color: 'border-[#6F8BB5] bg-[#E9EEF6]',
     },
     {
       label: 'Encore Careers',
@@ -65,7 +65,7 @@ export default async function FindLocalHelpPage() {
       desc: 'Medicaid waivers, Area Agency on Aging, legal aid, and food assistance in your state.',
       href: '/resources/states',
       cta: 'View state resources',
-      color: 'border-green-300 bg-green-50',
+      color: 'border-[#2A9D8F] bg-[#E8F5F4]',
     },
   ]
 
@@ -75,12 +75,12 @@ export default async function FindLocalHelpPage() {
     desc: 'Rides, home help and more, arranged through our vetted partners. Tell us what you need and we will set it up for you to review.',
     href: '/member-portal#services',
     cta: 'Request a service',
-    color: 'border-teal-300 bg-teal-50',
+    color: 'border-[#2A9D8F] bg-[#E8F5F4]',
   })
 
   return (
     <main className="max-w-4xl mx-auto px-4 py-10">
-      <Link href="/dashboard" className="text-sm text-teal-600 hover:text-teal-800 mb-6 inline-block">← Dashboard</Link>
+      <Link href="/dashboard" className="text-sm text-[#1A7A6A] hover:text-[#13665A] mb-6 inline-block">← Dashboard</Link>
       <h1 className="text-2xl font-bold text-gray-900 mb-2">Find Local Help</h1>
       <p className="text-gray-600 mb-8">Programs and services ThriveAtHome has vetted for you — warm referrals, navigator support, and community help.</p>
 
@@ -111,7 +111,7 @@ export default async function FindLocalHelpPage() {
                     <span className="font-semibold text-gray-900">{svc.label}</span>
                   </div>
                   <p className="text-sm text-gray-600">{svc.desc}</p>
-                  <span className="text-sm font-medium text-teal-700 mt-auto">{svc.cta} →</span>
+                  <span className="text-sm font-medium text-[#13665A] mt-auto">{svc.cta} →</span>
                 </Link>
               ))}
             </div>

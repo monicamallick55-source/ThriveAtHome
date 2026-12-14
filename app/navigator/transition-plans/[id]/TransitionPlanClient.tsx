@@ -42,16 +42,16 @@ const WEEK_LABELS: Record<number, string> = {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  active: '#166534',
+  active: '#13665A',
   on_hold: '#92400e',
-  completed: '#1e3a5f',
+  completed: '#1B3A6B',
   cancelled: '#991b1b',
 }
 
 const STATUS_BG: Record<string, string> = {
-  active: '#dcfce7',
+  active: '#E8F5F4',
   on_hold: '#fef3c7',
-  completed: '#dbeafe',
+  completed: '#E9EEF6',
   cancelled: '#fee2e2',
 }
 
@@ -128,7 +128,7 @@ export default function TransitionPlanClient({ plan: initialPlan, navigatorId }:
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#f8f7f4', fontFamily: 'var(--font-body, system-ui, sans-serif)' }}>
       {/* Header */}
-      <nav style={{ backgroundColor: '#1e3a5f', padding: '0 24px', height: '60px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <nav style={{ backgroundColor: '#1B3A6B', padding: '0 24px', height: '60px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <span style={{ fontSize: '18px', fontWeight: 600, color: '#f8f7f4' }}>ThriveAtHome Navigator</span>
         <a href="/navigator" style={{ color: '#a5b4c8', fontSize: '14px', textDecoration: 'none' }}>← Back to Navigator</a>
       </nav>
@@ -139,7 +139,7 @@ export default function TransitionPlanClient({ plan: initialPlan, navigatorId }:
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
             <div>
               <div style={{ fontSize: '13px', color: '#6b7280', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Transition Plan</div>
-              <h1 style={{ fontSize: '26px', fontWeight: 700, color: '#1e3a5f', margin: 0 }}>{plan.title}</h1>
+              <h1 style={{ fontSize: '26px', fontWeight: 700, color: '#1B3A6B', margin: 0 }}>{plan.title}</h1>
               <div style={{ fontSize: '15px', color: '#4b5563', marginTop: '6px' }}>
                 Member: <strong>{memberName}</strong>
                 {plan.member.phone && <span style={{ marginLeft: '16px', color: '#9ca3af' }}>{plan.member.phone}</span>}
@@ -164,8 +164,8 @@ export default function TransitionPlanClient({ plan: initialPlan, navigatorId }:
                   disabled={familyToggling}
                   style={{
                     padding: '4px 12px', borderRadius: '6px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: 600,
-                    background: plan.family_can_see ? '#dcfce7' : '#fee2e2',
-                    color: plan.family_can_see ? '#166534' : '#991b1b',
+                    background: plan.family_can_see ? '#E8F5F4' : '#fee2e2',
+                    color: plan.family_can_see ? '#13665A' : '#991b1b',
                   }}
                 >
                   {plan.family_can_see ? '👁 Visible to family' : '🔒 Hidden from family'}
@@ -181,7 +181,7 @@ export default function TransitionPlanClient({ plan: initialPlan, navigatorId }:
               <span>{pct}%</span>
             </div>
             <div style={{ background: '#e5e7eb', borderRadius: '99px', height: '10px', overflow: 'hidden' }}>
-              <div style={{ background: '#166534', height: '100%', width: `${pct}%`, transition: 'width 0.4s ease' }} />
+              <div style={{ background: '#13665A', height: '100%', width: `${pct}%`, transition: 'width 0.4s ease' }} />
             </div>
           </div>
         </div>
@@ -201,10 +201,10 @@ export default function TransitionPlanClient({ plan: initialPlan, navigatorId }:
           return (
             <div key={week} style={{ marginBottom: '20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
-                <div style={{ width: '28px', height: '28px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', fontWeight: 700, background: weekDone ? '#dcfce7' : '#e5e7eb', color: weekDone ? '#166534' : '#6b7280' }}>
+                <div style={{ width: '28px', height: '28px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', fontWeight: 700, background: weekDone ? '#E8F5F4' : '#e5e7eb', color: weekDone ? '#13665A' : '#6b7280' }}>
                   {weekDone ? '✓' : week}
                 </div>
-                <span style={{ fontSize: '15px', fontWeight: 600, color: '#1e3a5f' }}>{WEEK_LABELS[week] ?? `Week ${week}`}</span>
+                <span style={{ fontSize: '15px', fontWeight: 600, color: '#1B3A6B' }}>{WEEK_LABELS[week] ?? `Week ${week}`}</span>
               </div>
 
               <div style={{ background: '#fff', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(0,0,0,0.06)' }}>
@@ -225,8 +225,8 @@ export default function TransitionPlanClient({ plan: initialPlan, navigatorId }:
                           disabled={loading === step.id}
                           style={{
                             width: '22px', height: '22px', borderRadius: '50%', border: '2px solid', flexShrink: 0, cursor: 'pointer',
-                            borderColor: done ? '#166534' : '#d1d5db',
-                            background: done ? '#166534' : '#fff',
+                            borderColor: done ? '#13665A' : '#d1d5db',
+                            background: done ? '#13665A' : '#fff',
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                           }}
                         >
@@ -239,7 +239,7 @@ export default function TransitionPlanClient({ plan: initialPlan, navigatorId }:
                               {step.step_number}. {step.title}
                             </span>
                             {step.requires_transport && (
-                              <span style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '10px', background: '#dbeafe', color: '#1e40af', fontWeight: 600 }}>🚗 Transport</span>
+                              <span style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '10px', background: '#E9EEF6', color: '#122848', fontWeight: 600 }}>🚗 Transport</span>
                             )}
                           </div>
                           <div style={{ fontSize: '12px', color: '#9ca3af', marginTop: '3px' }}>Due: {formatDate(step.due_date)}{done && ` · Completed ${formatDate(step.completed_at)}`}</div>
@@ -264,7 +264,7 @@ export default function TransitionPlanClient({ plan: initialPlan, navigatorId }:
                               <button
                                 onClick={() => toggleStep(step)}
                                 disabled={loading === step.id}
-                                style={{ marginTop: '8px', padding: '7px 18px', background: '#1e3a5f', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}
+                                style={{ marginTop: '8px', padding: '7px 18px', background: '#1B3A6B', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}
                               >
                                 {loading === step.id ? 'Saving…' : 'Mark complete'}
                               </button>
@@ -272,7 +272,7 @@ export default function TransitionPlanClient({ plan: initialPlan, navigatorId }:
                           )}
 
                           {done && step.notes && (
-                            <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '6px', padding: '8px 12px', fontSize: '13px', color: '#166534' }}>
+                            <div style={{ background: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: '6px', padding: '8px 12px', fontSize: '13px', color: '#13665A' }}>
                               📝 {step.notes}
                             </div>
                           )}

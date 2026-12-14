@@ -50,12 +50,12 @@ export default function CelebrationPlannerPage() {
   return (
     <div className="max-w-2xl mx-auto p-6" data-testid="celebration-planner">
       <h1 className="text-2xl font-bold mb-2">Plan a Celebration</h1>
-      <div className="flex gap-2 mb-6">{[1,2,3].map(n=><div key={n} className={`flex-1 h-1.5 rounded ${step>=n?'bg-blue-500':'bg-gray-200'}`}/>)}</div>
+      <div className="flex gap-2 mb-6">{[1,2,3].map(n=><div key={n} className={`flex-1 h-1.5 rounded ${step>=n?'bg-[#1B3A6B]':'bg-gray-200'}`}/>)}</div>
       {step===1&&<div data-testid="step-1-tiers">
         <h2 className="text-lg font-semibold mb-4">Choose a tier</h2>
         {tiers.map(t=><button key={t.id} data-testid={`tier-${t.id}`} onClick={()=>{setTier(t.id);setStep(2)}}
-          className={`w-full p-4 rounded-lg border-2 text-left mb-2 ${tier===t.id?'border-blue-500 bg-blue-50':'border-gray-200'}`}>
-          <strong>{t.label}</strong> <span className="text-blue-600">{t.price}</span>
+          className={`w-full p-4 rounded-lg border-2 text-left mb-2 ${tier===t.id?'border-[#1B3A6B] bg-[#E9EEF6]':'border-gray-200'}`}>
+          <strong>{t.label}</strong> <span className="text-[#1B3A6B]">{t.price}</span>
           <div className="text-sm text-gray-600">{t.desc}</div>
         </button>)}
       </div>}
@@ -69,7 +69,7 @@ export default function CelebrationPlannerPage() {
         <input data-testid="title-input" className="w-full border rounded p-2" value={title} onChange={e=>setTitle(e.target.value)} placeholder="Mom's 80th!" />
         <div className="flex gap-3 mt-4">
           <button onClick={()=>setStep(1)} className="flex-1 py-2 border rounded">Back</button>
-          <button onClick={()=>{if(occasion&&date)setStep(3)}} disabled={!occasion||!date} className="flex-1 py-2 bg-blue-500 text-white rounded disabled:opacity-50">Next</button>
+          <button onClick={()=>{if(occasion&&date)setStep(3)}} disabled={!occasion||!date} className="flex-1 py-2 bg-[#1B3A6B] text-white rounded disabled:opacity-50">Next</button>
         </div>
       </div>}
       {step===3&&<div data-testid="step-3-review">
@@ -81,7 +81,7 @@ export default function CelebrationPlannerPage() {
         {error&&<div className="mt-2 text-red-600 text-sm">{error}</div>}
         <div className="flex gap-3 mt-4">
           <button onClick={()=>setStep(2)} className="flex-1 py-2 border rounded">Back</button>
-          <button onClick={confirm} disabled={loading} data-testid="confirm-btn" className="flex-1 py-2 bg-green-500 text-white rounded disabled:opacity-50">{loading?'Saving...':'Confirm'}</button>
+          <button onClick={confirm} disabled={loading} data-testid="confirm-btn" className="flex-1 py-2 bg-[#1A7A6A] text-white rounded disabled:opacity-50">{loading?'Saving...':'Confirm'}</button>
         </div>
       </div>}
     </div>

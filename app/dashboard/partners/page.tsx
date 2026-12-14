@@ -37,7 +37,7 @@ export default async function PartnersPage() {
                     <p className="font-semibold text-gray-900">{p.name}</p>
                     {p.description && <p className="text-sm text-gray-500 mt-0.5">{p.description}</p>}
                     {p.discount_description && (
-                      <p className="text-sm text-green-700 font-medium mt-1">{p.discount_description}</p>
+                      <p className="text-sm text-[#13665A] font-medium mt-1">{p.discount_description}</p>
                     )}
                     <p className="text-xs text-gray-400 mt-1">{[p.city, p.state].filter(Boolean).join(", ")}</p>
                   </div>

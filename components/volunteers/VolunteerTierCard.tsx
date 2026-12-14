@@ -21,7 +21,7 @@ interface TierData {
 }
 
 const TIER_COLORS: Record<string, { bg: string; bar: string; badge: string; label: string }> = {
-  partner:  { bg: 'bg-blue-50',   bar: 'bg-blue-500',   badge: 'bg-blue-100 text-blue-800',   label: 'Partner'  },
+  partner:  { bg: 'bg-[#E9EEF6]',   bar: 'bg-[#1B3A6B]',   badge: 'bg-[#E9EEF6] text-[#122848]',   label: 'Partner'  },
   champion: { bg: 'bg-amber-50',  bar: 'bg-amber-500',  badge: 'bg-amber-100 text-amber-800',  label: 'Champion' },
   leader:   { bg: 'bg-[#E8F5F4]', bar: 'bg-[#1A7A6A]', badge: 'bg-[#E8F5F4] text-[#1B3A6B]', label: 'Leader'  },
 }

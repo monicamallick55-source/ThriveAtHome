@@ -54,7 +54,7 @@ function CopyButton({ text }: { text: string }) {
     }
   }
   return (
-    <button onClick={copy} className="ml-2 text-teal-600 hover:text-teal-800 text-xs underline">
+    <button onClick={copy} className="ml-2 text-[#1A7A6A] hover:text-[#13665A] text-xs underline">
       {copied ? 'Copied!' : 'Copy'}
     </button>
   )
@@ -129,29 +129,29 @@ function PledgeModal({
             <span className="font-semibold">{campaign.members.full_name}</span> using {paymentMethod}:
           </p>
 
-          <div className="bg-teal-50 rounded-xl p-4 mb-5">
+          <div className="bg-[#E8F5F4] rounded-xl p-4 mb-5">
             {paymentMethod === 'zelle' && handle && (
               <div>
-                <div className="text-xs font-medium text-teal-700 mb-1">📱 Zelle to:</div>
-                <div className="font-mono text-lg font-bold text-teal-900">{handle}</div>
+                <div className="text-xs font-medium text-[#13665A] mb-1">📱 Zelle to:</div>
+                <div className="font-mono text-lg font-bold text-[#13665A]">{handle}</div>
                 <CopyButton text={handle} />
               </div>
             )}
             {paymentMethod === 'venmo' && handle && (
               <div>
-                <div className="text-xs font-medium text-teal-700 mb-1">💸 Venmo to:</div>
-                <div className="font-mono text-lg font-bold text-teal-900">@{handle.replace(/^@/, '')}</div>
+                <div className="text-xs font-medium text-[#13665A] mb-1">💸 Venmo to:</div>
+                <div className="font-mono text-lg font-bold text-[#13665A]">@{handle.replace(/^@/, '')}</div>
                 <CopyButton text={`@${handle.replace(/^@/, '')}`} />
               </div>
             )}
             {paymentMethod === 'other' && handle && (
               <div>
-                <div className="text-xs font-medium text-teal-700 mb-1">📬 Send to:</div>
-                <div className="text-teal-900 text-sm">{handle}</div>
+                <div className="text-xs font-medium text-[#13665A] mb-1">📬 Send to:</div>
+                <div className="text-[#13665A] text-sm">{handle}</div>
               </div>
             )}
             {amount && (
-              <div className="mt-3 text-xs text-teal-600">
+              <div className="mt-3 text-xs text-[#1A7A6A]">
                 Amount: <span className="font-semibold">${parseFloat(amount).toFixed(2)}</span>
               </div>
             )}
@@ -163,7 +163,7 @@ function PledgeModal({
 
           <button
             onClick={onDone}
-            className="w-full bg-teal-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-teal-700 transition"
+            className="w-full bg-[#1A7A6A] text-white py-2 rounded-lg text-sm font-medium hover:bg-[#13665A] transition"
           >
             Done — I sent it
           </button>
@@ -190,7 +190,7 @@ function PledgeModal({
                 onClick={() => setType(t)}
                 className={`py-2 px-2 rounded-lg text-xs font-medium border transition ${
                   type === t
-                    ? 'bg-teal-600 border-teal-600 text-white'
+                    ? 'bg-[#1A7A6A] border-[#1A7A6A] text-white'
                     : 'border-gray-300 text-gray-600 hover:bg-gray-50'
                 }`}
               >
@@ -212,7 +212,7 @@ function PledgeModal({
                     placeholder="0.00"
                     min="1"
                     step="0.01"
-                    className="w-full border border-gray-300 rounded-lg pl-7 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full border border-gray-300 rounded-lg pl-7 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
                   />
                 </div>
               </div>
@@ -230,7 +230,7 @@ function PledgeModal({
                       onClick={() => setPaymentMethod(o.v)}
                       className={`py-2 px-2 rounded-lg text-xs font-medium border transition ${
                         paymentMethod === o.v
-                          ? 'bg-teal-600 border-teal-600 text-white'
+                          ? 'bg-[#1A7A6A] border-[#1A7A6A] text-white'
                           : 'border-gray-300 text-gray-600 hover:bg-gray-50'
                       }`}
                     >
@@ -251,7 +251,7 @@ function PledgeModal({
                 onChange={e => setInKind(e.target.value)}
                 placeholder="e.g. A week of groceries"
                 required
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               />
             </div>
           )}
@@ -264,7 +264,7 @@ function PledgeModal({
                 value={volunteerDate}
                 onChange={e => setVolunteerDate(e.target.value)}
                 min={new Date().toISOString().slice(0, 10)}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               />
             </div>
           )}
@@ -278,7 +278,7 @@ function PledgeModal({
               onChange={e => setMessage(e.target.value)}
               placeholder="A note of encouragement…"
               rows={2}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
             />
           </div>
 
@@ -302,7 +302,7 @@ function PledgeModal({
             <button
               type="submit"
               disabled={saving}
-              className="flex-1 bg-teal-600 text-white py-2 rounded-lg text-sm font-medium hover:bg-teal-700 disabled:opacity-50 transition"
+              className="flex-1 bg-[#1A7A6A] text-white py-2 rounded-lg text-sm font-medium hover:bg-[#13665A] disabled:opacity-50 transition"
             >
               {saving ? 'Saving…' : type === 'financial' ? 'Pledge & see payment info' : 'Pledge support'}
             </button>
@@ -365,7 +365,7 @@ export default function FamilyCampaignsPage() {
       </p>
 
       {success && (
-        <div className="bg-green-50 border border-green-200 rounded-xl p-4 mb-6 text-sm text-green-800">
+        <div className="bg-[#E8F5F4] border border-[#BFE3DE] rounded-xl p-4 mb-6 text-sm text-[#13665A]">
           {success} Your Navigator will confirm receipt and update the campaign.
         </div>
       )}
@@ -390,7 +390,7 @@ export default function FamilyCampaignsPage() {
               <div key={c.id} className="bg-white border border-gray-200 rounded-2xl p-5 shadow-sm">
                 <div className="flex items-start justify-between gap-3 mb-1">
                   <h3 className="font-semibold text-gray-900">{c.title}</h3>
-                  <span className="text-xs bg-teal-50 text-teal-700 font-medium px-2 py-1 rounded-full whitespace-nowrap">
+                  <span className="text-xs bg-[#E8F5F4] text-[#13665A] font-medium px-2 py-1 rounded-full whitespace-nowrap">
                     {CATEGORY_LABELS[c.need_category] ?? c.need_category}
                   </span>
                 </div>
@@ -408,7 +408,7 @@ export default function FamilyCampaignsPage() {
                     </div>
                     <div className="w-full bg-gray-100 rounded-full h-2">
                       <div
-                        className="bg-teal-500 h-2 rounded-full transition-all"
+                        className="bg-[#1A7A6A] h-2 rounded-full transition-all"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -422,7 +422,7 @@ export default function FamilyCampaignsPage() {
 
                 {/* My pledges */}
                 {hasPledged && (
-                  <div className="bg-teal-50 rounded-xl p-3 mb-4 text-xs text-teal-800 space-y-1">
+                  <div className="bg-[#E8F5F4] rounded-xl p-3 mb-4 text-xs text-[#13665A] space-y-1">
                     <div className="font-medium mb-1">Your pledges:</div>
                     {pledges.map(p => (
                       <div key={p.id} className="flex justify-between">
@@ -431,7 +431,7 @@ export default function FamilyCampaignsPage() {
                           {p.contribution_type === 'in_kind' ? p.in_kind_description : ''}
                           {p.contribution_type === 'volunteer' ? 'Volunteer help' : ''}
                         </span>
-                        <span className={p.status === 'confirmed' ? 'text-green-700' : 'text-amber-600'}>
+                        <span className={p.status === 'confirmed' ? 'text-[#13665A]' : 'text-amber-600'}>
                           {p.status === 'confirmed' ? '✓ Confirmed' : 'Pending'}
                         </span>
                       </div>
@@ -441,7 +441,7 @@ export default function FamilyCampaignsPage() {
 
                 <button
                   onClick={() => setActiveCampaign(c)}
-                  className="w-full bg-teal-600 text-white py-2 rounded-xl text-sm font-medium hover:bg-teal-700 transition"
+                  className="w-full bg-[#1A7A6A] text-white py-2 rounded-xl text-sm font-medium hover:bg-[#13665A] transition"
                 >
                   {hasPledged ? 'Pledge more support' : 'Support this campaign'}
                 </button>

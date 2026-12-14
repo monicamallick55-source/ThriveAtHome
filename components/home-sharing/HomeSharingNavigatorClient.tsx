@@ -23,11 +23,11 @@ interface Props {
 
 const STATUSES = ['inquiring', 'screening', 'matched', 'trial', 'active', 'paused', 'closed']
 const STATUS_COLORS: Record<string, string> = {
-  inquiring: 'bg-blue-100 text-blue-700',
+  inquiring: 'bg-[#E9EEF6] text-[#122848]',
   screening: 'bg-[#E8F5F4] text-[#1B3A6B]',
   matched: 'bg-orange-100 text-orange-700',
-  trial: 'bg-teal-100 text-teal-700',
-  active: 'bg-green-100 text-green-700',
+  trial: 'bg-[#E8F5F4] text-[#13665A]',
+  active: 'bg-[#E8F5F4] text-[#13665A]',
   paused: 'bg-yellow-100 text-yellow-700',
   closed: 'bg-gray-100 text-gray-500',
 }
@@ -105,7 +105,7 @@ export default function HomeSharingNavigatorClient({ referrals: initial, allMemb
           {filtered.map(r => (
             <button key={r.id} onClick={() => setSelected(r.id)}
               className={`w-full text-left p-3 rounded-xl border transition-colors
-                ${selected === r.id ? 'border-teal-500 bg-teal-50' : 'border-gray-200 bg-white hover:border-gray-300'}`}>
+                ${selected === r.id ? 'border-[#1A7A6A] bg-[#E8F5F4]' : 'border-gray-200 bg-white hover:border-gray-300'}`}>
               <div className="flex items-center justify-between gap-2 mb-1">
                 <p className="font-medium text-sm text-gray-900 truncate">
                   {r.member?.preferred_name ?? r.member?.full_name ?? 'Member'}
@@ -131,7 +131,7 @@ export default function HomeSharingNavigatorClient({ referrals: initial, allMemb
                   <p className="font-semibold text-gray-900">{referral.member?.full_name}</p>
                   {referral.member?.city && <p className="text-sm text-gray-500">{referral.member.city}, {referral.member.state}</p>}
                   {referral.member?.phone && (
-                    <a href={`tel:${referral.member.phone}`} className="text-sm text-teal-600 mt-0.5 block">{referral.member.phone}</a>
+                    <a href={`tel:${referral.member.phone}`} className="text-sm text-[#1A7A6A] mt-0.5 block">{referral.member.phone}</a>
                   )}
                 </div>
                 <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${STATUS_COLORS[referral.status] ?? 'bg-gray-100 text-gray-500'}`}>
@@ -209,7 +209,7 @@ export default function HomeSharingNavigatorClient({ referrals: initial, allMemb
                 <button
                   onClick={() => save(referral.id)}
                   disabled={saving || !edits[referral.id]}
-                  className="px-4 py-2 bg-teal-600 text-white text-sm rounded-lg disabled:opacity-50"
+                  className="px-4 py-2 bg-[#1A7A6A] text-white text-sm rounded-lg disabled:opacity-50"
                 >
                   {saving ? 'Saving…' : 'Save changes'}
                 </button>
@@ -220,7 +220,7 @@ export default function HomeSharingNavigatorClient({ referrals: initial, allMemb
                 )}
               </div>
 
-              {msg && <p className="text-sm text-blue-700 bg-blue-50 rounded-lg p-2">{msg}</p>}
+              {msg && <p className="text-sm text-[#122848] bg-[#E9EEF6] rounded-lg p-2">{msg}</p>}
             </div>
           </div>
         )}

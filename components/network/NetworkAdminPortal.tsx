@@ -209,7 +209,7 @@ export default function NetworkAdminPortal({ network, initialOrgs, initialDues, 
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                         {orgDues ? (
-                          <span style={{ padding: '4px 12px', backgroundColor: orgDues.status === 'paid' ? '#F0FFF4' : '#FFF5F5', borderRadius: '20px', fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: orgDues.status === 'paid' ? '#15803D' : '#D62828' }}>
+                          <span style={{ padding: '4px 12px', backgroundColor: orgDues.status === 'paid' ? '#F0FFF4' : '#FFF5F5', borderRadius: '20px', fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: orgDues.status === 'paid' ? '#13665A' : '#D62828' }}>
                             {orgDues.status === 'paid' ? `✓ Paid ${currentYear}` : `⚠ ${orgDues.status} ${currentYear}`}
                           </span>
                         ) : (
@@ -242,7 +242,7 @@ export default function NetworkAdminPortal({ network, initialOrgs, initialDues, 
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'var(--color-text-secondary)', marginBottom: '24px' }}>
               Annual dues: {duePerOrg} per organization. Track and record payments for all member orgs.
             </p>
-            {invoiceGenResult && <div style={{ marginBottom: '16px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#15803D' }}>{invoiceGenResult}</div>}
+            {invoiceGenResult && <div style={{ marginBottom: '16px', padding: '12px 16px', backgroundColor: '#F0FFF4', borderRadius: '8px', border: '1px solid #22C55E40', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A' }}>{invoiceGenResult}</div>}
             {duesError && <div style={{ marginBottom: '16px', padding: '12px 16px', backgroundColor: '#FFF5F5', borderRadius: '8px', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#D62828' }}>{duesError}</div>}
 
             {initialOrgs.length === 0 ? (
@@ -264,7 +264,7 @@ export default function NetworkAdminPortal({ network, initialOrgs, initialDues, 
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                         {isPaid ? (
-                          <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600, color: '#15803D' }}>
+                          <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600, color: '#13665A' }}>
                             ✓ Paid {orgDues?.paid_date ? new Date(orgDues.paid_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''}
                           </span>
                         ) : (

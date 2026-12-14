@@ -822,7 +822,7 @@ function EventsTab({ events, currentMemberId }: { events: CircleEvent[]; current
             <div className="flex items-start justify-between gap-3 flex-wrap">
               <div className="space-y-1 flex-1 min-w-0">
                 <h3 className="font-bold text-brand-navy text-[20px] leading-tight">{event.title}</h3>
-                <p className="text-teal-700 font-medium text-[17px]">📅 {formatEventDate(event.event_date, event.event_time)}</p>
+                <p className="text-[#13665A] font-medium text-[17px]">📅 {formatEventDate(event.event_date, event.event_time)}</p>
                 {event.format && (
                   <p className="text-gray-500 text-[16px]">
                     {event.format === 'phone' ? '📞 Phone call' : event.format === 'video' ? '💻 Video call' : '📍 In person'}
@@ -839,7 +839,7 @@ function EventsTab({ events, currentMemberId }: { events: CircleEvent[]; current
                     disabled={busy}
                     className={`font-semibold px-5 py-2 rounded-xl text-[17px] min-h-[48px] min-w-[120px] transition-colors disabled:opacity-50 ${
                       going
-                        ? 'bg-green-100 text-green-700 border border-green-300 hover:bg-green-200'
+                        ? 'bg-[#E8F5F4] text-[#13665A] border border-[#2A9D8F] hover:bg-[#BFE3DE]'
                         : 'bg-brand-teal text-white hover:bg-brand-teal-light'
                     }`}
                   >
@@ -852,10 +852,10 @@ function EventsTab({ events, currentMemberId }: { events: CircleEvent[]; current
             </div>
             {/* Show dial-in/video only after RSVP */}
             {going && (event.dial_in_number || event.video_link) && (
-              <div className="bg-teal-50 border border-teal-200 rounded-xl p-4 text-[17px] space-y-1">
-                <p className="font-semibold text-teal-800">Your join details</p>
-                {event.dial_in_number && <p className="text-teal-700">📞 {event.dial_in_number}{event.dial_in_code ? ` · Code: ${event.dial_in_code}` : ''}</p>}
-                {event.video_link && <a href={event.video_link} target="_blank" rel="noreferrer" className="text-teal-700 underline">💻 Join video call</a>}
+              <div className="bg-[#E8F5F4] border border-[#BFE3DE] rounded-xl p-4 text-[17px] space-y-1">
+                <p className="font-semibold text-[#13665A]">Your join details</p>
+                {event.dial_in_number && <p className="text-[#13665A]">📞 {event.dial_in_number}{event.dial_in_code ? ` · Code: ${event.dial_in_code}` : ''}</p>}
+                {event.video_link && <a href={event.video_link} target="_blank" rel="noreferrer" className="text-[#13665A] underline">💻 Join video call</a>}
               </div>
             )}
           </li>

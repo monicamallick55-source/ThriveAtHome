@@ -32,13 +32,13 @@ function getDaysUntil(dateStr: string): number {
 function urgencyColor(days: number): string {
   if (days <= 7) return '#dc2626'   // red
   if (days <= 30) return '#d97706'  // amber
-  return '#059669'                  // green
+  return '#1A7A6A'                  // green
 }
 
 function urgencyBg(days: number): string {
   if (days <= 7) return '#fef2f2'
   if (days <= 30) return '#fffbeb'
-  return '#f0fdf4'
+  return '#E8F5F4'
 }
 
 function countdownLabel(days: number): string {
@@ -418,7 +418,7 @@ function ItemCard({ item, onUpdated, onDeleted }: ItemCardProps) {
               label="✅ I already took care of it"
               onClick={() => doAction('complete')}
               disabled={actionLoading}
-              color="#059669"
+              color="#1A7A6A"
             />
             <ActionPill
               label="⏰ Remind me in a week"
@@ -431,10 +431,10 @@ function ItemCard({ item, onUpdated, onDeleted }: ItemCardProps) {
                 label="🙋 Help me renew this"
                 onClick={() => doAction('request_help')}
                 disabled={actionLoading}
-                color="#0369a1"
+                color="#1B3A6B"
               />
             ) : (
-              <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: '#059669', padding: '6px 12px', backgroundColor: '#f0fdf4', borderRadius: '100px' }}>
+              <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: '#1A7A6A', padding: '6px 12px', backgroundColor: '#E8F5F4', borderRadius: '100px' }}>
                 ✓ Navigator notified
               </span>
             )}

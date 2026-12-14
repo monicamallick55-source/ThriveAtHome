@@ -57,8 +57,8 @@ const WORKER_ROLES = [
 type Tab = 'overview' | 'clients' | 'workers' | 'visits' | 'reports' | 'clinical' | 'locations' | 'integrations' | 'email' | 'documents' | 'wellness' | 'partner_program'
 
 const STATUS_COLORS: Record<string, string> = {
-  scheduled: '#2563EB',
-  in_progress: '#059669',
+  scheduled: '#1B3A6B',
+  in_progress: '#1A7A6A',
   completed: '#6B7280',
   cancelled: '#DC2626',
   missed: '#D97706',
@@ -483,17 +483,17 @@ export default function AgencyDashboardClient({
           <div>
             {/* Location-filtered metrics banner */}
             {selectedLocationId && locationMetrics && (
-              <div style={{ backgroundColor: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: '10px', padding: '12px 18px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div style={{ backgroundColor: '#E9EEF6', border: '1px solid #C9D6E8', borderRadius: '10px', padding: '12px 18px', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <span style={{ fontSize: '20px' }}>📍</span>
                 <div>
-                  <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600, color: '#1E40AF' }}>
+                  <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600, color: '#122848' }}>
                     Viewing: {locations.find(l => l.id === selectedLocationId)?.location_name ?? 'Selected location'}
                   </span>
-                  <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: '#3B82F6', marginLeft: '12px' }}>
+                  <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: '#1B3A6B', marginLeft: '12px' }}>
                     {locationMetrics.active_workers} workers · {locationMetrics.clients_served} clients · {locationMetrics.billable_hours_this_month}h billed this month
                   </span>
                 </div>
-                <button onClick={() => setSelectedLocationId(null)} style={{ marginLeft: 'auto', background: 'none', border: 'none', color: '#3B82F6', cursor: 'pointer', fontFamily: 'var(--font-body)', fontSize: '13px' }}>
+                <button onClick={() => setSelectedLocationId(null)} style={{ marginLeft: 'auto', background: 'none', border: 'none', color: '#1B3A6B', cursor: 'pointer', fontFamily: 'var(--font-body)', fontSize: '13px' }}>
                   View all locations ×
                 </button>
               </div>
@@ -521,12 +521,12 @@ export default function AgencyDashboardClient({
 
             {/* In-progress visits alert */}
             {inProgressVisits.length > 0 && (
-              <div style={{ backgroundColor: '#ECFDF5', border: '1px solid #6EE7B7', borderRadius: '10px', padding: '16px 20px', marginBottom: '24px' }}>
-                <div style={{ fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600, color: '#065F46', marginBottom: '8px' }}>
+              <div style={{ backgroundColor: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: '10px', padding: '16px 20px', marginBottom: '24px' }}>
+                <div style={{ fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600, color: '#13665A', marginBottom: '8px' }}>
                   {inProgressVisits.length} visit{inProgressVisits.length > 1 ? 's' : ''} currently in progress
                 </div>
                 {inProgressVisits.map((v: any) => (
-                  <div key={v.id} style={{ fontSize: '13px', color: '#047857', marginTop: '4px' }}>
+                  <div key={v.id} style={{ fontSize: '13px', color: '#13665A', marginTop: '4px' }}>
                     {v.care_worker?.full_name ?? 'Worker'} with {v.member?.preferred_name ?? v.member?.full_name ?? 'Client'} — started {formatTime(v.scheduled_start_time)}
                   </div>
                 ))}
@@ -624,7 +624,7 @@ export default function AgencyDashboardClient({
         {activeTab === 'workers' && (
           <div>
             {workerSuccessMessage && (
-              <div style={{ backgroundColor: '#D1FAE5', border: '1px solid #6EE7B7', borderRadius: '8px', padding: '12px 16px', marginBottom: '16px', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#065F46' }}>
+              <div style={{ backgroundColor: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: '8px', padding: '12px 16px', marginBottom: '16px', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A' }}>
                 ✅ {workerSuccessMessage}
               </div>
             )}
@@ -723,7 +723,7 @@ export default function AgencyDashboardClient({
                             )}
                           </td>
                           <td style={{ padding: '12px' }}>
-                            <span style={{ display: 'inline-block', padding: '2px 10px', borderRadius: '999px', fontSize: '12px', fontFamily: 'var(--font-body)', fontWeight: 600, backgroundColor: w.is_active ? '#D1FAE5' : '#F3F4F6', color: w.is_active ? '#065F46' : '#6B7280', whiteSpace: 'nowrap' }}>
+                            <span style={{ display: 'inline-block', padding: '2px 10px', borderRadius: '999px', fontSize: '12px', fontFamily: 'var(--font-body)', fontWeight: 600, backgroundColor: w.is_active ? '#E8F5F4' : '#F3F4F6', color: w.is_active ? '#13665A' : '#6B7280', whiteSpace: 'nowrap' }}>
                               {w.is_active ? 'Active' : 'Inactive'}
                             </span>
                           </td>
@@ -846,7 +846,7 @@ export default function AgencyDashboardClient({
             </div>
 
             {logVisitSuccess && (
-              <div style={{ padding: '12px 16px', backgroundColor: '#D1FAE5', border: '1px solid #6EE7B7', borderRadius: '8px', marginBottom: '16px', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#065F46' }}>✅ {logVisitSuccess}</div>
+              <div style={{ padding: '12px 16px', backgroundColor: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: '8px', marginBottom: '16px', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A' }}>✅ {logVisitSuccess}</div>
             )}
 
             {wellnessLoading ? (
@@ -870,7 +870,7 @@ export default function AgencyDashboardClient({
                       .filter(c => wellnessFilter === 'alerts' ? c.alert_count > 0 : true)
                       .map((c: any, i: number) => {
                         const trendIcon = c.mood_trend === 'up' ? '↑' : c.mood_trend === 'down' ? '↓' : c.mood_trend === 'stable' ? '→' : '—'
-                        const trendColor = c.mood_trend === 'up' ? '#059669' : c.mood_trend === 'down' ? '#DC2626' : '#6B7280'
+                        const trendColor = c.mood_trend === 'up' ? '#1A7A6A' : c.mood_trend === 'down' ? '#DC2626' : '#6B7280'
                         const isLogging = logVisitClientId === c.id
                         return (
                           <React.Fragment key={c.id}>
@@ -1030,7 +1030,7 @@ export default function AgencyDashboardClient({
                             <td style={{ padding: '12px 16px', color: '#6B7280' }}>{new Date(m.joined_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td>
                             <td style={{ padding: '12px 16px' }}>
                               {m.plan_tier ? (
-                                <span style={{ backgroundColor: '#DBEAFE', color: '#1E40AF', fontSize: '12px', fontWeight: 700, padding: '2px 8px', borderRadius: '12px', textTransform: 'capitalize' }}>{m.plan_tier}</span>
+                                <span style={{ backgroundColor: '#E9EEF6', color: '#122848', fontSize: '12px', fontWeight: 700, padding: '2px 8px', borderRadius: '12px', textTransform: 'capitalize' }}>{m.plan_tier}</span>
                               ) : <span style={{ color: '#9CA3AF' }}>Onboarding</span>}
                             </td>
                             <td style={{ padding: '12px 16px' }}>
@@ -1062,7 +1062,7 @@ export default function AgencyDashboardClient({
         {activeTab === 'locations' && (
           <div>
             {locationSuccessMessage && (
-              <div style={{ backgroundColor: '#D1FAE5', border: '1px solid #6EE7B7', borderRadius: '8px', padding: '12px 16px', marginBottom: '16px', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#065F46' }}>
+              <div style={{ backgroundColor: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: '8px', padding: '12px 16px', marginBottom: '16px', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A' }}>
                 ✅ {locationSuccessMessage}
               </div>
             )}
@@ -1158,7 +1158,7 @@ export default function AgencyDashboardClient({
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
                           <span style={{ fontFamily: 'var(--font-body)', fontSize: '16px', fontWeight: 600, color: 'var(--color-navy)' }}>{loc.location_name}</span>
                           {loc.is_headquarters && (
-                            <span style={{ display: 'inline-block', padding: '2px 8px', borderRadius: '999px', fontSize: '11px', fontFamily: 'var(--font-body)', fontWeight: 600, backgroundColor: '#DBEAFE', color: '#1E40AF' }}>HQ</span>
+                            <span style={{ display: 'inline-block', padding: '2px 8px', borderRadius: '999px', fontSize: '11px', fontFamily: 'var(--font-body)', fontWeight: 600, backgroundColor: '#E9EEF6', color: '#122848' }}>HQ</span>
                           )}
                           {!loc.is_active && (
                             <span style={{ display: 'inline-block', padding: '2px 8px', borderRadius: '999px', fontSize: '11px', fontFamily: 'var(--font-body)', fontWeight: 600, backgroundColor: '#F3F4F6', color: '#6B7280' }}>Inactive</span>
@@ -1266,7 +1266,7 @@ export default function AgencyDashboardClient({
                       <span style={{ fontSize: '24px' }}>{integration.logo}</span>
                       <span style={{ fontFamily: 'var(--font-body)', fontSize: '16px', fontWeight: 600, color: 'var(--color-navy)' }}>{integration.name}</span>
                       {integration.value && (
-                        <span style={{ display: 'inline-block', padding: '2px 10px', borderRadius: '999px', fontSize: '12px', fontFamily: 'var(--font-body)', fontWeight: 600, backgroundColor: '#D1FAE5', color: '#065F46' }}>Connected</span>
+                        <span style={{ display: 'inline-block', padding: '2px 10px', borderRadius: '999px', fontSize: '12px', fontFamily: 'var(--font-body)', fontWeight: 600, backgroundColor: '#E8F5F4', color: '#13665A' }}>Connected</span>
                       )}
                     </div>
                     <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'var(--color-text-secondary)', margin: '0 0 12px' }}>{integration.description}</p>
@@ -1308,7 +1308,7 @@ export default function AgencyDashboardClient({
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'var(--color-text-secondary)', marginBottom: '24px', lineHeight: 1.6 }}>
                 Send a message to the family contacts of all care clients. Emails are delivered to the contact addresses on file.
               </p>
-              {emailResult && <div style={{ marginBottom: '16px', padding: '10px 14px', backgroundColor: '#D1FAE5', borderRadius: '8px', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#065F46' }}>{emailResult}</div>}
+              {emailResult && <div style={{ marginBottom: '16px', padding: '10px 14px', backgroundColor: '#E8F5F4', borderRadius: '8px', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A' }}>{emailResult}</div>}
               {emailError && <div style={{ marginBottom: '16px', padding: '10px 14px', backgroundColor: '#FEF3C7', borderRadius: '8px', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#78350F' }}>{emailError}</div>}
               <form
                 onSubmit={async (e) => {
@@ -1421,7 +1421,7 @@ export default function AgencyDashboardClient({
                 <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'var(--color-text-secondary)', marginTop: '4px' }}>PDF, Word, Excel, or image — max 20 MB</p>
               </div>
               {agencyDocError && <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#D62828', marginBottom: '10px' }}>{agencyDocError}</p>}
-              {agencyDocSuccess && <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#059669', marginBottom: '10px' }}>{agencyDocSuccess}</p>}
+              {agencyDocSuccess && <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#1A7A6A', marginBottom: '10px' }}>{agencyDocSuccess}</p>}
               <button onClick={handleAgencyDocUpload} disabled={agencyDocUploading}
                 style={{ padding: '10px 20px', backgroundColor: 'var(--color-navy)', color: 'white', border: 'none', borderRadius: '8px', fontFamily: 'var(--font-body)', fontSize: '14px', cursor: agencyDocUploading ? 'not-allowed' : 'pointer', opacity: agencyDocUploading ? 0.7 : 1 }}>
                 {agencyDocUploading ? 'Uploading…' : '⬆️ Upload Document'}

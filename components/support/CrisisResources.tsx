@@ -51,23 +51,23 @@ export default function CrisisResources({ context = 'general', compact = false }
       </div>
 
       {/* SAMHSA */}
-      <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '12px', padding: '18px 20px' }}>
+      <div style={{ background: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: '12px', padding: '18px 20px' }}>
         <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
           <span style={{ fontSize: '28px', lineHeight: 1 }}>💚</span>
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: '16px', fontWeight: 700, color: '#166534', marginBottom: '6px' }}>SAMHSA Helpline — Substance Use & Mental Health</div>
-            <div style={{ fontSize: '14px', color: '#14532d', lineHeight: 1.6, marginBottom: '10px' }}>
+            <div style={{ fontSize: '16px', fontWeight: 700, color: '#13665A', marginBottom: '6px' }}>SAMHSA Helpline — Substance Use & Mental Health</div>
+            <div style={{ fontSize: '14px', color: '#13665A', lineHeight: 1.6, marginBottom: '10px' }}>
               Free, confidential treatment referrals and information. Available in English and Spanish.
             </div>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-              <div style={{ background: '#fff', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '8px 16px', fontWeight: 700, color: '#166534', fontSize: '16px', letterSpacing: '0.02em' }}>
+              <div style={{ background: '#fff', border: '1px solid #BFE3DE', borderRadius: '8px', padding: '8px 16px', fontWeight: 700, color: '#13665A', fontSize: '16px', letterSpacing: '0.02em' }}>
                 1-800-662-4357
               </div>
               <a
                 href={SAMHSA_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ background: '#166534', color: '#fff', borderRadius: '8px', padding: '8px 16px', fontSize: '14px', fontWeight: 600, textDecoration: 'none', display: 'flex', alignItems: 'center' }}
+                style={{ background: '#13665A', color: '#fff', borderRadius: '8px', padding: '8px 16px', fontSize: '14px', fontWeight: 600, textDecoration: 'none', display: 'flex', alignItems: 'center' }}
               >
                 SAMHSA.gov ↗
               </a>
@@ -78,19 +78,19 @@ export default function CrisisResources({ context = 'general', compact = false }
 
       {/* VITA — show in benefits context or general */}
       {(context === 'benefits' || context === 'general') && (
-        <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '12px', padding: '18px 20px' }}>
+        <div style={{ background: '#E9EEF6', border: '1px solid #C9D6E8', borderRadius: '12px', padding: '18px 20px' }}>
           <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
             <span style={{ fontSize: '28px', lineHeight: 1 }}>📋</span>
             <div style={{ flex: 1 }}>
-              <div style={{ fontSize: '16px', fontWeight: 700, color: '#1e40af', marginBottom: '6px' }}>VITA — Free Tax Preparation</div>
-              <div style={{ fontSize: '14px', color: '#1e3a8a', lineHeight: 1.6, marginBottom: '10px' }}>
+              <div style={{ fontSize: '16px', fontWeight: 700, color: '#122848', marginBottom: '6px' }}>VITA — Free Tax Preparation</div>
+              <div style={{ fontSize: '14px', color: '#122848', lineHeight: 1.6, marginBottom: '10px' }}>
                 Volunteer Income Tax Assistance (VITA) provides free tax help for people who generally earn $67,000 or less. IRS-certified volunteers help with basic tax returns.
               </div>
               <a
                 href={VITA_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ background: '#1e40af', color: '#fff', borderRadius: '8px', padding: '8px 16px', fontSize: '14px', fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
+                style={{ background: '#122848', color: '#fff', borderRadius: '8px', padding: '8px 16px', fontSize: '14px', fontWeight: 600, textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
               >
                 Find a VITA location ↗
               </a>

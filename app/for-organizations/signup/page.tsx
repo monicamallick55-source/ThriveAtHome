@@ -33,19 +33,19 @@ function StepIndicator({ step }: { step: number }) {
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', minWidth: '56px' }}>
             <div style={{
               width: '32px', height: '32px', borderRadius: '50%', flexShrink: 0,
-              background: i < step ? '#2d6a4f' : i === step ? '#52b788' : '#e8f5e9',
+              background: i < step ? '#13665A' : i === step ? '#52b788' : '#E8F5F4',
               color: i <= step ? '#fff' : '#aaa',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: '13px', fontWeight: 700, transition: 'all 0.2s',
             }}>
               {i < step ? <Check size={14} /> : i + 1}
             </div>
-            <span style={{ fontSize: '10px', color: i <= step ? '#2d6a4f' : '#aaa', marginTop: '4px', whiteSpace: 'nowrap', fontWeight: i === step ? 700 : 400 }}>
+            <span style={{ fontSize: '10px', color: i <= step ? '#13665A' : '#aaa', marginTop: '4px', whiteSpace: 'nowrap', fontWeight: i === step ? 700 : 400 }}>
               {label}
             </span>
           </div>
           {i < STEPS.length - 1 && (
-            <div style={{ width: '24px', height: '2px', background: i < step ? '#2d6a4f' : '#e0e0e0', flexShrink: 0, marginBottom: '18px', transition: 'background 0.3s' }} />
+            <div style={{ width: '24px', height: '2px', background: i < step ? '#13665A' : '#e0e0e0', flexShrink: 0, marginBottom: '18px', transition: 'background 0.3s' }} />
           )}
         </div>
       ))}
@@ -196,7 +196,7 @@ export default function B2BSignupPage() {
   return (
     <div style={{ minHeight: '100vh', background: '#f7faf7', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '40px 16px' }}>
       <Link href="/" style={{ textDecoration: 'none', marginBottom: '32px' }}>
-        <div style={{ fontSize: '22px', fontWeight: 800, color: '#2d6a4f' }}>
+        <div style={{ fontSize: '22px', fontWeight: 800, color: '#13665A' }}>
           Thrive<span style={{ color: '#52b788' }}>At</span>Home
           <span style={{ fontSize: '13px', fontWeight: 500, color: '#888', marginLeft: '8px' }}>for Organizations</span>
         </div>
@@ -210,7 +210,7 @@ export default function B2BSignupPage() {
           {step === 0 && (
             <>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
-                <Building2 size={28} color="#2d6a4f" />
+                <Building2 size={28} color="#13665A" />
                 <h1 style={{ fontSize: '22px', fontWeight: 800, margin: 0 }}>Your organization</h1>
               </div>
 
@@ -261,7 +261,7 @@ export default function B2BSignupPage() {
 
               {error && <div style={{ padding: '12px', background: '#fff0f0', borderRadius: '8px', color: '#c0392b', fontSize: '14px', marginBottom: '16px' }}>{error}</div>}
 
-              <button onClick={handleOrgSubmit} style={{ width: '100%', padding: '14px', borderRadius: '10px', background: '#2d6a4f', color: '#fff', border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+              <button onClick={handleOrgSubmit} style={{ width: '100%', padding: '14px', borderRadius: '10px', background: '#13665A', color: '#fff', border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                 Continue <ChevronRight size={18} />
               </button>
             </>
@@ -271,7 +271,7 @@ export default function B2BSignupPage() {
           {step === 1 && (
             <>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
-                <Users size={28} color="#2d6a4f" />
+                <Users size={28} color="#13665A" />
                 <h1 style={{ fontSize: '22px', fontWeight: 800, margin: 0 }}>Primary contact</h1>
               </div>
               <p style={{ color: '#666', fontSize: '14px', marginBottom: '20px' }}>This will be your admin account for <strong>{org.name}</strong>.</p>
@@ -305,7 +305,7 @@ export default function B2BSignupPage() {
 
               {error && <div style={{ padding: '12px', background: '#fff0f0', borderRadius: '8px', color: '#c0392b', fontSize: '14px', marginBottom: '16px' }}>{error}</div>}
 
-              <button onClick={handleContactSubmit} style={{ width: '100%', padding: '14px', borderRadius: '10px', background: '#2d6a4f', color: '#fff', border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+              <button onClick={handleContactSubmit} style={{ width: '100%', padding: '14px', borderRadius: '10px', background: '#13665A', color: '#fff', border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                 Continue <ChevronRight size={18} />
               </button>
               <button onClick={() => { setError(''); setStep(0) }} style={{ width: '100%', marginTop: '10px', padding: '10px', borderRadius: '8px', border: '1.5px solid #d0d0d0', background: '#fff', color: '#555', cursor: 'pointer', fontSize: '14px' }}>
@@ -367,7 +367,7 @@ export default function B2BSignupPage() {
 
               {error && <div style={{ padding: '12px', background: '#fff0f0', borderRadius: '8px', color: '#c0392b', fontSize: '14px', marginBottom: '16px' }}>{error}</div>}
 
-              <button onClick={handleMembersSubmit} style={{ width: '100%', padding: '14px', borderRadius: '10px', background: '#2d6a4f', color: '#fff', border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+              <button onClick={handleMembersSubmit} style={{ width: '100%', padding: '14px', borderRadius: '10px', background: '#13665A', color: '#fff', border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                 Continue <ChevronRight size={18} />
               </button>
               <button onClick={() => { setError(''); setStep(1) }} style={{ width: '100%', marginTop: '10px', padding: '10px', borderRadius: '8px', border: '1.5px solid #d0d0d0', background: '#fff', color: '#555', cursor: 'pointer', fontSize: '14px' }}>
@@ -386,7 +386,7 @@ export default function B2BSignupPage() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
                   <div>
                     <div style={{ fontWeight: 800, fontSize: '18px', color: '#1a1a1a' }}>ThriveAtHome B2B Standard</div>
-                    <div style={{ fontSize: '28px', fontWeight: 800, color: '#2d6a4f', margin: '4px 0' }}>$3,300</div>
+                    <div style={{ fontSize: '28px', fontWeight: 800, color: '#13665A', margin: '4px 0' }}>$3,300</div>
                     <div style={{ fontSize: '13px', color: '#666' }}>one-time enrollment + per-member monthly pricing</div>
                   </div>
                   <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: '#52b788', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -413,15 +413,15 @@ export default function B2BSignupPage() {
               <div style={{ background: '#fff', borderRadius: '10px', padding: '14px 16px', border: '1px solid #e0e0e0', fontSize: '13px', color: '#666', marginBottom: '20px' }}>
                 <strong style={{ color: '#1a1a1a' }}>Monthly SaaS</strong> (billed monthly, based on active members):<br /><br />
                 <span style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 16px' }}>
-                  <span>≤ 60 active members</span><strong style={{ color: '#2d6a4f' }}>$50 flat/mo</strong>
-                  <span>61–250 active members</span><strong style={{ color: '#2d6a4f' }}>$75 + $1.25/member</strong>
-                  <span>250+ active members</span><strong style={{ color: '#2d6a4f' }}>$250 + $1.00/member</strong>
+                  <span>≤ 60 active members</span><strong style={{ color: '#13665A' }}>$50 flat/mo</strong>
+                  <span>61–250 active members</span><strong style={{ color: '#13665A' }}>$75 + $1.25/member</strong>
+                  <span>250+ active members</span><strong style={{ color: '#13665A' }}>$250 + $1.00/member</strong>
                 </span>
                 <br />AI metered usage billed in arrears (Aria calls $0.08, SMS $0.02, transcription $0.03).<br />
                 <strong>You set your own member-facing pricing</strong> — TAH earns the SaaS fee regardless.
               </div>
 
-              <button onClick={handlePlanSubmit} style={{ width: '100%', padding: '14px', borderRadius: '10px', background: '#2d6a4f', color: '#fff', border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+              <button onClick={handlePlanSubmit} style={{ width: '100%', padding: '14px', borderRadius: '10px', background: '#13665A', color: '#fff', border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                 Continue to Review <ChevronRight size={18} />
               </button>
               <button onClick={() => setStep(2)} style={{ width: '100%', marginTop: '10px', padding: '10px', borderRadius: '8px', border: '1.5px solid #d0d0d0', background: '#fff', color: '#555', cursor: 'pointer', fontSize: '14px' }}>
@@ -458,7 +458,7 @@ export default function B2BSignupPage() {
                 ]},
               ].map(section => (
                 <div key={section.title} style={{ marginBottom: '16px', background: '#f7faf7', borderRadius: '10px', padding: '16px', border: '1px solid #e0ede8' }}>
-                  <div style={{ fontWeight: 700, color: '#2d6a4f', fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '10px' }}>{section.title}</div>
+                  <div style={{ fontWeight: 700, color: '#13665A', fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '10px' }}>{section.title}</div>
                   {section.items.map(([k, v]) => (
                     <div key={k} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px', fontSize: '14px' }}>
                       <span style={{ color: '#888' }}>{k}</span>
@@ -470,7 +470,7 @@ export default function B2BSignupPage() {
 
               {error && <div style={{ padding: '12px', background: '#fff0f0', borderRadius: '8px', color: '#c0392b', fontSize: '14px', marginBottom: '16px' }}>{error}</div>}
 
-              <button onClick={handleCreateOrg} disabled={loading} style={{ width: '100%', padding: '14px', borderRadius: '10px', background: loading ? '#ccc' : '#2d6a4f', color: '#fff', border: 'none', cursor: loading ? 'not-allowed' : 'pointer', fontWeight: 700, fontSize: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+              <button onClick={handleCreateOrg} disabled={loading} style={{ width: '100%', padding: '14px', borderRadius: '10px', background: loading ? '#ccc' : '#13665A', color: '#fff', border: 'none', cursor: loading ? 'not-allowed' : 'pointer', fontWeight: 700, fontSize: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                 {loading ? <><Loader2 size={18} style={{ animation: 'spin 1s linear infinite' }} /> Creating organization…</> : <>Create organization & pay <ChevronRight size={18} /></>}
               </button>
               <button onClick={() => setStep(3)} style={{ width: '100%', marginTop: '10px', padding: '10px', borderRadius: '8px', border: '1.5px solid #d0d0d0', background: '#fff', color: '#555', cursor: 'pointer', fontSize: '14px' }}>
@@ -498,14 +498,14 @@ export default function B2BSignupPage() {
               <div style={{ background: '#f7faf7', borderRadius: '12px', padding: '20px', marginBottom: '24px', border: '1px solid #d4edda' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
                   <span style={{ fontWeight: 700 }}>B2B Standard Enrollment</span>
-                  <span style={{ fontWeight: 800, color: '#2d6a4f', fontSize: '20px' }}>$3,300</span>
+                  <span style={{ fontWeight: 800, color: '#13665A', fontSize: '20px' }}>$3,300</span>
                 </div>
                 <div style={{ fontSize: '13px', color: '#666' }}>One-time setup + onboarding · Per-member billing starts after members are enrolled</div>
               </div>
 
               {error && <div style={{ padding: '12px', background: '#fff0f0', borderRadius: '8px', color: '#c0392b', fontSize: '14px', marginBottom: '16px' }}>{error}</div>}
 
-              <button onClick={handlePayment} disabled={loading} style={{ width: '100%', padding: '16px', borderRadius: '10px', background: loading ? '#ccc' : '#2d6a4f', color: '#fff', border: 'none', cursor: loading ? 'not-allowed' : 'pointer', fontWeight: 700, fontSize: '17px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+              <button onClick={handlePayment} disabled={loading} style={{ width: '100%', padding: '16px', borderRadius: '10px', background: loading ? '#ccc' : '#13665A', color: '#fff', border: 'none', cursor: loading ? 'not-allowed' : 'pointer', fontWeight: 700, fontSize: '17px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                 {loading ? <><Loader2 size={18} style={{ animation: 'spin 1s linear infinite' }} /> Connecting…</> : <><CreditCard size={18} /> Pay $3,300 securely with Stripe</>}
               </button>
 
@@ -518,7 +518,7 @@ export default function B2BSignupPage() {
 
         <p style={{ textAlign: 'center', marginTop: '20px', fontSize: '12px', color: '#aaa' }}>
           Prefer a custom demo first?{' '}
-          <Link href="/for-organizations" style={{ color: '#2d6a4f', fontWeight: 600 }}>Talk to our team →</Link>
+          <Link href="/for-organizations" style={{ color: '#13665A', fontWeight: 600 }}>Talk to our team →</Link>
         </p>
       </div>
 

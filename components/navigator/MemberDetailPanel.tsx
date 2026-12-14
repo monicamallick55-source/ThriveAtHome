@@ -48,9 +48,9 @@ const DISPATCH_LABELS: Record<string, string> = {
 }
 
 function statusColor(s: string): { bg: string; text: string } {
-  if (s === 'completed') return { bg: '#d1fae5', text: '#065F46' }
+  if (s === 'completed') return { bg: '#E8F5F4', text: '#13665A' }
   if (s === 'cancelled') return { bg: '#f3f4f6', text: '#6b7280' }
-  if (s === 'confirmed') return { bg: '#dbeafe', text: '#1d4ed8' }
+  if (s === 'confirmed') return { bg: '#E9EEF6', text: '#1B3A6B' }
   if (s === 'in_progress') return { bg: '#fef3c7', text: '#92400e' }
   return { bg: '#fff3e0', text: '#c2410c' }
 }
@@ -764,7 +764,7 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
               {/* External support referral */}
               <Section title="Refer to external support">
                 {referralSaved && (
-                  <div style={{ backgroundColor: '#F0FDF4', border: '1px solid #86EFAC', borderRadius: 'var(--radius-md)', padding: '12px 16px', marginBottom: '12px', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#065F46', fontWeight: 500 }}>
+                  <div style={{ backgroundColor: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: 'var(--radius-md)', padding: '12px 16px', marginBottom: '12px', fontFamily: 'var(--font-body)', fontSize: '14px', color: '#13665A', fontWeight: 500 }}>
                     ✓ Referral recorded and logged to member notes.
                   </div>
                 )}
@@ -968,8 +968,8 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                   {/* REQUESTED: standard progression buttons */}
                                   {b.status === 'requested' && (
                                     <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                                      <ActionBtn label={isLoading ? 'Saving…' : 'Mark confirmed'} onClick={() => handleBookingAction(b.id, 'confirmed')} disabled={isLoading} color="#1d4ed8" bg="#dbeafe" />
-                                      <ActionBtn label={isLoading ? 'Saving…' : 'Mark completed'} onClick={() => handleBookingAction(b.id, 'completed')} disabled={isLoading} color="#065F46" bg="#d1fae5" />
+                                      <ActionBtn label={isLoading ? 'Saving…' : 'Mark confirmed'} onClick={() => handleBookingAction(b.id, 'confirmed')} disabled={isLoading} color="#1B3A6B" bg="#E9EEF6" />
+                                      <ActionBtn label={isLoading ? 'Saving…' : 'Mark completed'} onClick={() => handleBookingAction(b.id, 'completed')} disabled={isLoading} color="#13665A" bg="#E8F5F4" />
                                       <ActionBtn label="Cancel" onClick={() => setShowCancelInput(prev => ({ ...prev, [b.id]: !prev[b.id] }))} disabled={isLoading} color="#9f1239" bg="#ffe4e6" />
                                     </div>
                                   )}
@@ -978,8 +978,8 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                   {(b.status === 'confirmed' || b.status === 'in_progress') && (
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                                       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                                        <ActionBtn label={isLoading ? 'Saving…' : 'Mark completed'} onClick={() => handleBookingAction(b.id, 'completed')} disabled={isLoading} color="#065F46" bg="#d1fae5" />
-                                        <ActionBtn label={isLoading ? '…' : '↺ Reassign'} onClick={() => setReassignMode(prev => ({ ...prev, [b.id]: prev[b.id] ? null : b.service_type }))} disabled={isLoading} color="#1d4ed8" bg="#dbeafe" />
+                                        <ActionBtn label={isLoading ? 'Saving…' : 'Mark completed'} onClick={() => handleBookingAction(b.id, 'completed')} disabled={isLoading} color="#13665A" bg="#E8F5F4" />
+                                        <ActionBtn label={isLoading ? '…' : '↺ Reassign'} onClick={() => setReassignMode(prev => ({ ...prev, [b.id]: prev[b.id] ? null : b.service_type }))} disabled={isLoading} color="#1B3A6B" bg="#E9EEF6" />
                                         <ActionBtn label={isLoading ? '…' : '📅 Reschedule'} onClick={() => setRescheduleMode(prev => ({ ...prev, [b.id]: !prev[b.id] }))} disabled={isLoading} color="#1B3A6B" bg="#E8F5F4" />
                                         <ActionBtn label="✕ Cancel" onClick={() => setShowCancelReason(prev => ({ ...prev, [b.id]: !prev[b.id] }))} disabled={isLoading} color="#9f1239" bg="#ffe4e6" />
                                       </div>
@@ -1038,7 +1038,7 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                           {!['transport', 'tech_help', 'meals', 'home_service', 'roadside', 'telehealth'].includes(b.service_type) && (
                                             <input type="text" value={rescheduleProvider[b.id] ?? ''} onChange={e => setRescheduleProvider(prev => ({ ...prev, [b.id]: e.target.value }))} placeholder={details.assigned_volunteer ?? details.assigned_provider ?? 'Leave blank to keep current provider'} style={{ fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #d8b4fe', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box' }} />
                                           )}
-                                          {rescheduleProvider[b.id] && <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: '#059669', margin: '0' }}>✓ Will update to: {rescheduleProvider[b.id]}</p>}
+                                          {rescheduleProvider[b.id] && <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: '#1A7A6A', margin: '0' }}>✓ Will update to: {rescheduleProvider[b.id]}</p>}
                                           <ActionBtn
                                             label={isLoading ? 'Saving…' : 'Confirm reschedule'}
                                             onClick={() => handleReschedule(b.id, rescheduleTime[b.id] ?? '', rescheduleProvider[b.id])}
@@ -1115,11 +1115,11 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                                       <DispatchBtn icon="🚗" label="Dispatch via Lyft Healthcare" isActive={activeDispatch[b.id] === 'lyft'} onClick={() => setActiveDispatch(prev => ({ ...prev, [b.id]: prev[b.id] === 'lyft' ? null : 'lyft' }))} />
                                       {activeDispatch[b.id] === 'lyft' && (
-                                        <DispatchForm bg="#eff6ff" border="#bfdbfe">
-                                          <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: '#1e40af', margin: '0 0 8px', lineHeight: 1.4 }}>
+                                        <DispatchForm bg="#E9EEF6" border="#C9D6E8">
+                                          <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: '#122848', margin: '0 0 8px', lineHeight: 1.4 }}>
                                             Dispatches a Lyft Healthcare vehicle to the pickup address above.
                                           </p>
-                                          <ActionBtn label={isLoading ? 'Dispatching…' : 'Confirm Lyft dispatch'} onClick={() => handleDispatch(b.id, 'lyft', { provider: 'Lyft Healthcare' })} disabled={isLoading} color="white" bg="#1d4ed8" />
+                                          <ActionBtn label={isLoading ? 'Dispatching…' : 'Confirm Lyft dispatch'} onClick={() => handleDispatch(b.id, 'lyft', { provider: 'Lyft Healthcare' })} disabled={isLoading} color="white" bg="#1B3A6B" />
                                         </DispatchForm>
                                       )}
                                       <DispatchBtn icon="🙋" label="Assign volunteer driver" isActive={activeDispatch[b.id] === 'volunteer_driver'} onClick={() => setActiveDispatch(prev => ({ ...prev, [b.id]: prev[b.id] === 'volunteer_driver' ? null : 'volunteer_driver' }))} />
@@ -1127,11 +1127,11 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                         const vkey = `${b.id}_volunteer_driver`
                                         const picked = selectedVolunteer[vkey] ?? null
                                         return (
-                                          <DispatchForm bg="#f0fdf4" border="#86efac">
-                                            <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#065f46', margin: '0 0 6px' }}>Select a volunteer driver:</p>
+                                          <DispatchForm bg="#E8F5F4" border="#BFE3DE">
+                                            <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#13665A', margin: '0 0 6px' }}>Select a volunteer driver:</p>
                                             <VolunteerPicker visitType="walking_companion" selectedId={picked?.id} onSelect={vol => setSelectedVolunteer(prev => ({ ...prev, [vkey]: vol }))} memberCity={getMemberCity(panelData?.member.address)} />
                                             {picked && <VolunteerConfirmCard volunteer={picked} />}
-                                            <ActionBtn label={isLoading ? 'Assigning…' : 'Assign driver'} onClick={() => handleDispatch(b.id, 'volunteer_driver', { assigned_volunteer: picked?.full_name ?? '' }, picked?.id)} disabled={isLoading || !picked} color="white" bg="#059669" />
+                                            <ActionBtn label={isLoading ? 'Assigning…' : 'Assign driver'} onClick={() => handleDispatch(b.id, 'volunteer_driver', { assigned_volunteer: picked?.full_name ?? '' }, picked?.id)} disabled={isLoading || !picked} color="white" bg="#1A7A6A" />
                                           </DispatchForm>
                                         )
                                       })()}
@@ -1154,11 +1154,11 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                         const vkey = `${b.id}_volunteer_tech`
                                         const picked = selectedVolunteer[vkey] ?? null
                                         return (
-                                          <DispatchForm bg="#f0fdf4" border="#86efac">
-                                            <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#065f46', margin: '0 0 6px' }}>Select a tech volunteer:</p>
+                                          <DispatchForm bg="#E8F5F4" border="#BFE3DE">
+                                            <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#13665A', margin: '0 0 6px' }}>Select a tech volunteer:</p>
                                             <VolunteerPicker visitType="tech_help" selectedId={picked?.id} onSelect={vol => setSelectedVolunteer(prev => ({ ...prev, [vkey]: vol }))} memberCity={getMemberCity(panelData?.member.address)} />
                                             {picked && <VolunteerConfirmCard volunteer={picked} />}
-                                            <ActionBtn label={isLoading ? 'Assigning…' : 'Assign tech helper'} onClick={() => handleDispatch(b.id, 'volunteer_tech', { assigned_volunteer: picked?.full_name ?? '' }, picked?.id)} disabled={isLoading || !picked} color="white" bg="#059669" />
+                                            <ActionBtn label={isLoading ? 'Assigning…' : 'Assign tech helper'} onClick={() => handleDispatch(b.id, 'volunteer_tech', { assigned_volunteer: picked?.full_name ?? '' }, picked?.id)} disabled={isLoading || !picked} color="white" bg="#1A7A6A" />
                                           </DispatchForm>
                                         )
                                       })()}
@@ -1168,14 +1168,14 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                         const picked = selectedVolunteer[vkey] ?? null
                                         const st = dispatchFormData[b.id]?.scheduledTime ?? ''
                                         return (
-                                          <DispatchForm bg="#eff6ff" border="#bfdbfe">
-                                            <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#1e40af', display: 'block', marginBottom: '3px' }}>Visit date &amp; time *</label>
-                                            <input type="datetime-local" value={st} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], scheduledTime: e.target.value } }))} style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: `1.5px solid ${st && !isFutureDateTime(st) ? '#fca5a5' : '#bfdbfe'}`, borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }} />
+                                          <DispatchForm bg="#E9EEF6" border="#C9D6E8">
+                                            <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#122848', display: 'block', marginBottom: '3px' }}>Visit date &amp; time *</label>
+                                            <input type="datetime-local" value={st} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], scheduledTime: e.target.value } }))} style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: `1.5px solid ${st && !isFutureDateTime(st) ? '#fca5a5' : '#C9D6E8'}`, borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }} />
                                             {st && !isFutureDateTime(st) && <p style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#be123c', margin: '0 0 6px' }}>⚠ Must be a future date and time.</p>}
-                                            <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#1e40af', margin: '6px 0 6px' }}>Assign a tech volunteer:</p>
+                                            <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#122848', margin: '6px 0 6px' }}>Assign a tech volunteer:</p>
                                             <VolunteerPicker visitType="tech_help" selectedId={picked?.id} onSelect={vol => setSelectedVolunteer(prev => ({ ...prev, [vkey]: vol }))} memberCity={getMemberCity(panelData?.member.address)} />
                                             {picked && <VolunteerConfirmCard volunteer={picked} />}
-                                            <ActionBtn label={isLoading ? 'Scheduling…' : 'Schedule visit'} onClick={() => handleDispatch(b.id, 'inHome_visit', { assigned_volunteer: picked?.full_name ?? '', scheduled_time: st }, picked?.id)} disabled={isLoading || !picked || !isFutureDateTime(st)} color="white" bg="#1d4ed8" />
+                                            <ActionBtn label={isLoading ? 'Scheduling…' : 'Schedule visit'} onClick={() => handleDispatch(b.id, 'inHome_visit', { assigned_volunteer: picked?.full_name ?? '', scheduled_time: st }, picked?.id)} disabled={isLoading || !picked || !isFutureDateTime(st)} color="white" bg="#1B3A6B" />
                                           </DispatchForm>
                                         )
                                       })()}
@@ -1211,11 +1211,11 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                         const vkey = `${b.id}_volunteer_meals`
                                         const picked = selectedVolunteer[vkey] ?? null
                                         return (
-                                          <DispatchForm bg="#f0fdf4" border="#86efac">
-                                            <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#065f46', margin: '0 0 6px' }}>Select a meal volunteer:</p>
+                                          <DispatchForm bg="#E8F5F4" border="#BFE3DE">
+                                            <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#13665A', margin: '0 0 6px' }}>Select a meal volunteer:</p>
                                             <VolunteerPicker visitType="grocery_help" selectedId={picked?.id} onSelect={vol => setSelectedVolunteer(prev => ({ ...prev, [vkey]: vol }))} memberCity={getMemberCity(panelData?.member.address)} />
                                             {picked && <VolunteerConfirmCard volunteer={picked} />}
-                                            <ActionBtn label={isLoading ? 'Assigning…' : 'Assign volunteer'} onClick={() => handleDispatch(b.id, 'volunteer_meals', { assigned_volunteer: picked?.full_name ?? '' }, picked?.id)} disabled={isLoading || !picked} color="white" bg="#059669" />
+                                            <ActionBtn label={isLoading ? 'Assigning…' : 'Assign volunteer'} onClick={() => handleDispatch(b.id, 'volunteer_meals', { assigned_volunteer: picked?.full_name ?? '' }, picked?.id)} disabled={isLoading || !picked} color="white" bg="#1A7A6A" />
                                           </DispatchForm>
                                         )
                                       })()}
@@ -1238,11 +1238,11 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                         const vkey = `${b.id}_home_volunteer`
                                         const picked = selectedVolunteer[vkey] ?? null
                                         return (
-                                          <DispatchForm bg="#f0fdf4" border="#86efac">
-                                            <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#065f46', margin: '0 0 6px' }}>Select a home services volunteer:</p>
+                                          <DispatchForm bg="#E8F5F4" border="#BFE3DE">
+                                            <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#13665A', margin: '0 0 6px' }}>Select a home services volunteer:</p>
                                             <VolunteerPicker visitType="in_person_visit" selectedId={picked?.id} onSelect={vol => setSelectedVolunteer(prev => ({ ...prev, [vkey]: vol }))} memberCity={getMemberCity(panelData?.member.address)} />
                                             {picked && <VolunteerConfirmCard volunteer={picked} />}
-                                            <ActionBtn label={isLoading ? 'Assigning…' : 'Assign volunteer'} onClick={() => handleDispatch(b.id, 'home_volunteer', { assigned_volunteer: picked?.full_name ?? '' }, picked?.id)} disabled={isLoading || !picked} color="white" bg="#059669" />
+                                            <ActionBtn label={isLoading ? 'Assigning…' : 'Assign volunteer'} onClick={() => handleDispatch(b.id, 'home_volunteer', { assigned_volunteer: picked?.full_name ?? '' }, picked?.id)} disabled={isLoading || !picked} color="white" bg="#1A7A6A" />
                                           </DispatchForm>
                                         )
                                       })()}
@@ -1251,13 +1251,13 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                       {activeDispatch[b.id] === 'vetted_provider' && (() => {
                                         const st = dispatchFormData[b.id]?.scheduledTime ?? ''
                                         return (
-                                          <DispatchForm bg="#eff6ff" border="#bfdbfe">
-                                            <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#1e40af', margin: '0 0 6px' }}>Select a vetted provider:</p>
+                                          <DispatchForm bg="#E9EEF6" border="#C9D6E8">
+                                            <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#122848', margin: '0 0 6px' }}>Select a vetted provider:</p>
                                             <ServiceProviderPicker serviceType="home_service" selectedProviderName={dispatchFormData[b.id]?.providerName} onSelect={(name) => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], providerName: name } }))} memberCity={getMemberCity(panelData?.member.address)} />
-                                            <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#1e40af', display: 'block', marginTop: '6px', marginBottom: '3px' }}>Visit date &amp; time (optional — must be future if set)</label>
-                                            <input type="datetime-local" value={st} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], scheduledTime: e.target.value } }))} style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: `1.5px solid ${st && !isFutureDateTime(st) ? '#fca5a5' : '#bfdbfe'}`, borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }} />
+                                            <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#122848', display: 'block', marginTop: '6px', marginBottom: '3px' }}>Visit date &amp; time (optional — must be future if set)</label>
+                                            <input type="datetime-local" value={st} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], scheduledTime: e.target.value } }))} style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: `1.5px solid ${st && !isFutureDateTime(st) ? '#fca5a5' : '#C9D6E8'}`, borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }} />
                                             {st && !isFutureDateTime(st) && <p style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#be123c', margin: '0 0 6px' }}>⚠ Must be a future date and time (or leave blank).</p>}
-                                            <ActionBtn label={isLoading ? 'Assigning…' : 'Assign provider'} onClick={() => handleDispatch(b.id, 'vetted_provider', { assigned_provider: dispatchFormData[b.id]?.providerName ?? '', scheduled_time: st })} disabled={isLoading || !dispatchFormData[b.id]?.providerName?.trim() || (!!st && !isFutureDateTime(st))} color="white" bg="#1d4ed8" />
+                                            <ActionBtn label={isLoading ? 'Assigning…' : 'Assign provider'} onClick={() => handleDispatch(b.id, 'vetted_provider', { assigned_provider: dispatchFormData[b.id]?.providerName ?? '', scheduled_time: st })} disabled={isLoading || !dispatchFormData[b.id]?.providerName?.trim() || (!!st && !isFutureDateTime(st))} color="white" bg="#1B3A6B" />
                                           </DispatchForm>
                                         )
                                       })()}
@@ -1315,20 +1315,20 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                           {activeDispatch[b.id] === 'telehealth_appt' && (() => {
                                             const st = dispatchFormData[b.id]?.scheduledTime ?? ''
                                             return (
-                                              <DispatchForm bg="#eff6ff" border="#bfdbfe">
-                                                <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#1e40af', display: 'block', marginBottom: '3px' }}>Provider name *</label>
-                                                <input type="text" value={dispatchFormData[b.id]?.providerName ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], providerName: e.target.value } }))} placeholder="Doctor / provider name" style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #bfdbfe', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }} />
-                                                <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#1e40af', display: 'block', marginBottom: '3px' }}>Platform</label>
-                                                <select value={dispatchFormData[b.id]?.platform ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], platform: e.target.value } }))} style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #bfdbfe', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }}>
+                                              <DispatchForm bg="#E9EEF6" border="#C9D6E8">
+                                                <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#122848', display: 'block', marginBottom: '3px' }}>Provider name *</label>
+                                                <input type="text" value={dispatchFormData[b.id]?.providerName ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], providerName: e.target.value } }))} placeholder="Doctor / provider name" style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #C9D6E8', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }} />
+                                                <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#122848', display: 'block', marginBottom: '3px' }}>Platform</label>
+                                                <select value={dispatchFormData[b.id]?.platform ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], platform: e.target.value } }))} style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #C9D6E8', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }}>
                                                   <option value="">Select platform…</option>
                                                   <option>Teladoc (stub)</option>
                                                   <option>Amwell (stub)</option>
                                                   <option>Navigator will arrange</option>
                                                 </select>
-                                                <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#1e40af', display: 'block', marginBottom: '3px' }}>Appointment date &amp; time *</label>
-                                                <input type="datetime-local" value={st} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], scheduledTime: e.target.value } }))} style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: `1.5px solid ${st && !isFutureDateTime(st) ? '#fca5a5' : '#bfdbfe'}`, borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }} />
+                                                <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#122848', display: 'block', marginBottom: '3px' }}>Appointment date &amp; time *</label>
+                                                <input type="datetime-local" value={st} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], scheduledTime: e.target.value } }))} style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: `1.5px solid ${st && !isFutureDateTime(st) ? '#fca5a5' : '#C9D6E8'}`, borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }} />
                                                 {st && !isFutureDateTime(st) && <p style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#be123c', margin: '0 0 6px' }}>⚠ Must be a future date and time.</p>}
-                                                <ActionBtn label={isLoading ? 'Scheduling…' : 'Schedule appointment'} onClick={() => handleDispatch(b.id, 'telehealth_appt', { health_subtype: 'Telehealth Consultation', assigned_provider: dispatchFormData[b.id]?.providerName ?? '', platform: dispatchFormData[b.id]?.platform ?? '', scheduled_time: st })} disabled={isLoading || !dispatchFormData[b.id]?.providerName?.trim() || !isFutureDateTime(st)} color="white" bg="#1d4ed8" />
+                                                <ActionBtn label={isLoading ? 'Scheduling…' : 'Schedule appointment'} onClick={() => handleDispatch(b.id, 'telehealth_appt', { health_subtype: 'Telehealth Consultation', assigned_provider: dispatchFormData[b.id]?.providerName ?? '', platform: dispatchFormData[b.id]?.platform ?? '', scheduled_time: st })} disabled={isLoading || !dispatchFormData[b.id]?.providerName?.trim() || !isFutureDateTime(st)} color="white" bg="#1B3A6B" />
                                               </DispatchForm>
                                             )
                                           })()}
@@ -1375,13 +1375,13 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                             const vkey = `${b.id}_health_aide`
                                             const picked = selectedVolunteer[vkey] ?? null
                                             return (
-                                              <DispatchForm bg="#f0fdf4" border="#86efac">
-                                                <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#065f46', margin: '0 0 6px' }}>Assign from platform volunteers:</p>
+                                              <DispatchForm bg="#E8F5F4" border="#BFE3DE">
+                                                <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#13665A', margin: '0 0 6px' }}>Assign from platform volunteers:</p>
                                                 <VolunteerPicker visitType="in_person_visit" selectedId={picked?.id} onSelect={vol => setSelectedVolunteer(prev => ({ ...prev, [vkey]: vol }))} memberCity={getMemberCity(panelData?.member.address)} />
                                                 {picked && <VolunteerConfirmCard volunteer={picked} />}
                                                 <p style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#374151', margin: '6px 0 2px', fontStyle: 'italic' }}>Or enter an external aide&apos;s name:</p>
-                                                <input type="text" value={dispatchFormData[b.id]?.providerName ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], providerName: e.target.value } }))} placeholder="External aide name (optional)" style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #86efac', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '6px' }} />
-                                                <ActionBtn label={isLoading ? 'Assigning…' : 'Assign aide'} onClick={() => handleDispatch(b.id, 'health_aide', { health_subtype: 'Home Health Aide', assigned_volunteer: picked?.full_name ?? dispatchFormData[b.id]?.providerName ?? '' }, picked?.id)} disabled={isLoading || (!picked && !dispatchFormData[b.id]?.providerName?.trim())} color="white" bg="#059669" />
+                                                <input type="text" value={dispatchFormData[b.id]?.providerName ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], providerName: e.target.value } }))} placeholder="External aide name (optional)" style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #BFE3DE', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '6px' }} />
+                                                <ActionBtn label={isLoading ? 'Assigning…' : 'Assign aide'} onClick={() => handleDispatch(b.id, 'health_aide', { health_subtype: 'Home Health Aide', assigned_volunteer: picked?.full_name ?? dispatchFormData[b.id]?.providerName ?? '' }, picked?.id)} disabled={isLoading || (!picked && !dispatchFormData[b.id]?.providerName?.trim())} color="white" bg="#1A7A6A" />
                                               </DispatchForm>
                                             )
                                           })()}
@@ -1408,10 +1408,10 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                         <>
                                           <DispatchBtn icon="📋" label="Schedule service / assign provider" isActive={activeDispatch[b.id] === 'health_general'} onClick={() => setActiveDispatch(prev => ({ ...prev, [b.id]: prev[b.id] === 'health_general' ? null : 'health_general' }))} />
                                           {activeDispatch[b.id] === 'health_general' && (
-                                            <DispatchForm bg="#eff6ff" border="#bfdbfe">
-                                              <input type="text" value={dispatchFormData[b.id]?.providerName ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], providerName: e.target.value } }))} placeholder="Provider name" style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #bfdbfe', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }} />
-                                              <input type="datetime-local" value={dispatchFormData[b.id]?.scheduledTime ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], scheduledTime: e.target.value } }))} style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #bfdbfe', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '8px' }} />
-                                              <ActionBtn label={isLoading ? 'Saving…' : 'Confirm service'} onClick={() => handleDispatch(b.id, 'health_general', { health_subtype: dispatchFormData[b.id]?.healthSubtype ?? '', assigned_provider: dispatchFormData[b.id]?.providerName ?? '', scheduled_time: dispatchFormData[b.id]?.scheduledTime ?? '' })} disabled={isLoading || !dispatchFormData[b.id]?.providerName?.trim()} color="white" bg="#1d4ed8" />
+                                            <DispatchForm bg="#E9EEF6" border="#C9D6E8">
+                                              <input type="text" value={dispatchFormData[b.id]?.providerName ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], providerName: e.target.value } }))} placeholder="Provider name" style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #C9D6E8', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }} />
+                                              <input type="datetime-local" value={dispatchFormData[b.id]?.scheduledTime ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], scheduledTime: e.target.value } }))} style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #C9D6E8', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '8px' }} />
+                                              <ActionBtn label={isLoading ? 'Saving…' : 'Confirm service'} onClick={() => handleDispatch(b.id, 'health_general', { health_subtype: dispatchFormData[b.id]?.healthSubtype ?? '', assigned_provider: dispatchFormData[b.id]?.providerName ?? '', scheduled_time: dispatchFormData[b.id]?.scheduledTime ?? '' })} disabled={isLoading || !dispatchFormData[b.id]?.providerName?.trim()} color="white" bg="#1B3A6B" />
                                             </DispatchForm>
                                           )}
                                         </>
@@ -1460,11 +1460,11 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                         <>
                                           <DispatchBtn icon="📋" label="Request SHIP counselor (free Medicare help)" isActive={activeDispatch[b.id] === 'ship'} onClick={() => setActiveDispatch(prev => ({ ...prev, [b.id]: prev[b.id] === 'ship' ? null : 'ship' }))} />
                                           {activeDispatch[b.id] === 'ship' && (
-                                            <DispatchForm bg="#eff6ff" border="#bfdbfe">
-                                              <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: '#1e40af', margin: '0 0 6px', lineHeight: 1.4 }}>
+                                            <DispatchForm bg="#E9EEF6" border="#C9D6E8">
+                                              <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: '#122848', margin: '0 0 6px', lineHeight: 1.4 }}>
                                                 SHIP (State Health Insurance Assistance Program) provides free, unbiased Medicare counseling.
                                               </p>
-                                              <ActionBtn label={isLoading ? 'Connecting…' : 'Connect to SHIP counselor (stub)'} onClick={() => { console.log(`[STUB][SHIP] Would connect member ${b.member_id} to local SHIP counselor`); handleDispatch(b.id, 'ship', { legal_subtype: 'SHIP Counselor', arrangement: 'SHIP Medicare counselor referral — navigator will arrange introduction' }) }} disabled={isLoading} color="white" bg="#1d4ed8" />
+                                              <ActionBtn label={isLoading ? 'Connecting…' : 'Connect to SHIP counselor (stub)'} onClick={() => { console.log(`[STUB][SHIP] Would connect member ${b.member_id} to local SHIP counselor`); handleDispatch(b.id, 'ship', { legal_subtype: 'SHIP Counselor', arrangement: 'SHIP Medicare counselor referral — navigator will arrange introduction' }) }} disabled={isLoading} color="white" bg="#1B3A6B" />
                                             </DispatchForm>
                                           )}
                                         </>
@@ -1473,11 +1473,11 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                       {/* Add to benefits finder */}
                                       <DispatchBtn icon="🔍" label="Flag for benefits finder review" isActive={activeDispatch[b.id] === 'benefits_flag'} onClick={() => setActiveDispatch(prev => ({ ...prev, [b.id]: prev[b.id] === 'benefits_flag' ? null : 'benefits_flag' }))} />
                                       {activeDispatch[b.id] === 'benefits_flag' && (
-                                        <DispatchForm bg="#f0fdf4" border="#86efac">
-                                          <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: '#065f46', margin: '0 0 6px', lineHeight: 1.4 }}>
+                                        <DispatchForm bg="#E8F5F4" border="#BFE3DE">
+                                          <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: '#13665A', margin: '0 0 6px', lineHeight: 1.4 }}>
                                             Flag this member for a full benefits review session — navigator will run through all eligible programs.
                                           </p>
-                                          <ActionBtn label={isLoading ? 'Flagging…' : 'Flag for benefits review'} onClick={() => handleDispatch(b.id, 'benefits_flag', { legal_subtype: 'Benefits Review', arrangement: 'Member flagged for comprehensive benefits finder review' })} disabled={isLoading} color="white" bg="#059669" />
+                                          <ActionBtn label={isLoading ? 'Flagging…' : 'Flag for benefits review'} onClick={() => handleDispatch(b.id, 'benefits_flag', { legal_subtype: 'Benefits Review', arrangement: 'Member flagged for comprehensive benefits finder review' })} disabled={isLoading} color="white" bg="#1A7A6A" />
                                         </DispatchForm>
                                       )}
 
@@ -1525,14 +1525,14 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                         const picked = selectedVolunteer[vkey] ?? null
                                         const st = dispatchFormData[b.id]?.scheduledTime ?? ''
                                         return (
-                                          <DispatchForm bg="#f0fdf4" border="#86efac">
-                                            <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#065f46', margin: '0 0 6px' }}>Select a phone companion volunteer:</p>
+                                          <DispatchForm bg="#E8F5F4" border="#BFE3DE">
+                                            <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#13665A', margin: '0 0 6px' }}>Select a phone companion volunteer:</p>
                                             <VolunteerPicker visitType="phone_call" selectedId={picked?.id} onSelect={vol => setSelectedVolunteer(prev => ({ ...prev, [vkey]: vol }))} memberCity={getMemberCity(panelData?.member.address)} />
                                             {picked && <VolunteerConfirmCard volunteer={picked} />}
-                                            <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#065f46', display: 'block', marginTop: '6px', marginBottom: '3px' }}>Scheduled call date &amp; time *</label>
-                                            <input type="datetime-local" value={st} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], scheduledTime: e.target.value } }))} style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: `1.5px solid ${st && !isFutureDateTime(st) ? '#fca5a5' : '#86efac'}`, borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }} />
+                                            <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#13665A', display: 'block', marginTop: '6px', marginBottom: '3px' }}>Scheduled call date &amp; time *</label>
+                                            <input type="datetime-local" value={st} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], scheduledTime: e.target.value } }))} style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: `1.5px solid ${st && !isFutureDateTime(st) ? '#fca5a5' : '#BFE3DE'}`, borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }} />
                                             {st && !isFutureDateTime(st) && <p style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#be123c', margin: '0 0 6px' }}>⚠ Must be a future date and time.</p>}
-                                            <ActionBtn label={isLoading ? 'Scheduling…' : 'Schedule call'} onClick={() => handleDispatch(b.id, 'phone_companion', { assigned_volunteer: picked?.full_name ?? '', scheduled_time: st }, picked?.id)} disabled={isLoading || !picked || !isFutureDateTime(st)} color="white" bg="#059669" />
+                                            <ActionBtn label={isLoading ? 'Scheduling…' : 'Schedule call'} onClick={() => handleDispatch(b.id, 'phone_companion', { assigned_volunteer: picked?.full_name ?? '', scheduled_time: st }, picked?.id)} disabled={isLoading || !picked || !isFutureDateTime(st)} color="white" bg="#1A7A6A" />
                                           </DispatchForm>
                                         )
                                       })()}
@@ -1544,13 +1544,13 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                                       <DispatchBtn icon="✈️" label="Refer to vetted travel agent" isActive={activeDispatch[b.id] === 'travel_agent_referral'} onClick={() => setActiveDispatch(prev => ({ ...prev, [b.id]: prev[b.id] === 'travel_agent_referral' ? null : 'travel_agent_referral' }))} />
                                       {activeDispatch[b.id] === 'travel_agent_referral' && (
-                                        <DispatchForm bg="#e0f2fe" border="#7dd3fc">
+                                        <DispatchForm bg="#E9EEF6" border="#7dd3fc">
                                           <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#075985', margin: '0 0 6px' }}>Record travel agent referral details:</p>
                                           <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#075985', display: 'block', marginBottom: '3px' }}>Travel agent name</label>
                                           <input type="text" value={dispatchFormData[b.id]?.arrangement ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], arrangement: e.target.value } }))} placeholder="Agent name or agency…" style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #7dd3fc', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '8px' }} />
                                           <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#075985', display: 'block', marginBottom: '3px' }}>Contact phone / email</label>
                                           <input type="text" value={dispatchFormData[b.id]?.providerPhone ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], providerPhone: e.target.value } }))} placeholder="e.g. (415) 555-0100" style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #7dd3fc', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '8px' }} />
-                                          <ActionBtn label={isLoading ? 'Recording…' : 'Record travel agent referral'} onClick={() => handleDispatch(b.id, 'travel_agent_referral', { assigned_provider: dispatchFormData[b.id]?.arrangement ?? '', provider_contact: dispatchFormData[b.id]?.providerPhone ?? '', dispatch_type: 'travel_agent_referral' })} disabled={isLoading || !dispatchFormData[b.id]?.arrangement?.trim()} color="white" bg="#0369a1" />
+                                          <ActionBtn label={isLoading ? 'Recording…' : 'Record travel agent referral'} onClick={() => handleDispatch(b.id, 'travel_agent_referral', { assigned_provider: dispatchFormData[b.id]?.arrangement ?? '', provider_contact: dispatchFormData[b.id]?.providerPhone ?? '', dispatch_type: 'travel_agent_referral' })} disabled={isLoading || !dispatchFormData[b.id]?.arrangement?.trim()} color="white" bg="#1B3A6B" />
                                         </DispatchForm>
                                       )}
                                       {((b.booking_details as Record<string, string>)?.subtype === 'travel_companion') && (
@@ -1560,11 +1560,11 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                             const vkey = `${b.id}_volunteer_travel_companion`
                                             const picked = selectedVolunteer[vkey] ?? null
                                             return (
-                                              <DispatchForm bg="#f0fdf4" border="#86efac">
-                                                <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#065f46', margin: '0 0 6px' }}>Select a volunteer willing to travel:</p>
+                                              <DispatchForm bg="#E8F5F4" border="#BFE3DE">
+                                                <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#13665A', margin: '0 0 6px' }}>Select a volunteer willing to travel:</p>
                                                 <VolunteerPicker visitType="travel_companion" selectedId={picked?.id} onSelect={vol => setSelectedVolunteer(prev => ({ ...prev, [vkey]: vol }))} memberCity={getMemberCity(panelData?.member.address)} />
                                                 {picked && <VolunteerConfirmCard volunteer={picked} />}
-                                                <ActionBtn label={isLoading ? 'Assigning…' : 'Assign travel companion'} onClick={() => handleDispatch(b.id, 'volunteer_travel_companion', { assigned_volunteer: picked?.full_name ?? '', dispatch_type: 'volunteer_travel_companion' }, picked?.id)} disabled={isLoading || !picked} color="white" bg="#059669" />
+                                                <ActionBtn label={isLoading ? 'Assigning…' : 'Assign travel companion'} onClick={() => handleDispatch(b.id, 'volunteer_travel_companion', { assigned_volunteer: picked?.full_name ?? '', dispatch_type: 'volunteer_travel_companion' }, picked?.id)} disabled={isLoading || !picked} color="white" bg="#1A7A6A" />
                                               </DispatchForm>
                                             )
                                           })()}
@@ -1591,12 +1591,12 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                                         {/* Pre-fill banners (emergency roadside only) */}
                                         {!isCarRepair && bd?.aaa_membership_info && (
-                                          <div style={{ fontFamily: 'var(--font-body)', fontSize: '12px', backgroundColor: '#f0fdf4', border: '1px solid #86efac', borderRadius: 'var(--radius-sm)', padding: '8px 10px', color: '#065f46', marginBottom: '4px' }}>
+                                          <div style={{ fontFamily: 'var(--font-body)', fontSize: '12px', backgroundColor: '#E8F5F4', border: '1px solid #BFE3DE', borderRadius: 'var(--radius-sm)', padding: '8px 10px', color: '#13665A', marginBottom: '4px' }}>
                                             🛣️ <strong>AAA on file:</strong> {bd.aaa_membership_info}
                                           </div>
                                         )}
                                         {!isCarRepair && bd?.insurance_roadside_info && (
-                                          <div style={{ fontFamily: 'var(--font-body)', fontSize: '12px', backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: 'var(--radius-sm)', padding: '8px 10px', color: '#1e40af', marginBottom: '4px' }}>
+                                          <div style={{ fontFamily: 'var(--font-body)', fontSize: '12px', backgroundColor: '#E9EEF6', border: '1px solid #C9D6E8', borderRadius: 'var(--radius-sm)', padding: '8px 10px', color: '#122848', marginBottom: '4px' }}>
                                             🚗 <strong>Car insurance roadside:</strong> {bd.insurance_roadside_info}
                                           </div>
                                         )}
@@ -1709,8 +1709,8 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                         const today = new Date(); today.setUTCHours(0, 0, 0, 0)
                         const exp = new Date(t.expiration_or_appointment_date); exp.setUTCHours(0, 0, 0, 0)
                         const days = Math.round((exp.getTime() - today.getTime()) / (1000 * 60 * 60 * 24))
-                        const color = days <= 7 ? '#dc2626' : days <= 30 ? '#d97706' : '#059669'
-                        const bg = days <= 7 ? '#fef2f2' : days <= 30 ? '#fffbeb' : '#f0fdf4'
+                        const color = days <= 7 ? '#dc2626' : days <= 30 ? '#d97706' : '#1A7A6A'
+                        const bg = days <= 7 ? '#fef2f2' : days <= 30 ? '#fffbeb' : '#E8F5F4'
                         const defaults = (ITEM_TYPE_DEFAULTS as any)[t.item_type]
                         const emoji = defaults?.emoji ?? '📅'
                         const countdownText = days < 0 ? `${Math.abs(days)}d overdue` : days === 0 ? 'Today' : `in ${days}d`
@@ -1775,8 +1775,8 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                       Fall events
                     </p>
                     {(panelData.fallEvents ?? []).map((f: any) => (
-                      <div key={f.id} style={{ backgroundColor: f.resolved ? '#f0fdf4' : '#fef2f2', border: `1px solid ${f.resolved ? '#bbf7d0' : '#fecaca'}`, borderRadius: 'var(--radius-md)', padding: '8px 12px' }}>
-                        <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, color: f.resolved ? '#166534' : '#b91c1c', margin: 0 }}>
+                      <div key={f.id} style={{ backgroundColor: f.resolved ? '#E8F5F4' : '#fef2f2', border: `1px solid ${f.resolved ? '#BFE3DE' : '#fecaca'}`, borderRadius: 'var(--radius-md)', padding: '8px 12px' }}>
+                        <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, color: f.resolved ? '#13665A' : '#b91c1c', margin: 0 }}>
                           {f.resolved ? '✓ Resolved' : '⚠ Open'} · {f.source.replace(/_/g, ' ')} · {formatDate(f.detected_at)}
                         </p>
                         {f.resolution_note && (
@@ -1959,8 +1959,8 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                       const bandColor = (b: string): { bg: string; fg: string; bd: string } => {
                         if (b === 'high' || b === 'urgent') return { bg: '#fef2f2', fg: '#b91c1c', bd: '#fecaca' }
                         if (b === 'moderate' || b === 'elevated' || b === 'concern') return { bg: '#fffbeb', fg: '#b45309', bd: '#fde68a' }
-                        if (b === 'monitoring') return { bg: '#eff6ff', fg: '#1d4ed8', bd: '#bfdbfe' }
-                        return { bg: '#f0fdf4', fg: '#166534', bd: '#bbf7d0' }
+                        if (b === 'monitoring') return { bg: '#E9EEF6', fg: '#1B3A6B', bd: '#C9D6E8' }
+                        return { bg: '#E8F5F4', fg: '#13665A', bd: '#BFE3DE' }
                       }
                       const Row = ({ label, band, detail }: { label: string; band: string; detail: string }) => {
                         const c = bandColor(band)
@@ -2209,11 +2209,11 @@ function ServiceProviderPicker({
         const isSelected = selectedProviderName === displayName
         const isNearMember = memberCity ? (p.city ?? '').toLowerCase().trim() === memberCity.toLowerCase().trim() : false
         return (
-          <button key={p.id} type="button" onClick={() => onSelect(displayName)} style={{ textAlign: 'left', background: isSelected ? '#dbeafe' : isNearMember ? '#f0fdf4' : 'white', border: isSelected ? '2px solid #3b82f6' : isNearMember ? '1px solid #86efac' : '1px solid #d1d5db', borderRadius: 'var(--radius-sm)', padding: '6px 10px', cursor: 'pointer', transition: 'border 0.1s, background 0.1s' }}>
+          <button key={p.id} type="button" onClick={() => onSelect(displayName)} style={{ textAlign: 'left', background: isSelected ? '#E9EEF6' : isNearMember ? '#E8F5F4' : 'white', border: isSelected ? '2px solid #1B3A6B' : isNearMember ? '1px solid #BFE3DE' : '1px solid #d1d5db', borderRadius: 'var(--radius-sm)', padding: '6px 10px', cursor: 'pointer', transition: 'border 0.1s, background 0.1s' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px' }}>
               <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: 'var(--color-navy)' }}>{displayName}</span>
               <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flexShrink: 0 }}>
-                {isNearMember && <span style={{ fontFamily: 'var(--font-body)', fontSize: '10px', fontWeight: 700, color: '#059669', backgroundColor: '#dcfce7', borderRadius: '4px', padding: '1px 4px' }}>📍 Near</span>}
+                {isNearMember && <span style={{ fontFamily: 'var(--font-body)', fontSize: '10px', fontWeight: 700, color: '#1A7A6A', backgroundColor: '#E8F5F4', borderRadius: '4px', padding: '1px 4px' }}>📍 Near</span>}
                 {p.rating_average != null && <span style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#ca8a04' }}>⭐ {Number(p.rating_average).toFixed(1)}</span>}
               </div>
             </div>
@@ -2295,13 +2295,13 @@ function ReassignPanel({
       {/* Provider picker for home_service */}
       {serviceType === 'home_service' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <button type="button" onClick={() => setInnerDispatch(p => p === 'provider_pick' ? null : 'provider_pick')} style={{ width: '100%', textAlign: 'left', fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: innerDispatch === 'provider_pick' ? '#1d4ed8' : '#374151', background: innerDispatch === 'provider_pick' ? '#eff6ff' : 'white', border: innerDispatch === 'provider_pick' ? '1.5px solid #bfdbfe' : '1.5px solid #e5e7eb', borderRadius: 'var(--radius-sm)', padding: '6px 10px', cursor: 'pointer' }}>
+          <button type="button" onClick={() => setInnerDispatch(p => p === 'provider_pick' ? null : 'provider_pick')} style={{ width: '100%', textAlign: 'left', fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: innerDispatch === 'provider_pick' ? '#1B3A6B' : '#374151', background: innerDispatch === 'provider_pick' ? '#E9EEF6' : 'white', border: innerDispatch === 'provider_pick' ? '1.5px solid #C9D6E8' : '1.5px solid #e5e7eb', borderRadius: 'var(--radius-sm)', padding: '6px 10px', cursor: 'pointer' }}>
             🏠 Select vetted home service provider{innerDispatch === 'provider_pick' ? ' ▲' : ' ▼'}
           </button>
           {innerDispatch === 'provider_pick' && (
             <div style={{ backgroundColor: 'white', border: '1px solid #e5e7eb', borderRadius: 'var(--radius-sm)', padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
               <ServiceProviderPicker serviceType="home_service" selectedProviderName={dispatchFormData[bookingId]?.providerName} onSelect={(name) => setDispatchFormData(prev => ({ ...prev, [bookingId]: { ...prev[bookingId], providerName: name } }))} memberCity={memberCity} />
-              <button type="button" onClick={() => onReassign('vetted_provider', { assigned_provider: dispatchFormData[bookingId]?.providerName ?? '' })} disabled={isLoading || !dispatchFormData[bookingId]?.providerName?.trim()} style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: 'white', backgroundColor: isLoading || !dispatchFormData[bookingId]?.providerName?.trim() ? '#9ca3af' : '#1d4ed8', border: 'none', borderRadius: 'var(--radius-sm)', padding: '6px 12px', cursor: 'pointer' }}>
+              <button type="button" onClick={() => onReassign('vetted_provider', { assigned_provider: dispatchFormData[bookingId]?.providerName ?? '' })} disabled={isLoading || !dispatchFormData[bookingId]?.providerName?.trim()} style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: 'white', backgroundColor: isLoading || !dispatchFormData[bookingId]?.providerName?.trim() ? '#9ca3af' : '#1B3A6B', border: 'none', borderRadius: 'var(--radius-sm)', padding: '6px 12px', cursor: 'pointer' }}>
                 {isLoading ? 'Reassigning…' : 'Confirm reassignment'}
               </button>
             </div>
@@ -2365,17 +2365,17 @@ function ReassignPanel({
         const picked = selectedVolunteer[vkey] ?? null
         return (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <button type="button" onClick={() => setInnerDispatch(p => p === 'telehealth_reassign' ? null : 'telehealth_reassign')} style={{ width: '100%', textAlign: 'left', fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: innerDispatch === 'telehealth_reassign' ? '#1e40af' : '#374151', background: innerDispatch === 'telehealth_reassign' ? '#eff6ff' : 'white', border: innerDispatch === 'telehealth_reassign' ? '1.5px solid #bfdbfe' : '1.5px solid #e5e7eb', borderRadius: 'var(--radius-sm)', padding: '6px 10px', cursor: 'pointer' }}>
+            <button type="button" onClick={() => setInnerDispatch(p => p === 'telehealth_reassign' ? null : 'telehealth_reassign')} style={{ width: '100%', textAlign: 'left', fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: innerDispatch === 'telehealth_reassign' ? '#122848' : '#374151', background: innerDispatch === 'telehealth_reassign' ? '#E9EEF6' : 'white', border: innerDispatch === 'telehealth_reassign' ? '1.5px solid #C9D6E8' : '1.5px solid #e5e7eb', borderRadius: 'var(--radius-sm)', padding: '6px 10px', cursor: 'pointer' }}>
               🩺 Assign different provider{innerDispatch === 'telehealth_reassign' ? ' ▲' : ' ▼'}
             </button>
             {innerDispatch === 'telehealth_reassign' && (
               <div style={{ backgroundColor: 'white', border: '1px solid #e5e7eb', borderRadius: 'var(--radius-sm)', padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#1e40af', margin: '0 0 4px' }}>Select from platform volunteers (health aide):</p>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#122848', margin: '0 0 4px' }}>Select from platform volunteers (health aide):</p>
                 <VolunteerPicker visitType="in_person_visit" selectedId={picked?.id} onSelect={vol => setSelectedVolunteer(prev => ({ ...prev, [vkey]: vol }))} memberCity={memberCity} />
                 {picked && <VolunteerConfirmCard volunteer={picked} />}
                 <p style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#374151', margin: '4px 0 2px', fontStyle: 'italic' }}>Or enter external provider name:</p>
                 <input type="text" value={!picked ? (dispatchFormData[bookingId]?.providerName ?? '') : ''} onChange={e => { setDispatchFormData(prev => ({ ...prev, [bookingId]: { ...prev[bookingId], providerName: e.target.value } })); setSelectedVolunteer(prev => ({ ...prev, [vkey]: null })) }} placeholder="Doctor / telehealth provider name" style={{ fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #e5e7eb', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box' }} />
-                <button type="button" onClick={() => onReassign('telehealth_appt', { assigned_provider: picked?.full_name ?? dispatchFormData[bookingId]?.providerName ?? '' }, picked?.id)} disabled={isLoading || (!picked && !dispatchFormData[bookingId]?.providerName?.trim())} style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: 'white', backgroundColor: isLoading || (!picked && !dispatchFormData[bookingId]?.providerName?.trim()) ? '#9ca3af' : '#1d4ed8', border: 'none', borderRadius: 'var(--radius-sm)', padding: '6px 12px', cursor: 'pointer', marginTop: '2px' }}>
+                <button type="button" onClick={() => onReassign('telehealth_appt', { assigned_provider: picked?.full_name ?? dispatchFormData[bookingId]?.providerName ?? '' }, picked?.id)} disabled={isLoading || (!picked && !dispatchFormData[bookingId]?.providerName?.trim())} style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: 'white', backgroundColor: isLoading || (!picked && !dispatchFormData[bookingId]?.providerName?.trim()) ? '#9ca3af' : '#1B3A6B', border: 'none', borderRadius: 'var(--radius-sm)', padding: '6px 12px', cursor: 'pointer', marginTop: '2px' }}>
                   {isLoading ? 'Reassigning…' : 'Confirm reassignment'}
                 </button>
               </div>
@@ -2520,8 +2520,8 @@ function VolunteerPicker({
             style={{
               width: '100%',
               textAlign: 'left',
-              background: isSelected ? '#e6f7f3' : isNearMember ? '#f0fdf4' : 'white',
-              border: isSelected ? '2px solid var(--color-teal)' : isNearMember ? '1px solid #86efac' : '1px solid #d1d5db',
+              background: isSelected ? '#e6f7f3' : isNearMember ? '#E8F5F4' : 'white',
+              border: isSelected ? '2px solid var(--color-teal)' : isNearMember ? '1px solid #BFE3DE' : '1px solid #d1d5db',
               borderRadius: 'var(--radius-sm)',
               padding: '7px 10px',
               cursor: 'pointer',
@@ -2533,7 +2533,7 @@ function VolunteerPicker({
                 {vol.full_name}
               </span>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
-                {isNearMember && <span style={{ fontFamily: 'var(--font-body)', fontSize: '10px', fontWeight: 700, color: '#059669', backgroundColor: '#dcfce7', borderRadius: '4px', padding: '1px 5px' }}>📍 Near member</span>}
+                {isNearMember && <span style={{ fontFamily: 'var(--font-body)', fontSize: '10px', fontWeight: 700, color: '#1A7A6A', backgroundColor: '#E8F5F4', borderRadius: '4px', padding: '1px 5px' }}>📍 Near member</span>}
                 {vol.rating_average != null && (
                   <span style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#ca8a04' }}>
                     ⭐ {Number(vol.rating_average).toFixed(1)}
@@ -2558,8 +2558,8 @@ function VolunteerConfirmCard({ volunteer }: { volunteer: Volunteer }) {
   const availability = (volunteer.availability_days as string[] | null)?.join(', ') || '—'
   return (
     <div style={{
-      backgroundColor: '#f0fdf4',
-      border: '1px solid #86efac',
+      backgroundColor: '#E8F5F4',
+      border: '1px solid #BFE3DE',
       borderRadius: 'var(--radius-sm)',
       padding: '8px 10px',
       marginBottom: '6px',
@@ -2567,21 +2567,21 @@ function VolunteerConfirmCard({ volunteer }: { volunteer: Volunteer }) {
       flexDirection: 'column',
       gap: '2px',
     }}>
-      <div style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 700, color: '#065f46' }}>
+      <div style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 700, color: '#13665A' }}>
         ✓ Selected: {volunteer.full_name}
       </div>
       {volunteer.phone && (
-        <div style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#065f46' }}>
-          📞 <a href={`tel:${volunteer.phone}`} style={{ color: '#065f46' }}>{volunteer.phone}</a>
+        <div style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#13665A' }}>
+          📞 <a href={`tel:${volunteer.phone}`} style={{ color: '#13665A' }}>{volunteer.phone}</a>
         </div>
       )}
-      <div style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#065f46' }}>
+      <div style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#13665A' }}>
         🌐 {langs}
       </div>
-      <div style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#065f46' }}>
+      <div style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#13665A' }}>
         📋 {serviceTypes}
       </div>
-      <div style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#065f46' }}>
+      <div style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#13665A' }}>
         🗓 Available: {availability} · {(volunteer.hours_per_week as string | null) ?? '—'} hrs/wk
       </div>
     </div>

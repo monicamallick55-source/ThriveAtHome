@@ -21,10 +21,10 @@ interface Referral {
 
 const STATUS_COLORS: Record<string, string> = {
   draft: 'bg-gray-100 text-gray-600',
-  active: 'bg-teal-100 text-teal-700',
+  active: 'bg-[#E8F5F4] text-[#13665A]',
   'on-hold': 'bg-yellow-100 text-yellow-700',
   revoked: 'bg-red-100 text-red-600',
-  completed: 'bg-blue-100 text-blue-700',
+  completed: 'bg-[#E9EEF6] text-[#122848]',
   'entered-in-error': 'bg-red-100 text-red-600',
   unknown: 'bg-gray-100 text-gray-500',
 }
@@ -143,7 +143,7 @@ export default function FHIRReferralsPage() {
         </div>
         <button
           onClick={() => setShowCreate(true)}
-          className="bg-teal-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-teal-700 transition-colors"
+          className="bg-[#1A7A6A] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#13665A] transition-colors"
         >
           + New Referral
         </button>
@@ -154,7 +154,7 @@ export default function FHIRReferralsPage() {
         <select
           value={statusFilter}
           onChange={e => setStatusFilter(e.target.value)}
-          className="border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-teal-400"
+          className="border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]"
         >
           <option value="">All Statuses</option>
           {STATUS_OPTIONS.map(s => (
@@ -202,7 +202,7 @@ export default function FHIRReferralsPage() {
           {referrals.map(r => (
             <div
               key={r.id}
-              className="bg-white border border-gray-200 rounded-xl p-4 hover:border-teal-300 transition-colors cursor-pointer"
+              className="bg-white border border-gray-200 rounded-xl p-4 hover:border-[#2A9D8F] transition-colors cursor-pointer"
               onClick={() => setShowDetail(r)}
             >
               <div className="flex items-start justify-between gap-3">
@@ -232,7 +232,7 @@ export default function FHIRReferralsPage() {
                   </div>
                   <button
                     onClick={e => { e.stopPropagation(); exportFHIR(r.id) }}
-                    className="text-xs text-teal-600 hover:underline mt-1 block"
+                    className="text-xs text-[#1A7A6A] hover:underline mt-1 block"
                   >
                     FHIR R4 ↗
                   </button>
@@ -260,7 +260,7 @@ export default function FHIRReferralsPage() {
                   onChange={e => setForm(f => ({ ...f, service_type: e.target.value }))}
                   required
                   placeholder="e.g. Home Health Aide"
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]"
                 />
                 <datalist id="service-list">
                   {COMMON_SERVICES.map(s => <option key={s} value={s} />)}
@@ -273,7 +273,7 @@ export default function FHIRReferralsPage() {
                   <select
                     value={form.status}
                     onChange={e => setForm(f => ({ ...f, status: e.target.value }))}
-                    className="w-full border border-gray-300 rounded-lg px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                    className="w-full border border-gray-300 rounded-lg px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]"
                   >
                     {STATUS_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
                   </select>
@@ -283,7 +283,7 @@ export default function FHIRReferralsPage() {
                   <select
                     value={form.priority}
                     onChange={e => setForm(f => ({ ...f, priority: e.target.value }))}
-                    className="w-full border border-gray-300 rounded-lg px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                    className="w-full border border-gray-300 rounded-lg px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]"
                   >
                     {PRIORITY_OPTIONS.map(p => <option key={p} value={p}>{p}</option>)}
                   </select>
@@ -293,7 +293,7 @@ export default function FHIRReferralsPage() {
                   <select
                     value={form.intent}
                     onChange={e => setForm(f => ({ ...f, intent: e.target.value }))}
-                    className="w-full border border-gray-300 rounded-lg px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                    className="w-full border border-gray-300 rounded-lg px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]"
                   >
                     {INTENT_OPTIONS.map(i => <option key={i} value={i}>{i}</option>)}
                   </select>
@@ -307,7 +307,7 @@ export default function FHIRReferralsPage() {
                     value={form.requester_name}
                     onChange={e => setForm(f => ({ ...f, requester_name: e.target.value }))}
                     placeholder="Dr. Smith"
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]"
                   />
                 </div>
                 <div>
@@ -316,7 +316,7 @@ export default function FHIRReferralsPage() {
                     value={form.performer_name}
                     onChange={e => setForm(f => ({ ...f, performer_name: e.target.value }))}
                     placeholder="City Home Health"
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]"
                   />
                 </div>
               </div>
@@ -327,7 +327,7 @@ export default function FHIRReferralsPage() {
                   value={form.reason_text}
                   onChange={e => setForm(f => ({ ...f, reason_text: e.target.value }))}
                   placeholder="Post-hip replacement, needs ADL support"
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]"
                 />
               </div>
 
@@ -338,7 +338,7 @@ export default function FHIRReferralsPage() {
                   onChange={e => setForm(f => ({ ...f, patient_instruction: e.target.value }))}
                   rows={2}
                   placeholder="What the member needs to do or know"
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 resize-none"
+                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A9D8F] resize-none"
                 />
               </div>
 
@@ -349,7 +349,7 @@ export default function FHIRReferralsPage() {
                     type="datetime-local"
                     value={form.occurrence_datetime}
                     onChange={e => setForm(f => ({ ...f, occurrence_datetime: e.target.value }))}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]"
                   />
                 </div>
                 <div>
@@ -358,7 +358,7 @@ export default function FHIRReferralsPage() {
                     value={form.location_name}
                     onChange={e => setForm(f => ({ ...f, location_name: e.target.value }))}
                     placeholder="Member's home / clinic name"
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]"
                   />
                 </div>
               </div>
@@ -369,7 +369,7 @@ export default function FHIRReferralsPage() {
                   value={form.snomed_code}
                   onChange={e => setForm(f => ({ ...f, snomed_code: e.target.value }))}
                   placeholder="e.g. 3457005"
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400"
+                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A9D8F]"
                 />
               </div>
 
@@ -380,7 +380,7 @@ export default function FHIRReferralsPage() {
                   onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
                   rows={2}
                   placeholder="Coordinator notes"
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 resize-none"
+                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2A9D8F] resize-none"
                 />
               </div>
 
@@ -395,7 +395,7 @@ export default function FHIRReferralsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex-1 bg-teal-600 text-white rounded-lg py-2 text-sm font-medium hover:bg-teal-700 transition-colors disabled:opacity-50"
+                  className="flex-1 bg-[#1A7A6A] text-white rounded-lg py-2 text-sm font-medium hover:bg-[#13665A] transition-colors disabled:opacity-50"
                 >
                   {submitting ? 'Creating…' : 'Create Referral'}
                 </button>
@@ -432,7 +432,7 @@ export default function FHIRReferralsPage() {
               </div>
               <button
                 onClick={() => exportFHIR(showDetail.id)}
-                className="w-full border border-teal-300 text-teal-700 rounded-lg py-2 text-sm font-medium hover:bg-teal-50 transition-colors mt-3"
+                className="w-full border border-[#2A9D8F] text-[#13665A] rounded-lg py-2 text-sm font-medium hover:bg-[#E8F5F4] transition-colors mt-3"
               >
                 Export as FHIR R4 ServiceRequest JSON
               </button>

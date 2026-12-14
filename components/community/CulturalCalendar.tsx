@@ -138,8 +138,8 @@ export default function CulturalCalendar({ memberId, canWrite = false }: Props) 
         {([['calendar', '🗓 Festival Calendar'], ['potlucks', '🍲 Community Potlucks'], ['stories', '📖 Our Stories']] as const).map(([key, label]) => (
           <button key={key} onClick={() => setTab(key)}
             style={{ padding: '8px 16px', borderRadius: '20px', border: '1px solid', cursor: 'pointer', fontSize: '13px', fontWeight: 600,
-              borderColor: tab === key ? '#1e3a5f' : '#e5e7eb',
-              background: tab === key ? '#1e3a5f' : '#fff',
+              borderColor: tab === key ? '#1B3A6B' : '#e5e7eb',
+              background: tab === key ? '#1B3A6B' : '#fff',
               color: tab === key ? '#fff' : '#374151' }}>
             {label}
           </button>
@@ -156,19 +156,19 @@ export default function CulturalCalendar({ memberId, canWrite = false }: Props) 
                 const isCurrent = m === currentMonth
                 return (
                   <div key={m} style={{ marginBottom: '20px' }}>
-                    <div style={{ fontSize: '14px', fontWeight: 700, color: isCurrent ? '#1e3a5f' : '#6b7280', marginBottom: '8px', borderBottom: isCurrent ? '2px solid #1e3a5f' : '1px solid #e5e7eb', paddingBottom: '4px' }}>
+                    <div style={{ fontSize: '14px', fontWeight: 700, color: isCurrent ? '#1B3A6B' : '#6b7280', marginBottom: '8px', borderBottom: isCurrent ? '2px solid #1B3A6B' : '1px solid #e5e7eb', paddingBottom: '4px' }}>
                       {isCurrent ? '📅 ' : ''}{MONTH_NAMES[m - 1]}
                     </div>
                     <div style={{ display: 'grid', gap: '8px' }}>
                       {byMonth[m].map(f => (
-                        <div key={f.id} style={{ background: f.member_relevant ? '#eff6ff' : '#fff', border: `1px solid ${f.member_relevant ? '#bfdbfe' : '#f3f4f6'}`, borderRadius: '8px', padding: '12px 14px', display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                        <div key={f.id} style={{ background: f.member_relevant ? '#E9EEF6' : '#fff', border: `1px solid ${f.member_relevant ? '#C9D6E8' : '#f3f4f6'}`, borderRadius: '8px', padding: '12px 14px', display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
                           <span style={{ fontSize: '20px', lineHeight: 1 }}>{GROUP_EMOJI[f.cultural_group] ?? '🌍'}</span>
                           <div>
                             <div style={{ fontSize: '14px', fontWeight: 600, color: '#1f2937' }}>{f.name}</div>
                             {f.day && <div style={{ fontSize: '12px', color: '#9ca3af' }}>{MONTH_NAMES[m - 1]} {f.day}</div>}
                             {f.description && <div style={{ fontSize: '13px', color: '#6b7280', marginTop: '3px' }}>{f.description}</div>}
                           </div>
-                          {f.member_relevant && <span style={{ marginLeft: 'auto', fontSize: '11px', background: '#dbeafe', color: '#1e40af', padding: '3px 8px', borderRadius: '10px', fontWeight: 600, flexShrink: 0 }}>Your tradition</span>}
+                          {f.member_relevant && <span style={{ marginLeft: 'auto', fontSize: '11px', background: '#E9EEF6', color: '#122848', padding: '3px 8px', borderRadius: '10px', fontWeight: 600, flexShrink: 0 }}>Your tradition</span>}
                         </div>
                       ))}
                     </div>
@@ -189,7 +189,7 @@ export default function CulturalCalendar({ memberId, canWrite = false }: Props) 
 
                 return (
                   <div key={p.id} style={{ background: '#fff', borderRadius: '12px', padding: '18px 20px', boxShadow: '0 1px 4px rgba(0,0,0,0.06)', border: '1px solid #f3f4f6' }}>
-                    <div style={{ fontSize: '17px', fontWeight: 700, color: '#1e3a5f' }}>{p.title}</div>
+                    <div style={{ fontSize: '17px', fontWeight: 700, color: '#1B3A6B' }}>{p.title}</div>
                     {p.cultural_theme && <div style={{ fontSize: '13px', color: '#6b7280', marginTop: '3px' }}>🌍 {p.cultural_theme}</div>}
                     <div style={{ display: 'flex', gap: '16px', marginTop: '8px', flexWrap: 'wrap' }}>
                       <div style={{ fontSize: '13px', color: '#4b5563' }}>📅 {new Date(p.event_date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</div>
@@ -204,7 +204,7 @@ export default function CulturalCalendar({ memberId, canWrite = false }: Props) 
                         <div style={{ fontSize: '12px', fontWeight: 600, color: '#6b7280', marginBottom: '6px' }}>🍽 Dishes being brought ({p.dish_signups.length}{p.max_attendees ? `/${p.max_attendees}` : ''})</div>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                           {p.dish_signups.map((s, i) => (
-                            <span key={i} style={{ fontSize: '12px', background: s.member_id === memberId ? '#dbeafe' : '#e5e7eb', color: s.member_id === memberId ? '#1e40af' : '#374151', padding: '3px 10px', borderRadius: '10px' }}>
+                            <span key={i} style={{ fontSize: '12px', background: s.member_id === memberId ? '#E9EEF6' : '#e5e7eb', color: s.member_id === memberId ? '#122848' : '#374151', padding: '3px 10px', borderRadius: '10px' }}>
                               {s.dish}{s.member_id === memberId ? ' (you)' : ''}
                             </span>
                           ))}
@@ -218,7 +218,7 @@ export default function CulturalCalendar({ memberId, canWrite = false }: Props) 
                           <input value={dish} onChange={e => setDish(e.target.value)} placeholder="What dish will you bring?"
                             style={{ flex: 1, padding: '8px 10px', border: '1px solid #d1d5db', borderRadius: '6px', fontSize: '13px' }} />
                           <button onClick={() => signUpForPotluck(p.id)} disabled={!dish.trim()}
-                            style={{ padding: '8px 14px', background: '#1e3a5f', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}>
+                            style={{ padding: '8px 14px', background: '#1B3A6B', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}>
                             Sign up
                           </button>
                           <button onClick={() => setSigningUp(null)}
@@ -227,12 +227,12 @@ export default function CulturalCalendar({ memberId, canWrite = false }: Props) 
                           </button>
                         </div>
                       ) : (
-                        <button onClick={() => setSigningUp(p.id)} style={{ marginTop: '12px', padding: '8px 16px', background: '#f0fdf4', color: '#166534', border: '1px solid #bbf7d0', borderRadius: '7px', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}>
+                        <button onClick={() => setSigningUp(p.id)} style={{ marginTop: '12px', padding: '8px 16px', background: '#E8F5F4', color: '#13665A', border: '1px solid #BFE3DE', borderRadius: '7px', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}>
                           🍲 Sign up to bring a dish
                         </button>
                       )
                     )}
-                    {alreadySigned && <div style={{ marginTop: '10px', fontSize: '13px', color: '#166534', fontWeight: 600 }}>✓ You're signed up!</div>}
+                    {alreadySigned && <div style={{ marginTop: '10px', fontSize: '13px', color: '#13665A', fontWeight: 600 }}>✓ You're signed up!</div>}
                     {isFull && !alreadySigned && <div style={{ marginTop: '10px', fontSize: '13px', color: '#9ca3af' }}>This potluck is full</div>}
                   </div>
                 )
@@ -246,7 +246,7 @@ export default function CulturalCalendar({ memberId, canWrite = false }: Props) 
               {canWrite && (
                 <div style={{ marginBottom: '16px' }}>
                   <button onClick={() => setShowStoryForm(!showStoryForm)}
-                    style={{ padding: '8px 16px', background: '#1e3a5f', color: '#fff', border: 'none', borderRadius: '7px', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}>
+                    style={{ padding: '8px 16px', background: '#1B3A6B', color: '#fff', border: 'none', borderRadius: '7px', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}>
                     + Share a story
                   </button>
                 </div>
@@ -254,7 +254,7 @@ export default function CulturalCalendar({ memberId, canWrite = false }: Props) 
 
               {showStoryForm && (
                 <div style={{ background: '#f8f7f4', border: '1px solid #e5e7eb', borderRadius: '10px', padding: '18px', marginBottom: '16px' }}>
-                  <h4 style={{ margin: '0 0 14px', fontSize: '14px', color: '#1e3a5f' }}>Share your story 📖</h4>
+                  <h4 style={{ margin: '0 0 14px', fontSize: '14px', color: '#1B3A6B' }}>Share your story 📖</h4>
                   <div style={{ marginBottom: '10px' }}>
                     <label style={{ fontSize: '12px', color: '#6b7280', display: 'block', marginBottom: '3px' }}>Story title *</label>
                     <input value={storyForm.title} onChange={e => setStoryForm(f => ({ ...f, title: e.target.value }))} placeholder="Coming to America, 1967"
@@ -285,7 +285,7 @@ export default function CulturalCalendar({ memberId, canWrite = false }: Props) 
                   {storyError && <div style={{ color: '#991b1b', fontSize: '13px', marginBottom: '10px' }}>{storyError}</div>}
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <button onClick={submitStory} disabled={savingStory || !storyForm.title.trim() || !storyForm.storyText.trim()}
-                      style={{ flex: 1, padding: '9px', background: savingStory ? '#9ca3af' : '#1e3a5f', color: '#fff', border: 'none', borderRadius: '7px', cursor: 'pointer', fontSize: '14px', fontWeight: 600 }}>
+                      style={{ flex: 1, padding: '9px', background: savingStory ? '#9ca3af' : '#1B3A6B', color: '#fff', border: 'none', borderRadius: '7px', cursor: 'pointer', fontSize: '14px', fontWeight: 600 }}>
                       {savingStory ? 'Saving…' : 'Save story'}
                     </button>
                     <button onClick={() => setShowStoryForm(false)}
@@ -300,7 +300,7 @@ export default function CulturalCalendar({ memberId, canWrite = false }: Props) 
                 {stories.length === 0 && <div style={{ color: '#9ca3af', fontSize: '14px', padding: '24px 0', textAlign: 'center' }}>No stories recorded yet. Your life story matters — share it!</div>}
                 {stories.map(s => (
                   <div key={s.id} style={{ background: '#fff', borderRadius: '10px', padding: '16px 18px', boxShadow: '0 1px 3px rgba(0,0,0,0.06)', border: '1px solid #f3f4f6' }}>
-                    <div style={{ fontSize: '16px', fontWeight: 700, color: '#1e3a5f' }}>📖 {s.title}</div>
+                    <div style={{ fontSize: '16px', fontWeight: 700, color: '#1B3A6B' }}>📖 {s.title}</div>
                     <div style={{ display: 'flex', gap: '12px', marginTop: '6px', flexWrap: 'wrap' }}>
                       {s.decade && <span style={{ fontSize: '12px', color: '#9ca3af' }}>📅 {s.decade}</span>}
                       <span style={{ fontSize: '12px', color: '#9ca3af' }}>Recorded {new Date(s.recorded_at).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</span>
