@@ -96,7 +96,7 @@ const AI_ROLES = [
     role: 'Services', color: '#dc2626', bg: 'rgba(220,38,38,0.06)', flows: [
       'Paid companion booking & scheduling', 'Ride booking integration',
       'Service provider vetting workflow', 'Invoice & payment processing',
-      'Premier companion credit tracking', 'Service feedback & rating',
+      'Service feedback & rating',
     ]
   },
   {
@@ -236,11 +236,11 @@ export default function HowItWorksPage() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: '24px' }}>
             {[
-              { icon: '🤝', title: 'Human Buddy programme', desc: 'Every Connect+ member is matched with a vetted Human Buddy — a volunteer matched on shared interests, language, and background. Weekly calls that feel like catching up with an old friend.' },
-              { icon: '🧭', title: 'Dedicated care navigator', desc: 'A human navigator assigned to your parent. Available for coordination, crisis, and the moments technology can\'t handle. Complete+ gets 2 hrs/mo; Premier gets 8.' },
+              { icon: '🤝', title: 'Human Buddy programme', desc: 'Every Complete member is matched with a vetted Human Buddy — a volunteer matched on shared interests, language, and background. Weekly calls that feel like catching up with an old friend.' },
+              { icon: '🧭', title: 'Dedicated care navigator', desc: 'A human navigator assigned to your parent. Available for coordination, crisis, and the moments technology can\'t handle. Included with the Complete plan.' },
               { icon: '🎓', title: 'Student & volunteer network', desc: 'College students, K-12 programmes, veterans, faith-community members, retired professionals — 8 categories of volunteer earning service hours and real connection.' },
               { icon: '🏢', title: 'Corporate volunteer teams', desc: 'Employee volunteers from corporate partner programmes. Three tiers: Community Partner, Champion, and Leader — with Benevity/YourCause-compatible CSV exports.' },
-              { icon: '💼', title: 'Paid companions', desc: 'Vetted paid companions for errands, event attendance, and social visits. From $15/hr, 20% platform fee. Premier members get companion credits.' },
+              { icon: '💼', title: 'Paid companions', desc: 'Vetted paid companions for errands, event attendance, and social visits. From $15/hr, 20% platform fee.' },
               { icon: '👨‍👩‍👧', title: 'Family reciprocity', desc: 'Families who volunteer through ThriveAtHome earn credits toward their own parent\'s plan — a giving economy built on care.' },
             ].map(f => (
               <div key={f.title} style={card}>

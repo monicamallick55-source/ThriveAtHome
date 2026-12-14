@@ -413,7 +413,7 @@ export default function MemberPortalClient({
     setBuddyLoaded(true)
   }, [buddyLoaded, member.id])
 
-  const memberHasBuddyPlan = ['basic','complete','premier'].includes(member.plan_tier as string)
+  const memberHasBuddyPlan = ['complete','premier'].includes(member.plan_tier as string)
   useEffect(() => {
     if (activeTab === 'buddy' && memberHasBuddyPlan) loadBuddy()
   }, [activeTab, memberHasBuddyPlan, loadBuddy])
@@ -897,7 +897,7 @@ export default function MemberPortalClient({
     .slice(0, 12)
 
   const planTierLabel = member.plan_tier.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
-  const hasBuddy = ['basic','complete','premier'].includes(member.plan_tier as string)
+  const hasBuddy = ['complete','premier'].includes(member.plan_tier as string)
 
   const tabs: { id: Tab; label: string }[] = [
     { id: 'profile', label: 'My Profile' },
@@ -1710,7 +1710,7 @@ export default function MemberPortalClient({
                 <div style={card}>
                   <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: 500, color: 'var(--color-navy)', marginBottom: '16px' }}>What your Human Buddy will do</h3>
                   {[
-                    { icon: '📞', title: 'Regular calls', desc: 'Your buddy calls you weekly (Connect/Complete) or every two weeks (Premier) — scheduled around your preference.' },
+                    { icon: '📞', title: 'Regular calls', desc: 'Your buddy calls you regularly — scheduled around your preference.' },
                     { icon: '💬', title: 'Remembers what matters', desc: 'Your buddy keeps notes on what you share so every call feels like catching up with someone who really knows you.' },
                     { icon: '🎂', title: 'Celebrates with you', desc: 'Birthdays, anniversaries, milestones — your buddy is the first to recognize them.' },
                     { icon: '🚨', title: 'Knows when to get help', desc: 'If your buddy hears something concerning, they notify your navigator promptly — so the right person can respond.' },
@@ -1902,10 +1902,8 @@ export default function MemberPortalClient({
                 </div>
               </div>
               {[
-                { plan: 'basic', price: '$39/month', features: ['Daily Aria morning catch-up calls', 'Wellness dashboard for family', 'Alert notifications', 'Community access'] },
-                { plan: 'complete', price: '$79/month', features: ['Everything in Basic', 'Assigned Human Buddy', 'Navigator support', 'Rides & services', 'Member campaigns'] },
-                { plan: 'complete', price: '$69/month', features: ['Everything in Connect', 'Navigator case management', 'Service coordination', 'Services marketplace'] },
-                { plan: 'premier', price: '$129/month', features: ['Everything in Complete', 'Priority buddy matching (48h)', 'Unlimited navigator access', 'Premium services'] },
+                { plan: 'basic', price: '$39/month', features: ['Aria check-in calls', 'Family portal (3 seats)', 'Community access', 'Browse the services marketplace'] },
+                { plan: 'complete', price: '$79/month', features: ['Everything in Basic', 'Matched human buddy', 'Request rides and services', 'Family portal (8 seats)'] },
               ].filter(p => p.plan === member.plan_tier).map(p => (
                 <div key={p.plan} style={{ backgroundColor: '#F0F9F7', borderRadius: '12px', padding: '20px 24px' }}>
                   <div style={{ fontFamily: 'var(--font-body)', fontSize: '16px', fontWeight: 600, color: 'var(--color-teal)', marginBottom: '12px' }}>{p.price}</div>
