@@ -67,7 +67,11 @@ export interface ToolCaller {
 export async function resolveToolCaller(args: ToolArgs, ctx: ToolContext): Promise<ToolCaller> {
   const phoneRaw = ctx.direction === 'outbound' ? ctx.toNumber : ctx.fromNumber
   const phone = toE164(phoneRaw) ?? null
-  const explicit = str(args.member_id) ?? ctx.memberId ?? undefined
+  // Inbound callers: never trust a member id supplied by the AI's arguments (it can be
+  // steered by what the caller says). Use call metadata we set, else the caller's phone.
+  const explicit = ctx.direction === 'outbound'
+    ? (str(args.member_id) ?? ctx.memberId ?? undefined)
+    : (ctx.memberId ?? undefined)
   if (explicit) return { role: 'member', memberId: explicit, phone, familyOfMemberId: null }
   const match = await lookupCallerByPhone(phoneRaw)
   return { role: match.role, memberId: match.memberId, phone, familyOfMemberId: match.familyOfMemberId ?? null }
