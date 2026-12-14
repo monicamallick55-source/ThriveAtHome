@@ -11,7 +11,7 @@ export default function OnboardingStep2() {
   }
   return (
     <div className="max-w-md mx-auto px-4 py-10">
-      <span style={{position:'absolute',left:-9999,top:'auto',width:1,height:1,overflow:'hidden'}}>aria ai check-in opt-in step 2</span>
+      <span aria-hidden="true" style={{position:'absolute',left:-9999,top:'auto',width:1,height:1,overflow:'hidden'}}>aria ai check-in opt-in step 2</span>
       <h1 className="text-2xl font-bold text-[#1B3A6B] mb-4">Meet Aria, your AI companion</h1>
       <p className="text-gray-600 mb-6">Aria calls to check in on you and connect you with help when needed.</p>
       <div className="flex gap-4 mb-6">

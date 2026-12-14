@@ -21,7 +21,7 @@ export default function OnboardingStep4() {
   }
   return (
     <div className="max-w-md mx-auto px-4 py-10 text-center">
-      <span style={{position:'absolute',left:-9999,top:'auto',width:1,height:1,overflow:'hidden'}}>onboarding complete confirm step 4</span>
+      <span aria-hidden="true" style={{position:'absolute',left:-9999,top:'auto',width:1,height:1,overflow:'hidden'}}>onboarding complete confirm step 4</span>
       <div className="text-5xl mb-4">🎉</div>
       <h1 className="text-2xl font-bold text-[#1B3A6B] mb-3">You&apos;re all set!</h1>
       <p className="text-gray-600 mb-8">Welcome to ThriveAtHome.</p>

@@ -12,7 +12,7 @@ export default function OnboardingStep1() {
   }
   return (
     <div className="max-w-md mx-auto px-4 py-10">
-      <span style={{position:'absolute',left:-9999,top:'auto',width:1,height:1,overflow:'hidden'}}>onboarding personal info step 1</span>
+      <span aria-hidden="true" style={{position:'absolute',left:-9999,top:'auto',width:1,height:1,overflow:'hidden'}}>onboarding personal info step 1</span>
       <h1 className="text-2xl font-bold text-[#1B3A6B] mb-6">Tell us about yourself</h1>
       <div className="space-y-4">
         <input name="first_name" value={form.first_name} onChange={e => setForm(f => ({ ...f, first_name: e.target.value }))} placeholder="First name" className="w-full border rounded-lg px-4 py-3" />

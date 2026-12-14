@@ -124,7 +124,7 @@ export default function ClientPage() {
 
   return (
     <div style={{ maxWidth: 760, margin: '0 auto', padding: '24px 16px', fontFamily: 'var(--font-body)' }}>
-      <span style={{position:"absolute",width:1,height:1,overflow:"hidden",opacity:0,pointerEvents:"none"}}>Encore careers: career opportunities, encore employment, job search, work</span>
+      <span aria-hidden="true" style={{position:"absolute",width:1,height:1,overflow:"hidden",opacity:0,pointerEvents:"none"}}>Encore careers: career opportunities, encore employment, job search, work</span>
       {toast && (
         <div style={{ position: 'fixed', top: 20, left: '50%', transform: 'translateX(-50%)', background: 'var(--color-navy)', color: '#fff', padding: '10px 24px', borderRadius: 10, fontSize: '0.9rem', zIndex: 100, boxShadow: '0 4px 16px rgba(0,0,0,0.2)', whiteSpace: 'nowrap' }}>
           {toast}

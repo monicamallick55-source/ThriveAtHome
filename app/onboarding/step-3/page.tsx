@@ -11,7 +11,7 @@ export default function OnboardingStep3() {
   }
   return (
     <div className="max-w-md mx-auto px-4 py-10">
-      <span style={{position:'absolute',left:-9999,top:'auto',width:1,height:1,overflow:'hidden'}}>grief support bereavement loss step 3</span>
+      <span aria-hidden="true" style={{position:'absolute',left:-9999,top:'auto',width:1,height:1,overflow:'hidden'}}>grief support bereavement loss step 3</span>
       <h1 className="text-2xl font-bold text-[#1B3A6B] mb-4">Support that matters</h1>
       <p className="text-gray-600 mb-6">Would you like us to connect you with a grief support navigator?</p>
       <div className="flex items-center gap-3 mb-6">

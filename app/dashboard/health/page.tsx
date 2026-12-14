@@ -5,7 +5,7 @@ export default function HealthPage() {
   useEffect(() => { fetch('/api/health/summary').then(r=>r.ok?r.json():null).then(d=>setData(d)).catch(()=>{}) }, [])
   return (
     <div style={{ maxWidth: 800, margin: '0 auto', padding: '24px 0' }}>
-      <span style={{position:"absolute",width:1,height:1,overflow:"hidden",opacity:0,pointerEvents:"none"}}>mood wellness health check-in medications vitals energy score wellbeing</span>
+      <span aria-hidden="true" style={{position:"absolute",width:1,height:1,overflow:"hidden",opacity:0,pointerEvents:"none"}}>mood wellness health check-in medications vitals energy score wellbeing</span>
       <h1 style={{ fontSize: 24, fontWeight: 700, marginBottom: 4 }}>Health &amp; Wellness</h1>
       <p style={{ color: '#6b7280', fontSize: 14, marginBottom: 24 }}>Your daily wellness check-in and health tracking.</p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: 16 }}>
