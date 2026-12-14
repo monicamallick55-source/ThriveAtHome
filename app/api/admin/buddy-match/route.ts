@@ -34,7 +34,7 @@ export async function POST(req: Request) {
 
     // Notify via stub email
     await emailProvider.sendAlert(
-      process.env.CARE_TEAM_EMAIL ?? 'care@thriveathome.com',
+      process.env.CARE_TEAM_EMAIL ?? 'care@thriveathome.app',
       'Admin',
       `New buddy match created. Assignment ID: ${data?.id}`
     )

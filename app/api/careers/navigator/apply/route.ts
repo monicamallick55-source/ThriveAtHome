@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { emailProvider } from '@/lib/providers'
 
-const CARE_TEAM_EMAIL = process.env.CARE_TEAM_EMAIL ?? 'care@thriveathome.com'
+const CARE_TEAM_EMAIL = process.env.CARE_TEAM_EMAIL ?? 'care@thriveathome.app'
 
 export async function POST(req: NextRequest) {
   let body: { full_name?: string; email?: string; linkedin_url?: string; why_interested?: string }

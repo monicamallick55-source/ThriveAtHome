@@ -22,8 +22,8 @@ function memberToFhirPatient(member: Record<string, unknown>) {
     birthDate: member.date_of_birth ?? undefined,
     address: member.zip_code ? [{ postalCode: member.zip_code }] : [],
     extension: [
-      { url: 'https://thriveatHome.com/fhir/member-id', valueString: member.id },
-      { url: 'https://thriveatHome.com/fhir/plan', valueString: member.plan ?? 'free' },
+      { url: 'https://thriveathome.app/fhir/member-id', valueString: member.id },
+      { url: 'https://thriveathome.app/fhir/plan', valueString: member.plan_tier ?? 'basics' },
     ],
   }
 }

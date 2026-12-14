@@ -4,7 +4,7 @@ import QuinnWidget from '@/components/shared/QuinnWidget'
 
 export const metadata: Metadata = {
   title: 'ThriveAtHome — Where Seniors Thrive Together',
-  description: 'ThriveAtHome helps seniors thrive at home with daily companion calls, a matched human buddy, 25+ communities, and family peace of mind.',
+  description: 'ThriveAtHome helps seniors thrive at home with daily companion calls, 20+ communities, and family peace of mind, with a matched human buddy on the Complete plan.',
 }
 
 const heading2: React.CSSProperties = {
@@ -105,8 +105,7 @@ export default function HomePage() {
               Your loved one deserves a morning call, not a medical alert.
             </p>
             <p style={{ ...bodyText, fontSize: '20px', maxWidth: '620px', margin: '0 auto 40px', lineHeight: 1.7 }}>
-              ThriveAtHome surrounds seniors with real connection — a daily companion call, a matched human buddy,
-              25+ communities, and a family that stays close no matter the distance.
+              ThriveAtHome surrounds seniors with real connection — a daily companion call, 20+ communities to join, and a family that stays close no matter the distance. The Complete plan adds a matched human buddy.
             </p>
             <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '20px' }}>
               <CTAButton href="/signup" variant="navy" size="lg">Join as a member</CTAButton>
@@ -214,7 +213,7 @@ export default function HomePage() {
                 },
                 {
                   icon: '💬',
-                  title: '25+ communities',
+                  title: '20+ communities',
                   desc: '12 cultural circles, 8 hobby groups, 4 age-stage communities. Cultural identity and shared interests are foundational to belonging.',
                   link: '/how-it-works',
                 },
@@ -262,7 +261,7 @@ export default function HomePage() {
                 },
                 {
                   name: 'Thrive Complete', price: '$79', period: '/mo', highlight: true,
-                  features: ['Everything in Basic', 'Human Buddy (weekly)', '25+ communities', 'Dedicated navigator (2 hr/mo)', 'Grief & transition support', 'Services marketplace'],
+                  features: ['Everything in Basic', 'Human Buddy (weekly)', '20+ communities', 'Dedicated navigator (2 hr/mo)', 'Grief & transition support', 'Services marketplace'],
                 },
                 ...(process.env.NEXT_PUBLIC_PREMIER_LIVE === 'true' ? [{
                   name: 'Thrive Premier', price: '$149', period: '/mo',
@@ -411,7 +410,7 @@ export default function HomePage() {
               { label: 'Resources', links: [['Checklists', '/checklists'], ['State Resources', '/resources/states'], ['Blog', '/blog']] },
               { label: 'Product', links: [['How It Works', '/how-it-works'], ['Pricing', '/pricing'], ['Communities', '/dashboard/communities'], ['For Families', '/for-families'], ['For Organizations', '/for-organizations']] },
               { label: 'Volunteer', links: [['Become a Buddy', '/for-volunteers'], ['College students', '/for-volunteers'], ['Corporate teams', '/for-volunteers'], ['K-12 programs', '/for-volunteers']] },
-              { label: 'Company', links: [['About', '/about'], ['Privacy', '/privacy'], ['Terms', '/terms'], ['Contact', 'mailto:hello@thriveathome.app']] },
+              { label: 'Company', links: [['About', '/about'], ['Privacy', '/privacy'], ['Terms', '/terms'], ['Contact', 'mailto:welcome@thriveathome.app']] },
             ].map(col => (
               <div key={col.label}>
                 <div style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(250,250,245,0.4)', marginBottom: '12px' }}>{col.label}</div>

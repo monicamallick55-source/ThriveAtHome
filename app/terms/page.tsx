@@ -8,7 +8,7 @@ export const metadata = {
 
 const EFFECTIVE_DATE = 'November 3, 2026'
 const COMPANY = 'ThriveAtHome, Inc.'
-const EMAIL = 'legal@thriveathome.com'
+const EMAIL = 'care@thriveathome.app'
 
 export default function TermsPage() {
   return (
@@ -95,9 +95,9 @@ export default function TermsPage() {
           </p>
         </SubSection>
 
-        <SubSection title="Free Trial">
+        <SubSection title="Trials and Promotions">
           <p>
-            We may offer free trials for new members. At the end of the trial period, your subscription will automatically begin and you will be charged unless you cancel before the trial ends.
+            ThriveAtHome does not currently offer a free trial. Your subscription begins when you complete checkout, and you can cancel any time. Promotional codes, when offered, are subject to their own terms.
           </p>
         </SubSection>
 

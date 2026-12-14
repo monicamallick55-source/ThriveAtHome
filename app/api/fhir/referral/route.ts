@@ -122,7 +122,7 @@ export async function POST(req: NextRequest) {
       intent: 'order',
       subject: body.subject,
       extension: [{
-        url: 'https://thriveatHome.com/fhir/extension/transition-plan-id',
+        url: 'https://thriveathome.app/fhir/extension/transition-plan-id',
         valueString: plan.id,
       }],
     }, { status: 201 })

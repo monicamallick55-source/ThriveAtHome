@@ -145,7 +145,7 @@ export default function ContactPage() {
               <div className="space-y-4 text-sm">
                 <div>
                   <p className="font-medium text-gray-700 mb-0.5">Email</p>
-                  <p className="text-gray-500">hello@thriveathome.com</p>
+                  <p className="text-gray-500">welcome@thriveathome.app</p>
                 </div>
                 <div>
                   <p className="font-medium text-gray-700 mb-0.5">Phone</p>

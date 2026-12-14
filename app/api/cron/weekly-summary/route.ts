@@ -10,7 +10,7 @@ const supabaseAdmin = createClient(
 )
 
 const RESEND_API_KEY   = process.env.RESEND_API_KEY
-const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'hello@thriveathome.com'
+const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'welcome@thriveathome.app'
 const APP_URL             = process.env.NEXT_PUBLIC_APP_URL || 'https://thriveathome.vercel.app'
 
 async function sendWeeklySummaryEmail(

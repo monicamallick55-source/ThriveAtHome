@@ -34,7 +34,7 @@ function priceIdToPlan(priceId: string | null | undefined): 'basics' | 'complete
 
 async function sendWelcomeEmail(email: string, firstName: string, plan: string) {
   const RESEND_API_KEY = process.env.RESEND_API_KEY
-  const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'hello@thriveathome.app'
+  const RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'welcome@thriveathome.app'
 
   if (!RESEND_API_KEY) {
     console.warn('[welcome-email] RESEND_API_KEY not set — skipping email')

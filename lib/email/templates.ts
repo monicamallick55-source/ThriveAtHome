@@ -48,7 +48,7 @@ function wrap(title: string, body: string): string {
       ThriveAtHome, Inc. · San Francisco, CA<br>
       You're receiving this because you have an active ThriveAtHome account.<br>
       <a href="{{unsubscribe_url}}" style="color:#888">Unsubscribe</a> ·
-      <a href="https://thriveathome.com/privacy" style="color:#888">Privacy Policy</a>
+      <a href="https://thriveathome.app/privacy" style="color:#888">Privacy Policy</a>
     </p>
   </footer>
 </div>
@@ -80,9 +80,9 @@ export function welcomeEmail(params: {
       <li>Browse <strong>local volunteers</strong> ready to help with rides, errands, or companionship</li>
       ${params.plan === 'complete' ? '<li>Schedule your first call with your <strong>Care Navigator</strong></li>' : ''}
     </ul>
-    <a href="https://thriveathome.com/dashboard" class="cta">Go to My Dashboard →</a>
+    <a href="https://thriveathome.app/dashboard" class="cta">Go to My Dashboard →</a>
     <hr class="divider">
-    <p class="small">Questions? Reply to this email or reach us at hello@thriveathome.com. We're here for you.</p>
+    <p class="small">Questions? Reply to this email or reach us at welcome@thriveathome.app. We're here for you.</p>
   `)
 
   const text = `Welcome to ThriveAtHome, ${params.firstName}!
@@ -91,9 +91,9 @@ Your ${planLabel} membership is active.
 
 ${ariaName} will call you soon to introduce herself and set up your wellness check-in schedule.
 
-Get started at: https://thriveathome.com/dashboard
+Get started at: https://thriveathome.app/dashboard
 
-Questions? Email hello@thriveathome.com`
+Questions? Email welcome@thriveathome.app`
 
   return { subject: `Welcome to ThriveAtHome, ${params.firstName}! 🌿`, html, text }
 }
@@ -156,7 +156,7 @@ export function weeklySummaryEmail(params: {
       <p>⚠️ ${params.checkInsMissed} check-ins were missed this week. ${params.familyRecipient ? 'You may want to reach out.' : 'We missed you! Reply to this email or call us if you need anything.'}</p>
     </div>` : ''}
 
-    <a href="https://thriveathome.com/dashboard" class="cta">View Full Report →</a>
+    <a href="https://thriveathome.app/dashboard" class="cta">View Full Report →</a>
   `)
 
   const text = `${recipientPossessive.charAt(0).toUpperCase() + recipientPossessive.slice(1)} Week in Review — ${params.weekOf}
@@ -167,7 +167,7 @@ Missed: ${params.checkInsMissed}
 
 ${params.highlights.length > 0 ? 'Highlights:\n' + params.highlights.map(h => `• ${h}`).join('\n') : ''}
 
-View your dashboard: https://thriveathome.com/dashboard`
+View your dashboard: https://thriveathome.app/dashboard`
 
   return {
     subject: `${params.familyRecipient ? params.memberName + "'s" : 'Your'} Weekly Wellness Summary – ${params.weekOf}`,
@@ -229,7 +229,7 @@ export function fraudAlertEmail(params: {
       <li>You can report suspected fraud to the FTC at ReportFraud.ftc.gov.</li>
     </ul>
 
-    <a href="https://thriveathome.com/dashboard/safety" class="cta">Review Safety Center →</a>
+    <a href="https://thriveathome.app/dashboard/safety" class="cta">Review Safety Center →</a>
     <hr class="divider">
     <p class="small">
       Your Care Navigator has been notified and will follow up with you.
@@ -255,7 +255,7 @@ Remember: Government agencies never demand immediate payment by phone. Legitimat
 
 If you feel pressured, call us: 1-800-THRIVE1
 
-Review your Safety Center: https://thriveathome.com/dashboard/safety`
+Review your Safety Center: https://thriveathome.app/dashboard/safety`
 
   return {
     subject: `⚠️ Fraud Alert: ${alertLabels[params.alertType]} Detected`,
@@ -299,10 +299,10 @@ export function giftNotificationEmail(params: {
       <p style="margin:8px 0 0;font-size:14px;color:#555">— ${params.senderName}</p>
     </div>` : ''}
 
-    ${params.redeemUrl ? `<a href="${params.redeemUrl}" class="cta">Redeem Your Gift →</a>` : `<a href="https://thriveathome.com/dashboard" class="cta">Go to My Dashboard →</a>`}
+    ${params.redeemUrl ? `<a href="${params.redeemUrl}" class="cta">Redeem Your Gift →</a>` : `<a href="https://thriveathome.app/dashboard" class="cta">Go to My Dashboard →</a>`}
 
     <hr class="divider">
-    <p class="small">This gift was sent through ThriveAtHome. If you have questions, contact us at hello@thriveathome.com.</p>
+    <p class="small">This gift was sent through ThriveAtHome. If you have questions, contact us at welcome@thriveathome.app.</p>
   `)
 
   const text = `You have a gift from ${params.senderName}!
@@ -315,7 +315,7 @@ Gift: ${params.giftDescription}
 
 ${params.message ? `Their message: "${params.message}"` : ''}
 
-${params.redeemUrl ? `Redeem your gift: ${params.redeemUrl}` : 'Visit your dashboard: https://thriveathome.com/dashboard'}`
+${params.redeemUrl ? `Redeem your gift: ${params.redeemUrl}` : 'Visit your dashboard: https://thriveathome.app/dashboard'}`
 
   return {
     subject: `🎁 ${params.senderName} sent you a gift${params.occasion ? ` for ${params.occasion}` : ''}!`,

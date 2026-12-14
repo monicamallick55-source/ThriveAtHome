@@ -79,7 +79,7 @@ export default async function PlansPage() {
       </div>
 
       <p className="text-center text-sm text-gray-400 mt-8">
-        Questions? <a href="mailto:hello@thriveathome.com" className="underline">Contact us</a> — we&apos;re happy to help you choose.
+        Questions? <a href="mailto:welcome@thriveathome.app" className="underline">Contact us</a> — we&apos;re happy to help you choose.
       </p>
     </main>
   )

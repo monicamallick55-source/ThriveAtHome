@@ -733,7 +733,7 @@ export default function HomePage() {
               ))}
             </div>
             <div style={{ textAlign: 'center', marginTop: '40px' }}>
-              <CTAButton href="mailto:partnerships@thriveathome.app" variant="outline">Contact partnerships team</CTAButton>
+              <CTAButton href="mailto:partner@thriveathome.app" variant="outline">Contact partnerships team</CTAButton>
             </div>
           </div>
         </section>
@@ -874,7 +874,7 @@ export default function HomePage() {
             {[
               { label: 'Product', links: [['Features', '#how-it-works'], ['Pricing', '/pricing'], ['Communities', '/dashboard/communities'], ['For Families', '/for-families'], ['For Organizations', '/for-organizations']] },
               { label: 'Volunteer', links: [['Become a Buddy', '/for-volunteers'], ['College students', '/for-volunteers'], ['Corporate teams', '/for-volunteers'], ['K-12 programs', '/for-volunteers']] },
-              { label: 'Company', links: [['About', '/about'], ['Privacy', '/privacy'], ['Terms', '/terms'], ['Contact', 'mailto:hello@thriveathome.app']] },
+              { label: 'Company', links: [['About', '/about'], ['Privacy', '/privacy'], ['Terms', '/terms'], ['Contact', 'mailto:welcome@thriveathome.app']] },
             ].map(col => (
               <div key={col.label}>
                 <div style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(250,250,245,0.4)', marginBottom: '12px' }}>{col.label}</div>

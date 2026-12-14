@@ -9,8 +9,8 @@ export async function sendOrgEnrollmentAlert({
   contactEmail: string; orgId: string
 }) {
   return resend.emails.send({
-    from: 'ThriveAtHome <noreply@thriveatHome.com>',
-    to: ['admin@thriveatHome.com'],
+    from: 'ThriveAtHome <noreply@thriveathome.app>',
+    to: ['admin@thriveathome.app'],
     subject: `New org enrolled: ${orgName}`,
     html: `
       <div style="font-family:sans-serif;max-width:560px;margin:0 auto">
@@ -23,7 +23,7 @@ export async function sendOrgEnrollmentAlert({
           <tr><td style="padding:10px 12px;background:#f5f5f5;font-weight:600">Org ID</td><td style="padding:10px 12px;font-size:12px;color:#666">${orgId}</td></tr>
         </table>
         <p style="color:#555">Next step: send partnerships intro email within 24 hours.</p>
-        <a href="https://thriveatHome.com/admin/orgs/${orgId}"
+        <a href="https://thriveathome.app/admin/orgs/${orgId}"
            style="display:inline-block;background:#008b82;color:white;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600">
           View in admin portal →
         </a>

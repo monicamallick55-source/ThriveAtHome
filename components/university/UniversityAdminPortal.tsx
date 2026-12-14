@@ -348,7 +348,7 @@ export default function UniversityAdminPortal({ universityName, adminName, stude
                 No students registered yet for {universityName}.
               </p>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'var(--color-text-secondary)', marginTop: '8px' }}>
-                Students register at <strong>thriveatHome.com/student</strong> and enter their university name during signup.
+                Students register at <strong>thriveathome.app/student</strong> and enter their university name during signup.
               </p>
             </div>
           ) : (
@@ -522,7 +522,7 @@ export default function UniversityAdminPortal({ universityName, adminName, stude
             </div>
             <div>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, color: 'var(--color-navy)', margin: '0 0 2px' }}>Students register at</p>
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'var(--color-teal)', margin: 0 }}>thriveatHome.com/student</p>
+              <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'var(--color-teal)', margin: 0 }}>thriveathome.app/student</p>
             </div>
           </div>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--color-text-secondary)', margin: '16px 0 0', lineHeight: 1.5 }}>

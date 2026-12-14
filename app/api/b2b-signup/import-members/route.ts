@@ -117,7 +117,7 @@ export async function POST(req: NextRequest) {
 
       // Send invite email via SendGrid
       const resendApiKey = process.env.RESEND_API_KEY
-      const fromEmail = process.env.RESEND_FROM_EMAIL || 'hello@thriveathome.app'
+      const fromEmail = process.env.RESEND_FROM_EMAIL || 'welcome@thriveathome.app'
 
       if (resendApiKey) {
         await fetch('https://api.resend.com/emails', {

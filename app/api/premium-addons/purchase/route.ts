@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
   // extra_navigator_hours can be purchased in quantity 1–5
   const cappedQuantity = sku_id === 'extra_navigator_hours' ? Math.min(quantity, 5) : 1
 
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://thriveatHome.com'
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://thriveathome.app'
   const session = await stripe.checkout.sessions.create({
     mode: 'payment',
     line_items: [{

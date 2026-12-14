@@ -986,14 +986,14 @@ export default function AgencyDashboardClient({
                         <div key={link.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', backgroundColor: '#F9F7F4', borderRadius: '8px', flexWrap: 'wrap', gap: '10px' }}>
                           <div>
                             <div style={{ fontFamily: 'var(--font-mono)', fontSize: '15px', fontWeight: 700, color: 'var(--color-navy)' }}>
-                              https://thriveathome.com/join?ref={link.referral_code}
+                              https://thriveathome.app/join?ref={link.referral_code}
                             </div>
                             <div style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: '#9CA3AF', marginTop: '2px' }}>
                               {link.total_referrals} referrals · ${((link.total_fees_earned_cents ?? 0) / 100).toFixed(2)} earned · ${(link.referral_fee_cents / 100).toFixed(2)}/referral
                             </div>
                           </div>
                           <button type="button"
-                            onClick={() => navigator.clipboard.writeText(`https://thriveathome.com/join?ref=${link.referral_code}`)}
+                            onClick={() => navigator.clipboard.writeText(`https://thriveathome.app/join?ref=${link.referral_code}`)}
                             style={{ padding: '6px 14px', backgroundColor: 'var(--color-teal)', color: 'white', border: 'none', borderRadius: '6px', fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}>
                             Copy link
                           </button>

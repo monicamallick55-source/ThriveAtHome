@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   const lastUpdated = 'May 23, 2026'
-  const contactEmail = 'privacy@thriveathome.com'
+  const contactEmail = 'care@thriveathome.app'
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-cream)' }}>

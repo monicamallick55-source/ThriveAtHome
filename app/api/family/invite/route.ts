@@ -78,7 +78,7 @@ export async function POST(req: NextRequest) {
         method: 'POST',
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          from: 'ThriveAtHome <hello@thriveathome.app>',
+          from: 'ThriveAtHome <welcome@thriveathome.app>',
           to: [email],
           subject: `${who} invited you to join their ThriveAtHome family`,
           text: `${who} has invited you to follow along and stay connected on ThriveAtHome.\n\nJoining is free for family members. Use this email address when you create your account:\n\n${link}\n\nIf you were not expecting this, you can ignore this email.`,

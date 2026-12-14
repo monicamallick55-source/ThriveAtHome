@@ -411,7 +411,7 @@ export default function B2BSignupPage() {
               </div>
 
               <div style={{ background: '#fff', borderRadius: '10px', padding: '14px 16px', border: '1px solid #e0e0e0', fontSize: '13px', color: '#666', marginBottom: '20px' }}>
-                <strong style={{ color: '#1a1a1a' }}>Monthly SaaS</strong> (billed after 30-day free trial, based on active members):<br /><br />
+                <strong style={{ color: '#1a1a1a' }}>Monthly SaaS</strong> (billed monthly, based on active members):<br /><br />
                 <span style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 16px' }}>
                   <span>≤ 60 active members</span><strong style={{ color: '#2d6a4f' }}>$50 flat/mo</strong>
                   <span>61–250 active members</span><strong style={{ color: '#2d6a4f' }}>$75 + $1.25/member</strong>
@@ -510,7 +510,7 @@ export default function B2BSignupPage() {
               </button>
 
               <p style={{ fontSize: '12px', color: '#aaa', textAlign: 'center', marginTop: '16px' }}>
-                🔒 Secured by Stripe · Questions? Email partnerships@thriveathome.com
+                🔒 Secured by Stripe · Questions? Email partner@thriveathome.app
               </p>
             </>
           )}

@@ -1233,8 +1233,8 @@ export default function OrgAdminPortal({ org, programs: initialPrograms, memberN
               </div>
               <div style={{ marginTop: '16px', padding: '12px 16px', backgroundColor: '#F9F6F0', borderRadius: '8px', border: '1px solid #E8E4DC' }}>
                 <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--color-text-secondary)', margin: 0 }}>
-                  🆓 30-day free trial available for all plans. Data migration from Helpful Village or other platforms: <strong>$1,500 one-time</strong>.
-                  Contact <a href="mailto:partners@thriveathome.com" style={{ color: 'var(--color-teal)' }}>partners@thriveathome.com</a> to get started.
+                  Data migration from Helpful Village or other platforms: <strong>$1,500 one-time</strong>.
+                  Contact <a href="mailto:partner@thriveathome.app" style={{ color: 'var(--color-teal)' }}>partner@thriveathome.app</a> to get started.
                 </p>
               </div>
             </div>

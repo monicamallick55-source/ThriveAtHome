@@ -76,7 +76,7 @@ export async function POST(req: NextRequest) {
 
     // Optionally notify user via SendGrid
     const resendApiKey = process.env.RESEND_API_KEY
-    const fromEmail = process.env.RESEND_FROM_EMAIL || 'hello@thriveathome.app'
+    const fromEmail = process.env.RESEND_FROM_EMAIL || 'welcome@thriveathome.app'
 
     if (resendApiKey) {
       // Fetch org name for email
@@ -163,7 +163,7 @@ export async function POST(req: NextRequest) {
 
   // Send welcome invite
   const resendApiKey = process.env.RESEND_API_KEY
-  const fromEmail = process.env.RESEND_FROM_EMAIL || 'hello@thriveathome.app'
+  const fromEmail = process.env.RESEND_FROM_EMAIL || 'welcome@thriveathome.app'
 
   if (resendApiKey) {
     await fetch('https://api.resend.com/emails', {
