@@ -1,85 +1,102 @@
-// app/plans/page.tsx — Public plan comparison page (G5.9)
-import { createAdminClient } from '@/lib/supabase/admin'
+// app/plans/page.tsx — Public plan comparison (two plans: Basic, Complete)
 import Link from 'next/link'
 
-export default async function PlansPage() {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const db = createAdminClient() as any
-  const { data: features } = await db
-    .from('plan_comparison_features')
-    .select('feature, category, basic, complete, premier, sort_order')
-    .order('sort_order')
+const PLANS = [
+  {
+    tier: 'basic',
+    name: 'Basic',
+    price: '$39',
+    annual: '$421',
+    blurb: 'Everyday support, community and family connection.',
+    seats: '3 family seats',
+    features: [
+      'Aria check-in calls',
+      'Quinn, available by phone at (650) 760-9680',
+      'Family portal for up to 3 family members',
+      'Community, groups and events',
+      'Browse the services marketplace',
+      'Home safety checklist and guidance',
+      'Messages with other members',
+      'Benefits and fraud-protection guides',
+    ],
+    highlight: false,
+  },
+  {
+    tier: 'complete',
+    name: 'Complete',
+    price: '$79',
+    annual: '$853',
+    blurb: 'Everything in Basic, plus hands-on help when you need it.',
+    seats: '8 family seats',
+    features: [
+      'Everything in Basic',
+      'Request rides, meals, home help, telehealth and more through Quinn or your dashboard',
+      'A care team follows up on every request',
+      'A matched human buddy',
+      'Family portal for up to 8 family members',
+    ],
+    highlight: true,
+  },
+]
 
-  const rows = (features ?? []) as Array<{ feature: string; category: string; basic: string; complete: string; premier: string }>
-
-  const categories = [...new Set(rows.map(r => r.category))]
-
+export default function PlansPage() {
   return (
-    <main className="max-w-5xl mx-auto px-4 py-16">
+    <main className="max-w-4xl mx-auto px-4 py-16">
       <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold text-gray-900">Choose Your Plan</h1>
-        <p className="text-gray-500 mt-3 text-lg">All plans include Aria AI, family dashboard, and community access.</p>
+        <h1 className="text-4xl font-bold text-[#1B3A6B]">Choose Your Plan</h1>
+        <p className="text-[#4A4640] mt-3 text-lg">
+          Your whole family is included. Family members of a paying member join free.
+        </p>
       </div>
 
-      {/* Plan header cards */}
-      <div className="grid grid-cols-3 gap-6 mb-10">
-        {[
-          { name: 'Basic', price: '$39', annual: '$421', tier: 'basic', color: 'border-gray-200' },
-          { name: 'Complete', price: '$79', annual: '$853', tier: 'complete', color: 'border-[#1A7A6A]', highlight: true },
-          { name: 'Premier', price: '$199', annual: '$2,149', tier: 'premier', color: 'border-[#1A7A6A]' },
-        ].map(plan => (
-          <div key={plan.tier} className={`rounded-2xl border-2 p-6 text-center ${plan.color} ${plan.highlight ? 'bg-[#E8F5F4]' : 'bg-white'}`}>
-            {plan.highlight && <span className="inline-block bg-[#1A7A6A] text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">Most Popular</span>}
-            <h2 className="text-xl font-bold text-gray-900">{plan.name}</h2>
-            <p className="text-4xl font-bold text-gray-900 mt-2">{plan.price}<span className="text-base font-normal text-gray-500">/mo</span></p>
-            <p className="text-sm text-gray-400 mt-1">{plan.annual}/yr (save 10%)</p>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        {PLANS.map(plan => (
+          <div
+            key={plan.tier}
+            className={`rounded-2xl border-2 p-6 ${
+              plan.highlight ? 'border-[#1A7A6A] bg-[#E8F5F4]' : 'border-[#E8E6DF] bg-white'
+            }`}
+          >
+            {plan.highlight && (
+              <span className="inline-block bg-[#1A7A6A] text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                Most Popular
+              </span>
+            )}
+            <h2 className="text-2xl font-bold text-[#1B3A6B]">{plan.name}</h2>
+            <p className="text-[#4A4640] text-sm mt-1">{plan.blurb}</p>
+            <p className="text-4xl font-bold text-[#1B3A6B] mt-4">
+              {plan.price}
+              <span className="text-base font-normal text-[#5E5852]">/mo</span>
+            </p>
+            <p className="text-sm text-[#5E5852] mt-1">or {plan.annual}/yr (save 10%)</p>
+            <ul className="mt-5 space-y-2 text-sm text-[#1A1814]">
+              {plan.features.map(f => (
+                <li key={f} className="flex gap-2">
+                  <span className="text-[#1A7A6A] font-bold">✓</span>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
             <Link
-              href={`/enroll?plan=${plan.tier}`}
-              className={`mt-5 block w-full py-2.5 rounded-lg font-medium text-sm transition ${
+              href="/signup"
+              className={`mt-6 block w-full py-3 rounded-lg font-medium text-center transition ${
                 plan.highlight
                   ? 'bg-[#1A7A6A] text-white hover:bg-[#1B3A6B]'
-                  : 'border border-gray-300 text-gray-700 hover:bg-gray-50'
+                  : 'bg-[#1B3A6B] text-white hover:bg-[#122848]'
               }`}
             >
-              Get Started
+              Get Started with {plan.name}
             </Link>
           </div>
         ))}
       </div>
 
-      {/* Feature comparison table */}
-      <div className="overflow-x-auto rounded-xl border border-gray-200">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="bg-gray-50 border-b border-gray-200">
-              <th className="text-left px-6 py-3 font-semibold text-gray-700 w-1/2">Feature</th>
-              <th className="text-center px-4 py-3 font-semibold text-gray-700">Basic</th>
-              <th className="text-center px-4 py-3 font-semibold text-[#1B3A6B] bg-[#E8F5F4]">Complete</th>
-              <th className="text-center px-4 py-3 font-semibold text-[#1B3A6B]">Premier</th>
-            </tr>
-          </thead>
-          <tbody>
-            {categories.map(cat => (
-              <>
-                <tr key={`cat-${cat}`} className="bg-gray-50 border-t border-b border-gray-100">
-                  <td colSpan={4} className="px-6 py-2 text-xs font-semibold uppercase tracking-wider text-gray-400 capitalize">{cat}</td>
-                </tr>
-                {rows.filter(r => r.category === cat).map((row, i) => (
-                  <tr key={i} className="border-b border-gray-100 hover:bg-gray-50 transition">
-                    <td className="px-6 py-3 text-gray-700">{row.feature}</td>
-                    <td className="px-4 py-3 text-center text-gray-600">{row.basic}</td>
-                    <td className="px-4 py-3 text-center text-[#1B3A6B] bg-[#E8F5F4]/50 font-medium">{row.complete}</td>
-                    <td className="px-4 py-3 text-center text-[#1B3A6B]">{row.premier}</td>
-                  </tr>
-                ))}
-              </>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <p className="text-center text-sm text-gray-400 mt-8">
-        Questions? <a href="mailto:welcome@thriveathome.app" className="underline">Contact us</a> — we&apos;re happy to help you choose.
+      <p className="text-center text-sm text-[#5E5852]">
+        Questions? Call (650) 760-9680 or email{' '}
+        <a href="mailto:welcome@thriveathome.app" className="underline text-[#1B3A6B]">
+          welcome@thriveathome.app
+        </a>
+        .
       </p>
     </main>
   )
