@@ -44,6 +44,7 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  if (process.env.ADDONS_ENABLED !== 'true') return Response.json({ error: 'Add-ons are not available yet.' }, { status: 503 })
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
@@ -147,6 +148,7 @@ export async function POST(req: Request) {
 }
 
 export async function PATCH(req: Request) {
+  if (process.env.ADDONS_ENABLED !== 'true') return Response.json({ error: 'Add-ons are not available yet.' }, { status: 503 })
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
