@@ -1846,7 +1846,7 @@ function TrendsTab() {
 
   const metrics: { key: keyof TrendBucket; label: string; color: string }[] = [
     { key: 'service_volume', label: 'Service requests', color: 'var(--color-teal)' },
-    { key: 'volunteer_hours', label: 'Volunteer hours', color: '#7C3AED' },
+    { key: 'volunteer_hours', label: 'Volunteer hours', color: '#1A7A6A' },
     { key: 'new_members', label: 'New members', color: '#2563EB' },
     { key: 'needs_posted', label: 'Needs posted', color: '#F59E0B' },
   ]

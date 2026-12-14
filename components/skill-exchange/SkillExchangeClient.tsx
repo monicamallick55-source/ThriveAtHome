@@ -30,7 +30,7 @@ const DELIVERY = [
 const CATEGORY_COLORS: Record<string, string> = {
   cooking: '#E8703A',
   language: '#2A5298',
-  music: '#7C3AED',
+  music: '#1A7A6A',
   crafts: '#D97706',
   gardening: '#1A7A6A',
   technology: '#0F766E',

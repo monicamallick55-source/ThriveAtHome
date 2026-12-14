@@ -1398,7 +1398,7 @@ function CompanionCard({ companion, onBooked }: { companion: Companion; onBooked
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '14px' }}>
           {serviceLabels.map((label) => (
-            <span key={label} style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 500, color: '#9d4edd', backgroundColor: '#f8f4ff', border: '1px solid #e9d5ff', borderRadius: '20px', padding: '3px 10px' }}>
+            <span key={label} style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 500, color: '#9d4edd', backgroundColor: '#f8f4ff', border: '1px solid #E8F5F4', borderRadius: '20px', padding: '3px 10px' }}>
               {label}
             </span>
           ))}
@@ -1500,7 +1500,7 @@ function CompanionMarketplaceSection({ onBooked }: { onBooked: (b: ServiceBookin
           )}
           {companions && companions.length > 0 && (
             <>
-              <div style={{ backgroundColor: '#f8f4ff', border: '1px solid #e9d5ff', borderRadius: 'var(--radius-lg)', padding: '14px 18px', marginBottom: '20px' }}>
+              <div style={{ backgroundColor: '#f8f4ff', border: '1px solid #E8F5F4', borderRadius: 'var(--radius-lg)', padding: '14px 18px', marginBottom: '20px' }}>
                 <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#4a1d6d', margin: 0, lineHeight: 1.6 }}>
                   <strong>How it works:</strong> Browse companions below, choose a session type and time, and your navigator will confirm the booking. Payment is collected after the session. All companions are background-checked and trained.
                 </p>

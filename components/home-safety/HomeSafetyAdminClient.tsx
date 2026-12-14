@@ -37,8 +37,8 @@ const STATUS_COLORS: Record<string, string> = {
   applied: 'bg-blue-100 text-blue-700',
   waitlisted: 'bg-yellow-100 text-yellow-700',
   enrolled: 'bg-green-100 text-green-700',
-  training_scheduled: 'bg-purple-100 text-purple-700',
-  inspected: 'bg-indigo-100 text-indigo-700',
+  training_scheduled: 'bg-[#E8F5F4] text-[#1B3A6B]',
+  inspected: 'bg-[#E8F5F4] text-[#1B3A6B]',
   proposal_sent: 'bg-orange-100 text-orange-700',
   work_in_progress: 'bg-teal-100 text-teal-700',
   complete: 'bg-green-200 text-green-800',
@@ -222,11 +222,11 @@ export default function HomeSafetyAdminClient({ programs, enrollments, volunteer
                     )}
                     {enr.status === 'enrolled' && (
                       <button onClick={() => updateEnrollmentStatus(enr.id, 'training_scheduled')} disabled={saving}
-                        className="text-xs px-3 py-1.5 bg-purple-600 text-white rounded-lg">Mark training scheduled</button>
+                        className="text-xs px-3 py-1.5 bg-[#1A7A6A] text-white rounded-lg">Mark training scheduled</button>
                     )}
                     {enr.status === 'training_scheduled' && (
                       <button onClick={() => updateEnrollmentStatus(enr.id, 'inspected')} disabled={saving}
-                        className="text-xs px-3 py-1.5 bg-indigo-600 text-white rounded-lg">Mark inspected</button>
+                        className="text-xs px-3 py-1.5 bg-[#1A7A6A] text-white rounded-lg">Mark inspected</button>
                     )}
                     {enr.status === 'inspected' && !enr.proposals?.length && (
                       <button onClick={() => { setSelectedEnrollment(enr); setShowProposalBuilder(true) }}

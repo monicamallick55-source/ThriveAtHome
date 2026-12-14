@@ -576,7 +576,7 @@ export default function HomePage() {
                 <div style={{ display: 'flex', gap: '24px', flexWrap: 'wrap' }}>
                   {['SCSEP job placement', 'Skill-exchange teaching', 'Paid companion roles', 'Volunteer leadership', 'Benefits-safe income guidance'].map(f => (
                     <div key={f} style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                      <CheckIcon color="#7c3aed" />
+                      <CheckIcon color="#1A7A6A" />
                       <span style={{ ...bodyText, fontSize: '14px', margin: 0 }}>{f}</span>
                     </div>
                   ))}
@@ -678,7 +678,7 @@ export default function HomePage() {
                 </div>
               </div>
               {/* Volunteers */}
-              <div style={{ ...card, borderTop: '3px solid #7c3aed' }}>
+              <div style={{ ...card, borderTop: '3px solid #1A7A6A' }}>
                 <div style={{ fontSize: '40px', marginBottom: '12px' }}>🙋</div>
                 <h3 style={{ ...heading3, fontSize: '24px', marginBottom: '16px' }}>For volunteers</h3>
                 {[
@@ -692,12 +692,12 @@ export default function HomePage() {
                   'Make a friend, not just complete a task',
                 ].map(i => (
                   <div key={i} style={{ display: 'flex', gap: '10px', marginBottom: '10px' }}>
-                    <CheckIcon color="#7c3aed" />
+                    <CheckIcon color="#1A7A6A" />
                     <span style={{ ...bodyText, fontSize: '15px', margin: 0 }}>{i}</span>
                   </div>
                 ))}
                 <div style={{ marginTop: '20px' }}>
-                  <Link href="/for-volunteers" style={{ ...bodyText, color: '#7c3aed', fontWeight: 600, textDecoration: 'none', fontSize: '16px' }}>
+                  <Link href="/for-volunteers" style={{ ...bodyText, color: '#1A7A6A', fontWeight: 600, textDecoration: 'none', fontSize: '16px' }}>
                     Become a buddy →
                   </Link>
                 </div>

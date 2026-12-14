@@ -307,8 +307,8 @@ export function Step3Safety({ data, onChange, isSelf = false }: Props) {
       {/* Grief Welcome Path */}
       <div
         style={{
-          backgroundColor: '#FAF5FF',
-          border: '1.5px solid #E9D5FF',
+          backgroundColor: '#E8F5F4',
+          border: '1.5px solid #E8F5F4',
           borderRadius: 'var(--radius-lg)',
           padding: '20px 24px',
           display: 'flex',
@@ -350,7 +350,7 @@ export function Step3Safety({ data, onChange, isSelf = false }: Props) {
                   flex: 1,
                   border: 'none',
                   borderRadius: 'var(--radius-sm)',
-                  backgroundColor: isSelected ? (option.value === 'true' ? '#7C3AED' : 'white') : 'transparent',
+                  backgroundColor: isSelected ? (option.value === 'true' ? '#1A7A6A' : 'white') : 'transparent',
                   color: isSelected ? (option.value === 'true' ? 'white' : 'var(--color-navy)') : 'var(--color-text-muted)',
                   fontSize: '17px',
                   fontFamily: 'var(--font-body)',
@@ -370,7 +370,7 @@ export function Step3Safety({ data, onChange, isSelf = false }: Props) {
           <div
             style={{
               backgroundColor: 'white',
-              border: '1px solid #E9D5FF',
+              border: '1px solid #E8F5F4',
               borderRadius: 'var(--radius-md)',
               padding: '16px 18px',
               display: 'flex',
@@ -378,7 +378,7 @@ export function Step3Safety({ data, onChange, isSelf = false }: Props) {
               gap: '14px',
             }}
           >
-            <p style={{ fontSize: '16px', color: '#6B21A8', fontFamily: 'var(--font-body)', margin: 0, lineHeight: 1.5 }}>
+            <p style={{ fontSize: '16px', color: '#1B3A6B', fontFamily: 'var(--font-body)', margin: 0, lineHeight: 1.5 }}>
               We&rsquo;re so sorry for your loss. Our team will be in touch personally.
             </p>
             <div>

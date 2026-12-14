@@ -154,7 +154,7 @@ export default function UniversityAdminPage() {
         <button data-testid="export-btn" onClick={exportCSV} className="border border-gray-300 text-gray-700 px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-50">⬇ Export CSV</button>
         <button
           onClick={() => setShowCreateModal(true)}
-          className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700"
+          className="bg-[#1A7A6A] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#1B3A6B]"
         >
           + Add Program
         </button>
@@ -168,17 +168,17 @@ export default function UniversityAdminPage() {
 
       {/* Summary stats */}
       <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="bg-indigo-50 rounded-xl p-4 text-center">
-          <div className="text-3xl font-bold text-indigo-700">{totalHours}</div>
-          <div className="text-sm text-indigo-600 mt-1">Total Hours Logged</div>
+        <div className="bg-[#E8F5F4] rounded-xl p-4 text-center">
+          <div className="text-3xl font-bold text-[#1B3A6B]">{totalHours}</div>
+          <div className="text-sm text-[#1A7A6A] mt-1">Total Hours Logged</div>
         </div>
         <div className="bg-green-50 rounded-xl p-4 text-center">
           <div className="text-3xl font-bold text-green-700">{verifiedHours}</div>
           <div className="text-sm text-green-600 mt-1">Verified Hours</div>
         </div>
-        <div className="bg-purple-50 rounded-xl p-4 text-center">
-          <div className="text-3xl font-bold text-purple-700">{myApps.filter(a => a.status === 'approved').length}</div>
-          <div className="text-sm text-purple-600 mt-1">Active Programs</div>
+        <div className="bg-[#E8F5F4] rounded-xl p-4 text-center">
+          <div className="text-3xl font-bold text-[#1B3A6B]">{myApps.filter(a => a.status === 'approved').length}</div>
+          <div className="text-sm text-[#1A7A6A] mt-1">Active Programs</div>
         </div>
       </div>
 
@@ -209,7 +209,7 @@ export default function UniversityAdminPage() {
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="font-semibold text-gray-900">{p.name}</h3>
-                    <span className="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">
+                    <span className="text-xs bg-[#E8F5F4] text-[#1B3A6B] px-2 py-0.5 rounded-full">
                       {TYPE_LABELS[p.program_type] ?? p.program_type}
                     </span>
                   </div>
@@ -217,7 +217,7 @@ export default function UniversityAdminPage() {
                 </div>
                 <button
                   onClick={() => { setApplyTarget(p); setApplyNote('') }}
-                  className="bg-indigo-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-indigo-700"
+                  className="bg-[#1A7A6A] text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-[#1B3A6B]"
                 >
                   Apply
                 </button>
@@ -270,7 +270,7 @@ export default function UniversityAdminPage() {
                 {h.notes && <p className="text-xs text-gray-400 mt-1">{h.notes}</p>}
               </div>
               <div className="text-right">
-                <p className="text-xl font-bold text-indigo-700">{h.hours}h</p>
+                <p className="text-xl font-bold text-[#1B3A6B]">{h.hours}h</p>
                 <p className="text-xs text-gray-400">{new Date(h.service_date).toLocaleDateString()}</p>
                 <span className={`text-xs px-2 py-0.5 rounded-full ${h.verified ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}`}>
                   {h.verified ? 'Verified' : 'Pending'}
@@ -301,7 +301,7 @@ export default function UniversityAdminPage() {
               <button onClick={() => setApplyTarget(null)} className="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg text-sm">
                 Cancel
               </button>
-              <button onClick={applyToProgram} disabled={saving} className="flex-1 bg-indigo-600 text-white py-2 rounded-lg text-sm disabled:opacity-50">
+              <button onClick={applyToProgram} disabled={saving} className="flex-1 bg-[#1A7A6A] text-white py-2 rounded-lg text-sm disabled:opacity-50">
                 {saving ? 'Submitting…' : 'Submit Application'}
               </button>
             </div>
@@ -377,7 +377,7 @@ export default function UniversityAdminPage() {
                 Cancel
               </button>
               <button onClick={createProgram} disabled={saving || !form.university_name || !form.name}
-                className="flex-1 bg-indigo-600 text-white py-2 rounded-lg text-sm disabled:opacity-50">
+                className="flex-1 bg-[#1A7A6A] text-white py-2 rounded-lg text-sm disabled:opacity-50">
                 {saving ? 'Creating…' : 'Create Program'}
               </button>
             </div>

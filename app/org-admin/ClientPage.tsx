@@ -188,8 +188,8 @@ export default function OrgAdminPage() {
           <button key={t.id} onClick={() => setTab(t.id)} style={{
             padding: '10px 18px', border: 'none', background: 'none', cursor: 'pointer', whiteSpace: 'nowrap',
             fontWeight: tab === t.id ? 700 : 400, fontSize: '0.875rem',
-            color: tab === t.id ? '#6366f1' : '#6b7280',
-            borderBottom: tab === t.id ? '2px solid #6366f1' : '2px solid transparent',
+            color: tab === t.id ? '#1A7A6A' : '#6b7280',
+            borderBottom: tab === t.id ? '2px solid #1A7A6A' : '2px solid transparent',
             marginBottom: -2,
           }}>
             {t.label}
@@ -201,12 +201,12 @@ export default function OrgAdminPage() {
       {tab === 'overview' && stats && (
         <div>
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 24 }}>
-            <StatCard label="Total Members" value={stats.total_members} color="#6366f1" />
+            <StatCard label="Total Members" value={stats.total_members} color="#1A7A6A" />
             <StatCard label="Active Members" value={stats.active_members} sub={`${Math.round((stats.active_members / Math.max(stats.total_members, 1)) * 100)}% active`} color="#10b981" />
             <StatCard label="Pending Invites" value={stats.pending_invitations} color="#f59e0b" />
             <StatCard label="Calls This Month" value={stats.calls_this_month} color="#3b82f6" />
             {stats.avg_wellbeing_score !== undefined && (
-              <StatCard label="Avg Wellbeing" value={`${stats.avg_wellbeing_score.toFixed(1)}/10`} color="#8b5cf6" />
+              <StatCard label="Avg Wellbeing" value={`${stats.avg_wellbeing_score.toFixed(1)}/10`} color="#1A7A6A" />
             )}
           </div>
 
@@ -220,7 +220,7 @@ export default function OrgAdminPage() {
               <div style={{
                 height: '100%', borderRadius: 99,
                 width: `${Math.min((stats.seats_used / stats.seats_total) * 100, 100)}%`,
-                background: stats.seats_used / stats.seats_total > 0.9 ? '#ef4444' : '#6366f1',
+                background: stats.seats_used / stats.seats_total > 0.9 ? '#ef4444' : '#1A7A6A',
               }} />
             </div>
             {stats.seats_used >= stats.seats_total && (
@@ -352,7 +352,7 @@ export default function OrgAdminPage() {
                 <option value="viewer">Viewer (read-only)</option>
               </select>
               <button onClick={inviteAdmin} disabled={inviting || !inviteEmail}
-                style={{ padding: '9px 20px', border: 'none', borderRadius: 8, background: inviting || !inviteEmail ? '#e5e7eb' : '#6366f1', color: inviting || !inviteEmail ? '#9ca3af' : '#fff', fontWeight: 700, fontSize: '0.875rem', cursor: inviting || !inviteEmail ? 'default' : 'pointer' }}>
+                style={{ padding: '9px 20px', border: 'none', borderRadius: 8, background: inviting || !inviteEmail ? '#e5e7eb' : '#1A7A6A', color: inviting || !inviteEmail ? '#9ca3af' : '#fff', fontWeight: 700, fontSize: '0.875rem', cursor: inviting || !inviteEmail ? 'default' : 'pointer' }}>
                 {inviting ? 'Sending…' : 'Send Invite'}
               </button>
             </div>
@@ -372,8 +372,8 @@ export default function OrgAdminPage() {
                 <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                   <span style={{
                     fontSize: '0.75rem', fontWeight: 700, padding: '2px 10px', borderRadius: 99,
-                    background: a.role === 'owner' ? '#fef3c7' : a.role === 'admin' ? '#ede9fe' : '#f3f4f6',
-                    color: a.role === 'owner' ? '#92400e' : a.role === 'admin' ? '#5b21b6' : '#6b7280',
+                    background: a.role === 'owner' ? '#fef3c7' : a.role === 'admin' ? '#E8F5F4' : '#f3f4f6',
+                    color: a.role === 'owner' ? '#92400e' : a.role === 'admin' ? '#1B3A6B' : '#6b7280',
                   }}>{a.role}</span>
                   {a.role !== 'owner' && (
                     <button onClick={() => removeAdmin(a.id)}
@@ -416,7 +416,7 @@ export default function OrgAdminPage() {
               style={{ display: 'none' }} id="csv-upload"
             />
             <label htmlFor="csv-upload"
-              style={{ padding: '10px 24px', border: 'none', borderRadius: 8, background: '#6366f1', color: '#fff', fontWeight: 700, fontSize: '0.875rem', cursor: 'pointer', display: 'inline-block' }}>
+              style={{ padding: '10px 24px', border: 'none', borderRadius: 8, background: '#1A7A6A', color: '#fff', fontWeight: 700, fontSize: '0.875rem', cursor: 'pointer', display: 'inline-block' }}>
               Choose CSV File
             </label>
           </div>
@@ -467,10 +467,10 @@ Robert,Williams,rwilliams@email.com,555-234-5678,1938-11-02`}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <div>
                   <div style={{ fontSize: '0.78rem', color: '#6b7280', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Current Plan</div>
-                  <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#6366f1', marginTop: 4 }}>{stats.plan_name}</div>
+                  <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#1A7A6A', marginTop: 4 }}>{stats.plan_name}</div>
                 </div>
                 <button onClick={() => window.open('/api/org-admin/billing/portal', '_blank')}
-                  style={{ padding: '8px 16px', border: '1px solid #6366f1', borderRadius: 8, color: '#6366f1', background: '#fff', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}>
+                  style={{ padding: '8px 16px', border: '1px solid #1A7A6A', borderRadius: 8, color: '#1A7A6A', background: '#fff', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}>
                   Manage Billing
                 </button>
               </div>
@@ -483,7 +483,7 @@ Robert,Williams,rwilliams@email.com,555-234-5678,1938-11-02`}
             </div>
           )}
           <div style={{ padding: '16px', background: '#f9fafb', borderRadius: 12, border: '1px solid #e5e7eb', fontSize: '0.82rem', color: '#6b7280' }}>
-            Need more seats or a different plan? Contact <a href="mailto:partnerships@thrivathome.com" style={{ color: '#6366f1', fontWeight: 700 }}>partnerships@thrivathome.com</a> and your account manager will help within one business day.
+            Need more seats or a different plan? Contact <a href="mailto:partnerships@thrivathome.com" style={{ color: '#1A7A6A', fontWeight: 700 }}>partnerships@thrivathome.com</a> and your account manager will help within one business day.
           </div>
         </div>
       )}
@@ -545,7 +545,7 @@ function OrgEmailTemplatesPanel({ org, onSave }: { org: Org | null; onSave: (msg
   if (editing) {
     return (
       <div>
-        <button onClick={() => setEditing(null)} style={{ background: 'none', border: 'none', color: '#6366f1', cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem', padding: 0, marginBottom: 20 }}>
+        <button onClick={() => setEditing(null)} style={{ background: 'none', border: 'none', color: '#1A7A6A', cursor: 'pointer', fontWeight: 600, fontSize: '0.9rem', padding: 0, marginBottom: 20 }}>
           ← Back to templates
         </button>
         <div style={{ fontWeight: 700, fontSize: '1rem', color: '#1f2937', marginBottom: 18 }}>
@@ -579,7 +579,7 @@ function OrgEmailTemplatesPanel({ org, onSave }: { org: Org | null; onSave: (msg
               style={{ width: '100%', padding: '10px 12px', border: '1px solid #d1d5db', borderRadius: 8, fontSize: '0.82rem', fontFamily: 'monospace', resize: 'vertical', boxSizing: 'border-box' }} />
           </div>
           <button onClick={saveTemplate} disabled={saving}
-            style={{ padding: '11px 0', border: 'none', borderRadius: 8, background: saving ? '#e5e7eb' : '#6366f1', color: saving ? '#9ca3af' : '#fff', fontWeight: 700, fontSize: '0.9rem', cursor: saving ? 'default' : 'pointer' }}>
+            style={{ padding: '11px 0', border: 'none', borderRadius: 8, background: saving ? '#e5e7eb' : '#1A7A6A', color: saving ? '#9ca3af' : '#fff', fontWeight: 700, fontSize: '0.9rem', cursor: saving ? 'default' : 'pointer' }}>
             {saving ? 'Saving…' : 'Save Template'}
           </button>
         </div>

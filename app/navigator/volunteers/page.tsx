@@ -37,7 +37,7 @@ export default async function VolunteersAdminPage() {
               { key: 'american_legion', label: 'American Legion', color: 'bg-blue-50 border-blue-200 text-blue-800' },
               { key: 'dav', label: 'DAV', color: 'bg-green-50 border-green-200 text-green-800' },
               { key: 'amvets', label: 'AMVETS', color: 'bg-yellow-50 border-yellow-200 text-yellow-800' },
-              { key: 'moaa', label: 'MOAA', color: 'bg-purple-50 border-purple-200 text-purple-800' },
+              { key: 'moaa', label: 'MOAA', color: 'bg-[#E8F5F4] border-[#E8F5F4] text-[#1B3A6B]' },
               { key: 'uso', label: 'USO', color: 'bg-orange-50 border-orange-200 text-orange-800' },
             ].map(vso => (
               <div key={vso.key} className={`rounded-lg border px-3 py-2 text-sm font-medium ${vso.color}`}>

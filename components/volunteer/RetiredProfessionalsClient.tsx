@@ -81,8 +81,8 @@ export function RetiredProfessionalsClient({ professionals }: Props) {
         {/* Become a professional volunteer CTA */}
         <div
           style={{
-            backgroundColor: '#EEF2FF',
-            border: '1.5px solid #C7D2FE',
+            backgroundColor: '#E8F5F4',
+            border: '1.5px solid #E8F5F4',
             borderRadius: '12px',
             padding: '20px 24px',
             marginBottom: '32px',
@@ -94,17 +94,17 @@ export function RetiredProfessionalsClient({ professionals }: Props) {
           }}
         >
           <div>
-            <p style={{ fontWeight: 600, color: '#3730A3', fontFamily: 'var(--font-body)', fontSize: '16px', margin: 0 }}>
+            <p style={{ fontWeight: 600, color: '#1B3A6B', fontFamily: 'var(--font-body)', fontSize: '16px', margin: 0 }}>
               Are you a retired professional?
             </p>
-            <p style={{ color: '#4338CA', fontFamily: 'var(--font-body)', fontSize: '14px', margin: '4px 0 0' }}>
+            <p style={{ color: '#1B3A6B', fontFamily: 'var(--font-body)', fontSize: '14px', margin: '4px 0 0' }}>
               Share your expertise and make a lasting difference in a senior&apos;s life.
             </p>
           </div>
           <a
             href="/volunteer/apply?track=professional"
             style={{
-              backgroundColor: '#4F46E5',
+              backgroundColor: '#1A7A6A',
               color: 'white',
               padding: '12px 24px',
               borderRadius: '8px',
@@ -150,7 +150,7 @@ export function RetiredProfessionalsClient({ professionals }: Props) {
                       width: '48px',
                       height: '48px',
                       borderRadius: '50%',
-                      backgroundColor: '#EEF2FF',
+                      backgroundColor: '#E8F5F4',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -176,8 +176,8 @@ export function RetiredProfessionalsClient({ professionals }: Props) {
                   <span
                     style={{
                       display: 'inline-block',
-                      backgroundColor: '#EEF2FF',
-                      color: '#4338CA',
+                      backgroundColor: '#E8F5F4',
+                      color: '#1B3A6B',
                       padding: '4px 10px',
                       borderRadius: '20px',
                       fontSize: '12px',

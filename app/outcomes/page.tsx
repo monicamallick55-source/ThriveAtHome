@@ -83,8 +83,8 @@ export default async function OutcomesPage() {
       value: stats.activeCircles.toLocaleString(),
       description: 'Cultural and interest-based circles fostering belonging',
       icon: '🌍',
-      color: '#6b21a8',
-      bg: '#faf5ff',
+      color: '#1B3A6B',
+      bg: '#E8F5F4',
     },
     {
       label: 'Total catch-up calls',

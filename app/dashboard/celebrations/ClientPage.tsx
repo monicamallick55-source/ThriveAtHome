@@ -58,7 +58,7 @@ const OCCASIONS = [
 function statusBadge(status: string) {
   const map: Record<string, { label: string; bg: string; color: string }> = {
     pending:           { label: 'Pending',          bg: '#fef3c7', color: '#92400e' },
-    navigator_review:  { label: 'Under Review',     bg: '#ede9fe', color: '#5b21b6' },
+    navigator_review:  { label: 'Under Review',     bg: '#E8F5F4', color: '#1B3A6B' },
     confirmed:         { label: 'Confirmed ✓',      bg: '#d1fae5', color: '#065f46' },
     completed:         { label: 'Completed 🎉',     bg: '#d1fae5', color: '#065f46' },
     cancelled:         { label: 'Cancelled',        bg: '#fee2e2', color: '#991b1b' },
@@ -283,7 +283,7 @@ export default function ClientPage() {
                   <button key={t.id} onClick={() => setTier(t.id)}
                     style={{
                       border: `2px solid ${tier === t.id ? 'var(--color-teal)' : '#e5e7eb'}`,
-                      borderRadius: 12, padding: '14px 16px', background: tier === t.id ? '#f5f3ff' : '#fff',
+                      borderRadius: 12, padding: '14px 16px', background: tier === t.id ? '#E8F5F4' : '#fff',
                       cursor: 'pointer', textAlign: 'left',
                     }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>

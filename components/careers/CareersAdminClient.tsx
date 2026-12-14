@@ -266,7 +266,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                   <span className="text-[10px] text-gray-400">{WORK_TYPE_LABELS[opp.work_type]}</span>
                   {opp.remote_ok && <span className="text-[10px] text-blue-500">Remote OK</span>}
                   {countMap[opp.id] && (
-                    <span className="text-[10px] text-purple-600 ml-auto">{countMap[opp.id]} interested</span>
+                    <span className="text-[10px] text-[#1A7A6A] ml-auto">{countMap[opp.id]} interested</span>
                   )}
                 </div>
               </div>
@@ -531,7 +531,7 @@ export default function CareersAdminClient({ opportunities: initial, interestCou
                     <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">Industries</p>
                     <div className="flex flex-wrap gap-1">
                       {selected.industries!.map(s => (
-                        <span key={s} className="text-xs bg-purple-50 text-purple-700 px-2 py-0.5 rounded-full">{s}</span>
+                        <span key={s} className="text-xs bg-[#E8F5F4] text-[#1B3A6B] px-2 py-0.5 rounded-full">{s}</span>
                       ))}
                     </div>
                   </div>

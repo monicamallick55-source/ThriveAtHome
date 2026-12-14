@@ -37,7 +37,7 @@ export default function StartTransitionPlanPage() {
       <div style={{ fontSize: '2.5rem', marginBottom: 16 }}>✅</div>
       <h1 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#1f2937' }}>Transition plan started</h1>
       <p style={{ color: '#6b7280', marginBottom: 24 }}>The member's navigator task has been created.</p>
-      <Link href="/navigator" style={{ padding: '10px 24px', background: '#6366f1', color: '#fff', borderRadius: 10, textDecoration: 'none', fontWeight: 700 }}>← Back to portal</Link>
+      <Link href="/navigator" style={{ padding: '10px 24px', background: '#1A7A6A', color: '#fff', borderRadius: 10, textDecoration: 'none', fontWeight: 700 }}>← Back to portal</Link>
     </div>
   )
 
@@ -52,7 +52,7 @@ export default function StartTransitionPlanPage() {
           <label style={{ display: 'block', fontWeight: 600, fontSize: '0.85rem', color: '#374151', marginBottom: 10 }}>Plan type</label>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {PLAN_TYPES.map(p => (
-              <label key={p.id} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '12px 14px', border: planType === p.id ? '2px solid #6366f1' : '1px solid #e5e7eb', borderRadius: 10, cursor: 'pointer', background: planType === p.id ? '#eff6ff' : '#fff' }}>
+              <label key={p.id} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '12px 14px', border: planType === p.id ? '2px solid #1A7A6A' : '1px solid #e5e7eb', borderRadius: 10, cursor: 'pointer', background: planType === p.id ? '#eff6ff' : '#fff' }}>
                 <input type="radio" name="plan_type" value={p.id} checked={planType === p.id} onChange={() => setPlanType(p.id)} style={{ marginTop: 2 }} />
                 <div>
                   <div style={{ fontWeight: 700, color: '#1f2937', fontSize: '0.875rem' }}>{p.label}</div>
@@ -78,7 +78,7 @@ export default function StartTransitionPlanPage() {
         {status === 'error' && <p style={{ color: '#dc2626', fontSize: '0.82rem', margin: 0 }}>Something went wrong. Please try again.</p>}
 
         <button type="submit" disabled={!planType || !memberId || status === 'saving'}
-          style={{ padding: '12px 24px', background: !planType || !memberId ? '#e5e7eb' : '#6366f1', color: !planType || !memberId ? '#9ca3af' : '#fff', border: 'none', borderRadius: 10, fontWeight: 700, fontSize: '0.95rem', cursor: !planType || !memberId ? 'not-allowed' : 'pointer' }}>
+          style={{ padding: '12px 24px', background: !planType || !memberId ? '#e5e7eb' : '#1A7A6A', color: !planType || !memberId ? '#9ca3af' : '#fff', border: 'none', borderRadius: 10, fontWeight: 700, fontSize: '0.95rem', cursor: !planType || !memberId ? 'not-allowed' : 'pointer' }}>
           {status === 'saving' ? 'Starting plan…' : 'Start transition plan'}
         </button>
       </form>

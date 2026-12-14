@@ -25,7 +25,7 @@ export default function SeniorCenterAdminPage() {
           <div style={{ background:'#fff', border:'1px solid #e5e7eb', borderRadius:12, padding:24 }}>
             <h2 style={{ fontSize:'1rem', fontWeight:700, color:'#1f2937', margin:'0 0 12px' }}>Quick Actions</h2>
             <div style={{ display:'flex', gap:12 }}>
-              <a href="/senior-center-admin/members" style={{ padding:'10px 20px', background:'#6366f1', color:'#fff', borderRadius:8, textDecoration:'none', fontSize:'0.875rem', fontWeight:600 }}>Manage Members</a>
+              <a href="/senior-center-admin/members" style={{ padding:'10px 20px', background:'#1A7A6A', color:'#fff', borderRadius:8, textDecoration:'none', fontSize:'0.875rem', fontWeight:600 }}>Manage Members</a>
               <a href="/senior-center-admin/reports" style={{ padding:'10px 20px', background:'#fff', border:'1px solid #e5e7eb', color:'#374151', borderRadius:8, textDecoration:'none', fontSize:'0.875rem' }}>Reports</a>
             </div>
           </div>

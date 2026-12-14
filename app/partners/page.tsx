@@ -9,7 +9,7 @@ export default function PartnersPage() {
           <a key={cat} href={`/partners?category=${encodeURIComponent(cat)}`} style={{ background: '#f9fafb', border: '1px solid #e5e7eb', borderRadius: 12, padding: '20px', textDecoration: 'none', color: '#111827', fontWeight: 500 }}>{cat}</a>
         ))}
       </div>
-      <p style={{ color: '#9ca3af', fontSize: 14, textAlign: 'center' }}>Partner listings are being verified. <a href="/contact" style={{ color: '#6366f1' }}>Become a partner →</a></p>
+      <p style={{ color: '#9ca3af', fontSize: 14, textAlign: 'center' }}>Partner listings are being verified. <a href="/contact" style={{ color: '#1A7A6A' }}>Become a partner →</a></p>
     </main>
   )
 }

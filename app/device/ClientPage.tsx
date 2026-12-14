@@ -131,7 +131,7 @@ export default function DevicePage() {
         style={{
           display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
           width: '100%', maxWidth: 560, padding: '28px 16px', borderRadius: 20, marginBottom: 20,
-          background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+          background: 'linear-gradient(135deg, #1A7A6A, #1A7A6A)',
           border: 'none', cursor: 'pointer', boxShadow: '0 8px 24px rgba(99,102,241,0.35)',
         }}>
         <div style={{ fontSize: '3rem', marginBottom: 8 }}>📞</div>

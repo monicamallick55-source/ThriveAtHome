@@ -37,7 +37,7 @@ export default function OrgAdminSupportPage() {
       <div style={{ fontSize: '3rem', marginBottom: 16 }}>✅</div>
       <h1 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#1f2937', margin: '0 0 12px' }}>Ticket submitted</h1>
       <p style={{ color: '#6b7280', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: 24 }}>Our partner success team will respond within {priority === 'urgent' ? '2 hours' : '24 hours'}.<br/>For critical issues call Jordan: <strong>{process.env.NEXT_PUBLIC_PHONE_JORDAN ?? '1-800-TAH-B2BP'}</strong>.</p>
-      <a href="/org-admin" style={{ display: 'inline-block', padding: '10px 24px', background: '#6366f1', color: '#fff', borderRadius: 8, fontWeight: 700, textDecoration: 'none' }}>Back to portal</a>
+      <a href="/org-admin" style={{ display: 'inline-block', padding: '10px 24px', background: '#1A7A6A', color: '#fff', borderRadius: 8, fontWeight: 700, textDecoration: 'none' }}>Back to portal</a>
     </div>
   )
   return (
@@ -59,8 +59,8 @@ export default function OrgAdminSupportPage() {
               <label style={{ display: 'block', fontWeight: 600, fontSize: '0.85rem', color: '#374151', marginBottom: 6 }}>Priority</label>
               <div style={{ display: 'flex', gap: 10 }}>
                 {PRIORITIES.map(p => (
-                  <label key={p.value} style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 8, padding: '10px 12px', borderRadius: 8, cursor: 'pointer', fontSize: '0.8rem', border: priority === p.value ? '2px solid #6366f1' : '1px solid #e5e7eb', background: priority === p.value ? '#eef2ff' : '#fff', fontWeight: priority === p.value ? 600 : 400, color: '#1f2937' }}>
-                    <input type="radio" name="priority" value={p.value} checked={priority === p.value} onChange={() => setPriority(p.value)} style={{ accentColor: '#6366f1' }} />
+                  <label key={p.value} style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 8, padding: '10px 12px', borderRadius: 8, cursor: 'pointer', fontSize: '0.8rem', border: priority === p.value ? '2px solid #1A7A6A' : '1px solid #e5e7eb', background: priority === p.value ? '#E8F5F4' : '#fff', fontWeight: priority === p.value ? 600 : 400, color: '#1f2937' }}>
+                    <input type="radio" name="priority" value={p.value} checked={priority === p.value} onChange={() => setPriority(p.value)} style={{ accentColor: '#1A7A6A' }} />
                     {p.label}
                   </label>
                 ))}
@@ -76,7 +76,7 @@ export default function OrgAdminSupportPage() {
             </div>
             {error && <p style={{ color: '#ef4444', fontSize: '0.82rem', margin: 0 }}>{error}</p>}
             {status === 'error' && <p style={{ color: '#ef4444', fontSize: '0.82rem', margin: 0 }}>Something went wrong — please try again or call Jordan.</p>}
-            <button type="submit" disabled={status === 'sending'} style={{ padding: '12px 24px', background: status === 'sending' ? '#a5b4fc' : '#6366f1', color: '#fff', border: 'none', borderRadius: 10, fontWeight: 700, fontSize: '0.95rem', cursor: status === 'sending' ? 'not-allowed' : 'pointer' }}>
+            <button type="submit" disabled={status === 'sending'} style={{ padding: '12px 24px', background: status === 'sending' ? '#a5b4fc' : '#1A7A6A', color: '#fff', border: 'none', borderRadius: 10, fontWeight: 700, fontSize: '0.95rem', cursor: status === 'sending' ? 'not-allowed' : 'pointer' }}>
               {status === 'sending' ? 'Submitting…' : 'Submit ticket'}
             </button>
           </form>

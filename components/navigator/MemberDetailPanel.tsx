@@ -842,7 +842,7 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                     fontSize: '13px',
                     fontWeight: 600,
                     color: 'white',
-                    backgroundColor: referralSaving || !referralType || !referralNote.trim() ? 'var(--color-warm-grey)' : '#7C3AED',
+                    backgroundColor: referralSaving || !referralType || !referralNote.trim() ? 'var(--color-warm-grey)' : '#1A7A6A',
                     border: 'none',
                     borderRadius: 'var(--radius-sm)',
                     padding: '9px 20px',
@@ -980,14 +980,14 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                                         <ActionBtn label={isLoading ? 'Saving…' : 'Mark completed'} onClick={() => handleBookingAction(b.id, 'completed')} disabled={isLoading} color="#065F46" bg="#d1fae5" />
                                         <ActionBtn label={isLoading ? '…' : '↺ Reassign'} onClick={() => setReassignMode(prev => ({ ...prev, [b.id]: prev[b.id] ? null : b.service_type }))} disabled={isLoading} color="#1d4ed8" bg="#dbeafe" />
-                                        <ActionBtn label={isLoading ? '…' : '📅 Reschedule'} onClick={() => setRescheduleMode(prev => ({ ...prev, [b.id]: !prev[b.id] }))} disabled={isLoading} color="#6b21a8" bg="#f5f3ff" />
+                                        <ActionBtn label={isLoading ? '…' : '📅 Reschedule'} onClick={() => setRescheduleMode(prev => ({ ...prev, [b.id]: !prev[b.id] }))} disabled={isLoading} color="#1B3A6B" bg="#E8F5F4" />
                                         <ActionBtn label="✕ Cancel" onClick={() => setShowCancelReason(prev => ({ ...prev, [b.id]: !prev[b.id] }))} disabled={isLoading} color="#9f1239" bg="#ffe4e6" />
                                       </div>
 
                                       {/* Reschedule panel */}
                                       {rescheduleMode[b.id] && (
-                                        <div style={{ backgroundColor: '#faf5ff', border: '1px solid #d8b4fe', borderRadius: 'var(--radius-sm)', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                                          <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#6b21a8' }}>New date &amp; time *</label>
+                                        <div style={{ backgroundColor: '#E8F5F4', border: '1px solid #d8b4fe', borderRadius: 'var(--radius-sm)', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                                          <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#1B3A6B' }}>New date &amp; time *</label>
                                           <input
                                             type="datetime-local"
                                             value={rescheduleTime[b.id] ?? ''}
@@ -997,7 +997,7 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                           {rescheduleTime[b.id] && !isFutureDateTime(rescheduleTime[b.id]) && (
                                             <p style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#be123c', margin: '0' }}>⚠ Please select a future date and time.</p>
                                           )}
-                                          <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#6b21a8', marginTop: '4px' }}>Update provider / volunteer <span style={{ fontWeight: 400 }}>(optional)</span></label>
+                                          <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#1B3A6B', marginTop: '4px' }}>Update provider / volunteer <span style={{ fontWeight: 400 }}>(optional)</span></label>
                                           {b.service_type === 'transport' && (
                                             <>
                                               <VolunteerPicker visitType="walking_companion" selectedId={rescheduleVolunteer[b.id]?.id} onSelect={vol => { setRescheduleVolunteer(prev => ({ ...prev, [b.id]: vol })); setRescheduleProvider(prev => ({ ...prev, [b.id]: vol.full_name })) }} memberCity={getMemberCity(panelData?.member.address)} />
@@ -1044,7 +1044,7 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                             onClick={() => handleReschedule(b.id, rescheduleTime[b.id] ?? '', rescheduleProvider[b.id])}
                                             disabled={isLoading || !rescheduleTime[b.id] || !isFutureDateTime(rescheduleTime[b.id])}
                                             color="white"
-                                            bg="#7c3aed"
+                                            bg="#1A7A6A"
                                           />
                                         </div>
                                       )}
@@ -1183,11 +1183,11 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                       {activeDispatch[b.id] === 'remote_call' && (() => {
                                         const st = dispatchFormData[b.id]?.scheduledTime ?? ''
                                         return (
-                                          <DispatchForm bg="#faf5ff" border="#d8b4fe">
-                                            <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#6b21a8', display: 'block', marginBottom: '3px' }}>Scheduled call date &amp; time *</label>
+                                          <DispatchForm bg="#E8F5F4" border="#d8b4fe">
+                                            <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#1B3A6B', display: 'block', marginBottom: '3px' }}>Scheduled call date &amp; time *</label>
                                             <input type="datetime-local" value={st} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], scheduledTime: e.target.value } }))} style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: `1.5px solid ${st && !isFutureDateTime(st) ? '#fca5a5' : '#d8b4fe'}`, borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }} />
                                             {st && !isFutureDateTime(st) && <p style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: '#be123c', margin: '0 0 6px' }}>⚠ Must be a future date and time.</p>}
-                                            <ActionBtn label={isLoading ? 'Scheduling…' : 'Schedule call'} onClick={() => handleDispatch(b.id, 'remote_call', { scheduled_time: st })} disabled={isLoading || !isFutureDateTime(st)} color="white" bg="#7c3aed" />
+                                            <ActionBtn label={isLoading ? 'Scheduling…' : 'Schedule call'} onClick={() => handleDispatch(b.id, 'remote_call', { scheduled_time: st })} disabled={isLoading || !isFutureDateTime(st)} color="white" bg="#1A7A6A" />
                                           </DispatchForm>
                                         )
                                       })()}
@@ -1340,13 +1340,13 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                         <>
                                           <DispatchBtn icon="🧠" label="Refer to mental health professional" isActive={activeDispatch[b.id] === 'mental_health'} onClick={() => setActiveDispatch(prev => ({ ...prev, [b.id]: prev[b.id] === 'mental_health' ? null : 'mental_health' }))} />
                                           {activeDispatch[b.id] === 'mental_health' && (
-                                            <DispatchForm bg="#faf5ff" border="#d8b4fe">
-                                              <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#6b21a8', display: 'block', marginBottom: '3px' }}>Therapist / counselor name</label>
+                                            <DispatchForm bg="#E8F5F4" border="#d8b4fe">
+                                              <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#1B3A6B', display: 'block', marginBottom: '3px' }}>Therapist / counselor name</label>
                                               <input type="text" value={dispatchFormData[b.id]?.therapistName ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], therapistName: e.target.value } }))} placeholder="Name" style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #d8b4fe', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }} />
                                               <input type="text" value={dispatchFormData[b.id]?.therapistContact ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], therapistContact: e.target.value } }))} placeholder="Contact info (phone or email)" style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #d8b4fe', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }} />
-                                              <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#6b21a8', display: 'block', marginBottom: '3px' }}>Follow-up check-in date</label>
+                                              <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#1B3A6B', display: 'block', marginBottom: '3px' }}>Follow-up check-in date</label>
                                               <input type="date" value={dispatchFormData[b.id]?.followUpDate ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], followUpDate: e.target.value } }))} style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #d8b4fe', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '8px' }} />
-                                              <ActionBtn label={isLoading ? 'Saving…' : 'Record referral'} onClick={() => handleDispatch(b.id, 'mental_health', { health_subtype: 'Mental Health Support', assigned_provider: dispatchFormData[b.id]?.therapistName ?? '', provider_contact: dispatchFormData[b.id]?.therapistContact ?? '', follow_up_date: dispatchFormData[b.id]?.followUpDate ?? '' })} disabled={isLoading || !dispatchFormData[b.id]?.therapistName?.trim()} color="white" bg="#7c3aed" />
+                                              <ActionBtn label={isLoading ? 'Saving…' : 'Record referral'} onClick={() => handleDispatch(b.id, 'mental_health', { health_subtype: 'Mental Health Support', assigned_provider: dispatchFormData[b.id]?.therapistName ?? '', provider_contact: dispatchFormData[b.id]?.therapistContact ?? '', follow_up_date: dispatchFormData[b.id]?.followUpDate ?? '' })} disabled={isLoading || !dispatchFormData[b.id]?.therapistName?.trim()} color="white" bg="#1A7A6A" />
                                             </DispatchForm>
                                           )}
                                         </>
@@ -1440,16 +1440,16 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                         <>
                                           <DispatchBtn icon="🤝" label="Connect with vetted provider" isActive={activeDispatch[b.id] === 'legal_vetted'} onClick={() => setActiveDispatch(prev => ({ ...prev, [b.id]: prev[b.id] === 'legal_vetted' ? null : 'legal_vetted' }))} />
                                           {activeDispatch[b.id] === 'legal_vetted' && (
-                                            <DispatchForm bg="#f5f3ff" border="#d8b4fe">
-                                              <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: '#6b21a8', margin: '0 0 6px', lineHeight: 1.4 }}>
+                                            <DispatchForm bg="#E8F5F4" border="#d8b4fe">
+                                              <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: '#1B3A6B', margin: '0 0 6px', lineHeight: 1.4 }}>
                                                 Our navigators provide a warm, personal introduction — never just a phone number.
                                               </p>
-                                              <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#6b21a8', display: 'block', marginBottom: '3px' }}>Provider name</label>
+                                              <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#1B3A6B', display: 'block', marginBottom: '3px' }}>Provider name</label>
                                               <input type="text" value={dispatchFormData[b.id]?.providerName ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], providerName: e.target.value } }))} placeholder="Attorney / advisor name (optional)" style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #d8b4fe', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }} />
                                               <input type="tel" value={dispatchFormData[b.id]?.providerPhone ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], providerPhone: e.target.value } }))} placeholder="Contact phone (optional)" style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #d8b4fe', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '4px' }} />
-                                              <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#6b21a8', display: 'block', marginBottom: '3px' }}>Scheduled date (optional)</label>
+                                              <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#1B3A6B', display: 'block', marginBottom: '3px' }}>Scheduled date (optional)</label>
                                               <input type="date" value={(dispatchFormData[b.id]?.scheduledTime ?? '').slice(0, 10)} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], scheduledTime: e.target.value } }))} style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #d8b4fe', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', marginBottom: '8px' }} />
-                                              <ActionBtn label={isLoading ? 'Recording…' : 'Record referral & confirm'} onClick={() => handleDispatch(b.id, 'legal_vetted', { legal_subtype: dispatchFormData[b.id]?.healthSubtype ?? '', assigned_provider: dispatchFormData[b.id]?.providerName ?? 'Navigator will connect', provider_phone: dispatchFormData[b.id]?.providerPhone ?? '', scheduled_time: dispatchFormData[b.id]?.scheduledTime ?? '', arrangement: `Warm referral to ${dispatchFormData[b.id]?.healthSubtype ?? 'legal/financial professional'}` })} disabled={isLoading} color="white" bg="#7c3aed" />
+                                              <ActionBtn label={isLoading ? 'Recording…' : 'Record referral & confirm'} onClick={() => handleDispatch(b.id, 'legal_vetted', { legal_subtype: dispatchFormData[b.id]?.healthSubtype ?? '', assigned_provider: dispatchFormData[b.id]?.providerName ?? 'Navigator will connect', provider_phone: dispatchFormData[b.id]?.providerPhone ?? '', scheduled_time: dispatchFormData[b.id]?.scheduledTime ?? '', arrangement: `Warm referral to ${dispatchFormData[b.id]?.healthSubtype ?? 'legal/financial professional'}` })} disabled={isLoading} color="white" bg="#1A7A6A" />
                                             </DispatchForm>
                                           )}
                                         </>
@@ -1573,10 +1573,10 @@ export function MemberDetailPanel({ memberId, memberName, triggerRef, onClose }:
                                       <DispatchBtn icon="👨‍👩‍👧" label="Help family book directly" isActive={activeDispatch[b.id] === 'family_arranged_travel'} onClick={() => setActiveDispatch(prev => ({ ...prev, [b.id]: prev[b.id] === 'family_arranged_travel' ? null : 'family_arranged_travel' }))} />
                                       {activeDispatch[b.id] === 'family_arranged_travel' && (
                                         <DispatchForm bg="#fdf4ff" border="#d8b4fe">
-                                          <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#6b21a8', margin: '0 0 6px' }}>Coordinate family-assisted booking:</p>
-                                          <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#6b21a8', display: 'block', marginBottom: '3px' }}>Notes for family</label>
+                                          <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#1B3A6B', margin: '0 0 6px' }}>Coordinate family-assisted booking:</p>
+                                          <label style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: '#1B3A6B', display: 'block', marginBottom: '3px' }}>Notes for family</label>
                                           <textarea value={dispatchFormData[b.id]?.arrangement ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [b.id]: { ...prev[b.id], arrangement: e.target.value } }))} placeholder="Steps for family to complete booking, links, preferences…" rows={3} style={{ width: '100%', fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #d8b4fe', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box', resize: 'vertical', marginBottom: '8px' }} />
-                                          <ActionBtn label={isLoading ? 'Recording…' : 'Record family coordination'} onClick={() => handleDispatch(b.id, 'family_arranged_travel', { arrangement: dispatchFormData[b.id]?.arrangement ?? '', dispatch_type: 'family_arranged_travel' })} disabled={isLoading || !dispatchFormData[b.id]?.arrangement?.trim()} color="white" bg="#7c3aed" />
+                                          <ActionBtn label={isLoading ? 'Recording…' : 'Record family coordination'} onClick={() => handleDispatch(b.id, 'family_arranged_travel', { arrangement: dispatchFormData[b.id]?.arrangement ?? '', dispatch_type: 'family_arranged_travel' })} disabled={isLoading || !dispatchFormData[b.id]?.arrangement?.trim()} color="white" bg="#1A7A6A" />
                                         </DispatchForm>
                                       )}
                                     </div>
@@ -2262,8 +2262,8 @@ function ReassignPanel({
     ['scheduled_maintenance', 'body_shop', 'mechanic_non_urgent', 'car_inspection', 'mechanic_referral'].includes(bookingDetails?.subtype ?? '')
 
   return (
-    <div style={{ backgroundColor: '#faf5ff', border: '1px solid #d8b4fe', borderRadius: 'var(--radius-sm)', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-      <p style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#6b21a8', margin: '0 0 4px' }}>Reassign to a different resource</p>
+    <div style={{ backgroundColor: '#E8F5F4', border: '1px solid #d8b4fe', borderRadius: 'var(--radius-sm)', padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+      <p style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#1B3A6B', margin: '0 0 4px' }}>Reassign to a different resource</p>
 
       {/* Volunteer-based services: transport, tech_help, meals, home_service */}
       {['transport', 'tech_help', 'meals', 'home_service'].includes(serviceType) && (() => {
@@ -2276,14 +2276,14 @@ function ReassignPanel({
         const visitType = getVisitType(dtype)
         return (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <button type="button" onClick={() => setInnerDispatch(p => p === dtype ? null : dtype)} style={{ width: '100%', textAlign: 'left', fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: innerDispatch === dtype ? '#6b21a8' : '#374151', background: innerDispatch === dtype ? 'rgba(109,40,217,0.06)' : 'white', border: innerDispatch === dtype ? '1.5px solid #d8b4fe' : '1.5px solid #e5e7eb', borderRadius: 'var(--radius-sm)', padding: '6px 10px', cursor: 'pointer', display: 'flex', gap: '6px', alignItems: 'center' }}>
+            <button type="button" onClick={() => setInnerDispatch(p => p === dtype ? null : dtype)} style={{ width: '100%', textAlign: 'left', fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: innerDispatch === dtype ? '#1B3A6B' : '#374151', background: innerDispatch === dtype ? 'rgba(109,40,217,0.06)' : 'white', border: innerDispatch === dtype ? '1.5px solid #d8b4fe' : '1.5px solid #e5e7eb', borderRadius: 'var(--radius-sm)', padding: '6px 10px', cursor: 'pointer', display: 'flex', gap: '6px', alignItems: 'center' }}>
               🙋 Assign different volunteer{innerDispatch === dtype ? ' ▲' : ' ▼'}
             </button>
             {innerDispatch === dtype && (
               <div style={{ backgroundColor: 'white', border: '1px solid #e5e7eb', borderRadius: 'var(--radius-sm)', padding: '8px 10px' }}>
                 <VolunteerPicker visitType={visitType} selectedId={picked?.id} onSelect={vol => setSelectedVolunteer(prev => ({ ...prev, [vkey]: vol }))} memberCity={memberCity} />
                 {picked && <VolunteerConfirmCard volunteer={picked} />}
-                <button type="button" onClick={() => onReassign(dtype, { assigned_volunteer: picked?.full_name ?? '' }, picked?.id)} disabled={isLoading || !picked} style={{ marginTop: '4px', fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: 'white', backgroundColor: isLoading || !picked ? '#9ca3af' : '#7c3aed', border: 'none', borderRadius: 'var(--radius-sm)', padding: '6px 12px', cursor: isLoading || !picked ? 'not-allowed' : 'pointer' }}>
+                <button type="button" onClick={() => onReassign(dtype, { assigned_volunteer: picked?.full_name ?? '' }, picked?.id)} disabled={isLoading || !picked} style={{ marginTop: '4px', fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: 'white', backgroundColor: isLoading || !picked ? '#9ca3af' : '#1A7A6A', border: 'none', borderRadius: 'var(--radius-sm)', padding: '6px 12px', cursor: isLoading || !picked ? 'not-allowed' : 'pointer' }}>
                   {isLoading ? 'Reassigning…' : 'Confirm reassignment'}
                 </button>
               </div>
@@ -2351,7 +2351,7 @@ function ReassignPanel({
           {innerDispatch === 'companion_manual' && (
             <div style={{ backgroundColor: 'white', border: '1px solid #e5e7eb', borderRadius: 'var(--radius-sm)', padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
               <input type="text" value={dispatchFormData[bookingId]?.providerName ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [bookingId]: { ...prev[bookingId], providerName: e.target.value } }))} placeholder="Companion full name" style={{ fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #e5e7eb', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box' }} />
-              <button type="button" onClick={() => onReassign('vetted_provider', { assigned_provider: dispatchFormData[bookingId]?.providerName ?? '' })} disabled={isLoading || !dispatchFormData[bookingId]?.providerName?.trim()} style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: 'white', backgroundColor: isLoading || !dispatchFormData[bookingId]?.providerName?.trim() ? '#9ca3af' : '#7c3aed', border: 'none', borderRadius: 'var(--radius-sm)', padding: '6px 12px', cursor: 'pointer' }}>
+              <button type="button" onClick={() => onReassign('vetted_provider', { assigned_provider: dispatchFormData[bookingId]?.providerName ?? '' })} disabled={isLoading || !dispatchFormData[bookingId]?.providerName?.trim()} style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: 'white', backgroundColor: isLoading || !dispatchFormData[bookingId]?.providerName?.trim() ? '#9ca3af' : '#1A7A6A', border: 'none', borderRadius: 'var(--radius-sm)', padding: '6px 12px', cursor: 'pointer' }}>
                 {isLoading ? 'Reassigning…' : 'Confirm reassignment'}
               </button>
             </div>
@@ -2387,12 +2387,12 @@ function ReassignPanel({
       {/* Legal & Financial: sub-type selector + manual provider entry */}
       {serviceType === 'legal_financial' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <button type="button" onClick={() => setInnerDispatch(p => p === 'legal_reassign' ? null : 'legal_reassign')} style={{ width: '100%', textAlign: 'left', fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: innerDispatch === 'legal_reassign' ? '#6b21a8' : '#374151', background: innerDispatch === 'legal_reassign' ? '#faf5ff' : 'white', border: innerDispatch === 'legal_reassign' ? '1.5px solid #d8b4fe' : '1.5px solid #e5e7eb', borderRadius: 'var(--radius-sm)', padding: '6px 10px', cursor: 'pointer' }}>
+          <button type="button" onClick={() => setInnerDispatch(p => p === 'legal_reassign' ? null : 'legal_reassign')} style={{ width: '100%', textAlign: 'left', fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: innerDispatch === 'legal_reassign' ? '#1B3A6B' : '#374151', background: innerDispatch === 'legal_reassign' ? '#E8F5F4' : 'white', border: innerDispatch === 'legal_reassign' ? '1.5px solid #d8b4fe' : '1.5px solid #e5e7eb', borderRadius: 'var(--radius-sm)', padding: '6px 10px', cursor: 'pointer' }}>
             ⚖️ Change legal or financial provider{innerDispatch === 'legal_reassign' ? ' ▲' : ' ▼'}
           </button>
           {innerDispatch === 'legal_reassign' && (
             <div style={{ backgroundColor: 'white', border: '1px solid #e5e7eb', borderRadius: 'var(--radius-sm)', padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <label style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 600, color: '#6b21a8' }}>Service type</label>
+              <label style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 600, color: '#1B3A6B' }}>Service type</label>
               <select value={dispatchFormData[bookingId]?.healthSubtype ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [bookingId]: { ...prev[bookingId], healthSubtype: e.target.value } }))} style={{ fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #d8b4fe', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box' }}>
                 <option value="">Select type…</option>
                 <option>Elder Law Attorney</option>
@@ -2402,11 +2402,11 @@ function ReassignPanel({
                 <option>Estate Planning</option>
                 <option>Tax Help / VITA</option>
               </select>
-              <label style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 600, color: '#6b21a8', marginTop: '2px' }}>Advisor or organization name *</label>
+              <label style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 600, color: '#1B3A6B', marginTop: '2px' }}>Advisor or organization name *</label>
               <input type="text" value={dispatchFormData[bookingId]?.providerName ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [bookingId]: { ...prev[bookingId], providerName: e.target.value } }))} placeholder="e.g. Bay Area Legal Aid, SHIP counselor name" style={{ fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #d8b4fe', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box' }} />
-              <label style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 600, color: '#6b21a8', marginTop: '2px' }}>Contact phone or email</label>
+              <label style={{ fontFamily: 'var(--font-body)', fontSize: '11px', fontWeight: 600, color: '#1B3A6B', marginTop: '2px' }}>Contact phone or email</label>
               <input type="text" value={dispatchFormData[bookingId]?.providerPhone ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [bookingId]: { ...prev[bookingId], providerPhone: e.target.value } }))} placeholder="Phone or email (optional)" style={{ fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #d8b4fe', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box' }} />
-              <button type="button" onClick={() => onReassign('legal_vetted', { legal_subtype: dispatchFormData[bookingId]?.healthSubtype ?? '', assigned_provider: dispatchFormData[bookingId]?.providerName ?? '', provider_phone: dispatchFormData[bookingId]?.providerPhone ?? '' })} disabled={isLoading || !dispatchFormData[bookingId]?.providerName?.trim()} style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: 'white', backgroundColor: isLoading || !dispatchFormData[bookingId]?.providerName?.trim() ? '#9ca3af' : '#7c3aed', border: 'none', borderRadius: 'var(--radius-sm)', padding: '6px 12px', cursor: 'pointer', marginTop: '2px' }}>
+              <button type="button" onClick={() => onReassign('legal_vetted', { legal_subtype: dispatchFormData[bookingId]?.healthSubtype ?? '', assigned_provider: dispatchFormData[bookingId]?.providerName ?? '', provider_phone: dispatchFormData[bookingId]?.providerPhone ?? '' })} disabled={isLoading || !dispatchFormData[bookingId]?.providerName?.trim()} style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: 'white', backgroundColor: isLoading || !dispatchFormData[bookingId]?.providerName?.trim() ? '#9ca3af' : '#1A7A6A', border: 'none', borderRadius: 'var(--radius-sm)', padding: '6px 12px', cursor: 'pointer', marginTop: '2px' }}>
                 {isLoading ? 'Reassigning…' : 'Confirm reassignment'}
               </button>
             </div>
@@ -2423,7 +2423,7 @@ function ReassignPanel({
           {innerDispatch === 'manual_reassign' && (
             <div style={{ backgroundColor: 'white', border: '1px solid #e5e7eb', borderRadius: 'var(--radius-sm)', padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
               <input type="text" value={dispatchFormData[bookingId]?.providerName ?? ''} onChange={e => setDispatchFormData(prev => ({ ...prev, [bookingId]: { ...prev[bookingId], providerName: e.target.value } }))} placeholder="New provider / volunteer name" style={{ fontFamily: 'var(--font-body)', fontSize: '13px', border: '1.5px solid #e5e7eb', borderRadius: 'var(--radius-sm)', padding: '6px 10px', outline: 'none', backgroundColor: 'white', boxSizing: 'border-box' }} />
-              <button type="button" onClick={() => onReassign('vetted_provider', { assigned_provider: dispatchFormData[bookingId]?.providerName ?? '' })} disabled={isLoading || !dispatchFormData[bookingId]?.providerName?.trim()} style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: 'white', backgroundColor: isLoading || !dispatchFormData[bookingId]?.providerName?.trim() ? '#9ca3af' : '#7c3aed', border: 'none', borderRadius: 'var(--radius-sm)', padding: '6px 12px', cursor: 'pointer' }}>
+              <button type="button" onClick={() => onReassign('vetted_provider', { assigned_provider: dispatchFormData[bookingId]?.providerName ?? '' })} disabled={isLoading || !dispatchFormData[bookingId]?.providerName?.trim()} style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, color: 'white', backgroundColor: isLoading || !dispatchFormData[bookingId]?.providerName?.trim() ? '#9ca3af' : '#1A7A6A', border: 'none', borderRadius: 'var(--radius-sm)', padding: '6px 12px', cursor: 'pointer' }}>
                 {isLoading ? 'Reassigning…' : 'Confirm reassignment'}
               </button>
             </div>

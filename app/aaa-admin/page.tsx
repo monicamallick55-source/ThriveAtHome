@@ -26,7 +26,7 @@ export default function AAAAdminPage() {
             <h2 style={{ fontSize:'1rem', fontWeight:700, color:'#1f2937', margin:'0 0 12px' }}>AAA Program Overview</h2>
             <p style={{ color:'#6b7280', fontSize:'0.875rem', marginBottom:16 }}>ThriveAtHome integrates with Title III-B and III-C programs. FHIR R4 referral integration available for health system partners.</p>
             <div style={{ display:'flex', gap:12 }}>
-              <a href="/aaa-admin/referrals" style={{ padding:'10px 20px', background:'#6366f1', color:'#fff', borderRadius:8, textDecoration:'none', fontSize:'0.875rem', fontWeight:600 }}>View Referrals</a>
+              <a href="/aaa-admin/referrals" style={{ padding:'10px 20px', background:'#1A7A6A', color:'#fff', borderRadius:8, textDecoration:'none', fontSize:'0.875rem', fontWeight:600 }}>View Referrals</a>
               <a href="/aaa-admin/reports" style={{ padding:'10px 20px', background:'#fff', border:'1px solid #e5e7eb', color:'#374151', borderRadius:8, textDecoration:'none', fontSize:'0.875rem' }}>Reports</a>
             </div>
           </div>

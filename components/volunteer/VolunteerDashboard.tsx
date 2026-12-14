@@ -50,7 +50,7 @@ function BuddiesTab({ volunteerId }: { volunteerId: string }) {
                   {a.call_frequency ? ` · ${a.call_frequency}` : ''}
                 </div>
               </div>
-              <Link href="/volunteer/buddy" style={{ padding: '7px 16px', background: '#ede9fe', color: '#5b21b6', borderRadius: 8, fontSize: '0.82rem', fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>
+              <Link href="/volunteer/buddy" style={{ padding: '7px 16px', background: '#E8F5F4', color: '#1B3A6B', borderRadius: 8, fontSize: '0.82rem', fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>
                 Log a Call
               </Link>
             </div>

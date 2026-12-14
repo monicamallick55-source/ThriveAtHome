@@ -32,7 +32,7 @@ export function K12AdminClient({ schools }: Props) {
           {[
             { label: 'Pending review', value: pending.length, color: '#FEF3C7', text: '#92400E' },
             { label: 'Active schools', value: active.length, color: '#D1FAE5', text: '#065F46' },
-            { label: 'Total registered', value: schools.length, color: '#EEF2FF', text: '#3730A3' },
+            { label: 'Total registered', value: schools.length, color: '#E8F5F4', text: '#1B3A6B' },
           ].map(stat => (
             <div key={stat.label} style={{ backgroundColor: stat.color, borderRadius: '12px', padding: '20px', textAlign: 'center' }}>
               <p style={{ fontSize: '32px', fontWeight: 700, color: stat.text, fontFamily: 'var(--font-body)', margin: '0 0 4px' }}>{stat.value}</p>

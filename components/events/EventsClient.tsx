@@ -12,7 +12,7 @@ const FORMAT_LABELS: Record<string, string> = {
 const FORMAT_COLORS: Record<string, string> = {
   phone_only: '#1A7A6A',
   video_or_phone: '#2A5298',
-  in_person: '#7C3AED',
+  in_person: '#1A7A6A',
 }
 
 function isToday(dateStr: string) {

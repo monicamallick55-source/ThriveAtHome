@@ -443,7 +443,7 @@ function ItemCard({ item, onUpdated, onDeleted }: ItemCardProps) {
                 label="📆 Reschedule"
                 onClick={() => setShowReschedule(true)}
                 disabled={actionLoading}
-                color="#6b21a8"
+                color="#1B3A6B"
               />
             )}
             {isAppointment && (
@@ -467,7 +467,7 @@ function ItemCard({ item, onUpdated, onDeleted }: ItemCardProps) {
               <button
                 onClick={() => { if (rescheduleDate) doAction('reschedule', { new_date: rescheduleDate }); setShowReschedule(false) }}
                 disabled={actionLoading || !rescheduleDate}
-                style={{ fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600, padding: '10px 16px', borderRadius: 'var(--radius-md)', border: 'none', backgroundColor: '#6b21a8', color: 'white', cursor: 'pointer', opacity: !rescheduleDate ? 0.5 : 1 }}
+                style={{ fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600, padding: '10px 16px', borderRadius: 'var(--radius-md)', border: 'none', backgroundColor: '#1B3A6B', color: 'white', cursor: 'pointer', opacity: !rescheduleDate ? 0.5 : 1 }}
               >
                 Confirm
               </button>

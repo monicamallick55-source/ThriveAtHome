@@ -42,7 +42,7 @@ export default function MemberSupportPage() {
           <label style={{ display: 'block', fontWeight: 600, fontSize: '0.85rem', color: '#374151', marginBottom: 8 }}>What's this about?</label>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {CATEGORIES.map(c => (
-              <label key={c.value} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', borderRadius: 10, cursor: 'pointer', border: category === c.value ? '2px solid var(--color-teal)' : '1px solid #e5e7eb', background: category === c.value ? '#eef2ff' : '#fff', fontSize: '0.875rem', color: 'var(--color-navy)', fontWeight: category === c.value ? 600 : 400 }}>
+              <label key={c.value} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', borderRadius: 10, cursor: 'pointer', border: category === c.value ? '2px solid var(--color-teal)' : '1px solid #e5e7eb', background: category === c.value ? '#E8F5F4' : '#fff', fontSize: '0.875rem', color: 'var(--color-navy)', fontWeight: category === c.value ? 600 : 400 }}>
                 <input type="radio" name="category" value={c.value} checked={category === c.value} onChange={() => setCategory(c.value)} style={{ accentColor: 'var(--color-teal)' }} />
                 {c.label}
               </label>

@@ -19,7 +19,7 @@ const ERA_COLORS: Record<string, string> = {
   'Childhood': '#E8F4FD',
   'Teen years': '#FEF3C7',
   'Young adult': '#D1FAE5',
-  'Early career': '#EDE9FE',
+  'Early career': '#E8F5F4',
   'Career': '#FCE7F3',
   'Marriage & family': '#FEE2E2',
   'Later years': '#E0F2FE',

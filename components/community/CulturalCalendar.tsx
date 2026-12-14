@@ -307,7 +307,7 @@ export default function CulturalCalendar({ memberId, canWrite = false }: Props) 
                     </div>
                     {s.themes && s.themes.length > 0 && (
                       <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '8px' }}>
-                        {s.themes.map(t => <span key={t} style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '10px', background: '#ede9fe', color: '#5b21b6' }}>{t}</span>)}
+                        {s.themes.map(t => <span key={t} style={{ fontSize: '11px', padding: '2px 8px', borderRadius: '10px', background: '#E8F5F4', color: '#1B3A6B' }}>{t}</span>)}
                       </div>
                     )}
                   </div>

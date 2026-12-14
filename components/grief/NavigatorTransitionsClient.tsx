@@ -150,7 +150,7 @@ export default function NavigatorTransitionsClient({ plans: initialPlans, connec
         </div>
         <button
           onClick={() => setShowCreateForm(true)}
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition-colors"
+          className="rounded-lg bg-[#1A7A6A] px-4 py-2 text-sm font-medium text-white hover:bg-[#1B3A6B] transition-colors"
         >
           + New Move Plan
         </button>
@@ -171,7 +171,7 @@ export default function NavigatorTransitionsClient({ plans: initialPlans, connec
 
       {/* Create plan form */}
       {showCreateForm && (
-        <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-5 mb-6">
+        <div className="rounded-xl border border-[#E8F5F4] bg-[#E8F5F4] p-5 mb-6">
           <h3 className="font-semibold text-gray-900 mb-4">New Facility Move Plan</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
             <div className="sm:col-span-2">
@@ -179,7 +179,7 @@ export default function NavigatorTransitionsClient({ plans: initialPlans, connec
               <select
                 value={newPlan.member_id}
                 onChange={e => setNewPlan(p => ({ ...p, member_id: e.target.value }))}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               >
                 <option value="">Select member…</option>
                 {members.map(m => (
@@ -192,7 +192,7 @@ export default function NavigatorTransitionsClient({ plans: initialPlans, connec
               <input
                 value={newPlan.title}
                 onChange={e => setNewPlan(p => ({ ...p, title: e.target.value }))}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               />
             </div>
             <div>
@@ -201,7 +201,7 @@ export default function NavigatorTransitionsClient({ plans: initialPlans, connec
                 value={newPlan.facility_name}
                 onChange={e => setNewPlan(p => ({ ...p, facility_name: e.target.value }))}
                 placeholder="Optional"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               />
             </div>
             <div>
@@ -210,7 +210,7 @@ export default function NavigatorTransitionsClient({ plans: initialPlans, connec
                 type="date"
                 value={newPlan.target_move_date}
                 onChange={e => setNewPlan(p => ({ ...p, target_move_date: e.target.value }))}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               />
             </div>
             <div className="flex items-center gap-2 pt-5">
@@ -219,7 +219,7 @@ export default function NavigatorTransitionsClient({ plans: initialPlans, connec
                 id="family_can_view"
                 checked={newPlan.family_can_view}
                 onChange={e => setNewPlan(p => ({ ...p, family_can_view: e.target.checked }))}
-                className="h-4 w-4 rounded border-gray-300 text-indigo-600"
+                className="h-4 w-4 rounded border-gray-300 text-[#1A7A6A]"
               />
               <label htmlFor="family_can_view" className="text-sm text-gray-700">Family can see this plan</label>
             </div>
@@ -228,7 +228,7 @@ export default function NavigatorTransitionsClient({ plans: initialPlans, connec
             <button
               onClick={handleCreatePlan}
               disabled={creating || !newPlan.member_id}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+              className="rounded-lg bg-[#1A7A6A] px-4 py-2 text-sm font-medium text-white hover:bg-[#1B3A6B] disabled:opacity-50 transition-colors"
             >
               {creating ? 'Creating…' : 'Create 6-week plan'}
             </button>
@@ -273,7 +273,7 @@ export default function NavigatorTransitionsClient({ plans: initialPlans, connec
                     <div className="mt-2 flex items-center gap-2">
                       <div className="flex-1 h-1.5 rounded-full bg-gray-200">
                         <div
-                          className="h-full rounded-full bg-indigo-500 transition-all"
+                          className="h-full rounded-full bg-[#1A7A6A] transition-all"
                           style={{ width: totalSteps ? `${Math.round((doneSteps / totalSteps) * 100)}%` : '0%' }}
                         />
                       </div>
@@ -314,7 +314,7 @@ export default function NavigatorTransitionsClient({ plans: initialPlans, connec
                                 <button
                                   onClick={() => handleToggleStep(plan.id, step.id, !!step.completed_at)}
                                   disabled={togglingStep === step.id}
-                                  className={`mt-0.5 flex-shrink-0 h-5 w-5 rounded border-2 flex items-center justify-center transition-colors ${step.completed_at ? 'bg-green-500 border-green-500' : 'border-gray-300 hover:border-indigo-400'}`}
+                                  className={`mt-0.5 flex-shrink-0 h-5 w-5 rounded border-2 flex items-center justify-center transition-colors ${step.completed_at ? 'bg-green-500 border-green-500' : 'border-gray-300 hover:border-[#1A7A6A]'}`}
                                 >
                                   {step.completed_at && (
                                     <svg className="h-3 w-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">

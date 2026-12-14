@@ -196,7 +196,7 @@ export function AmbassadorsAdminClient({ ambassadors: initial }: Props) {
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                           {(amb.specialties?.length ?? 0) > 0
                             ? amb.specialties?.map((s: any) => (
-                              <span key={s} style={{ backgroundColor: '#EEF2FF', color: '#4338CA', padding: '2px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: 600, fontFamily: 'var(--font-body)' }}>
+                              <span key={s} style={{ backgroundColor: '#E8F5F4', color: '#1B3A6B', padding: '2px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: 600, fontFamily: 'var(--font-body)' }}>
                                 {AMBASSADOR_SPECIALTIES.find(x => x.value === s)?.label ?? s}
                               </span>
                             ))

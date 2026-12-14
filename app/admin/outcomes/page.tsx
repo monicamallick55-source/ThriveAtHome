@@ -81,7 +81,7 @@ export default async function AdminOutcomesPage() {
     { label: 'Call completion rate (30d)', value: `${d.callCompletionRate}%`, sub: 'Aria morning catch-ups', color: '#065f46', bg: '#f0fdf4', icon: '📞' },
     { label: 'High-priority alerts (7d)', value: d.alertsThisWeek.toLocaleString(), sub: `${d.alertResolutionRate}% resolved`, color: '#9f1239', bg: '#fff1f2', icon: '🔔' },
     { label: 'Active volunteers', value: d.totalVolunteers.toLocaleString(), sub: 'Background-checked', color: '#92400e', bg: '#fefce8', icon: '🙋' },
-    { label: 'Volunteer visits (30d)', value: d.visitsThisMonth.toLocaleString(), sub: 'Logged and verified', color: '#6b21a8', bg: '#faf5ff', icon: '🤝' },
+    { label: 'Volunteer visits (30d)', value: d.visitsThisMonth.toLocaleString(), sub: 'Logged and verified', color: '#1B3A6B', bg: '#E8F5F4', icon: '🤝' },
   ]
 
   return (

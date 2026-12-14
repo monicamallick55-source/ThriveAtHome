@@ -38,7 +38,7 @@ export default function B2BFaqPage() {
         style={{ width: '100%', padding: '10px 14px', border: '1px solid #d1d5db', borderRadius: 8, fontSize: '0.875rem', marginBottom: 28, boxSizing: 'border-box' }} />
       {filtered.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '48px 0', color: '#6b7280' }}>
-          <p>No results for "{search}" — <Link href="/org-admin/support" style={{ color: '#6366f1' }}>submit a ticket</Link></p>
+          <p>No results for "{search}" — <Link href="/org-admin/support" style={{ color: '#1A7A6A' }}>submit a ticket</Link></p>
         </div>
       ) : filtered.map(cat => (
         <div key={cat.category} style={{ marginBottom: 28 }}>
@@ -63,7 +63,7 @@ export default function B2BFaqPage() {
           <p style={{ fontWeight: 700, color: '#1e40af', margin: '0 0 4px' }}>Need more help?</p>
           <p style={{ fontSize: '0.85rem', color: '#3b82f6', margin: 0 }}>Urgent issues escalated to your Account Manager within 2 hours. Call Jordan 24/7 for critical issues.</p>
         </div>
-        <Link href="/org-admin/support" style={{ padding: '10px 20px', background: '#6366f1', color: '#fff', borderRadius: 8, fontWeight: 700, fontSize: '0.875rem', textDecoration: 'none', whiteSpace: 'nowrap' }}>Submit Ticket</Link>
+        <Link href="/org-admin/support" style={{ padding: '10px 20px', background: '#1A7A6A', color: '#fff', borderRadius: 8, fontWeight: 700, fontSize: '0.875rem', textDecoration: 'none', whiteSpace: 'nowrap' }}>Submit Ticket</Link>
       </div>
     </div>
   )

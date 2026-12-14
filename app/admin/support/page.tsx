@@ -68,7 +68,7 @@ export default async function AdminSupportPage({
       <div style={{ display: 'flex', gap: 8, marginBottom: 20, flexWrap: 'wrap' }}>
         {['', 'open', 'in_progress', 'resolved', 'closed'].map(s => (
           <a key={s} href={s ? `?status=${s}` : '/admin/support'}
-            style={{ padding: '6px 14px', borderRadius: 20, border: '1px solid #e5e7eb', fontSize: '0.8rem', fontWeight: searchParams.status === s || (!s && !searchParams.status) ? 700 : 400, background: searchParams.status === s || (!s && !searchParams.status) ? '#6366f1' : '#fff', color: searchParams.status === s || (!s && !searchParams.status) ? '#fff' : '#374151', textDecoration: 'none' }}>
+            style={{ padding: '6px 14px', borderRadius: 20, border: '1px solid #e5e7eb', fontSize: '0.8rem', fontWeight: searchParams.status === s || (!s && !searchParams.status) ? 700 : 400, background: searchParams.status === s || (!s && !searchParams.status) ? '#1A7A6A' : '#fff', color: searchParams.status === s || (!s && !searchParams.status) ? '#fff' : '#374151', textDecoration: 'none' }}>
             {s ? s.replace(/_/g, ' ') : 'All'}
           </a>
         ))}

@@ -740,10 +740,10 @@ function CarePlanForm({ memberId, agencyId, nextVersion, onSave, onCancel }: Car
             {form.diagnoses.map((code: any) => {
               const ref = icd10Codes.find(c => c.code === code)
               return (
-                <span key={code} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 10px', borderRadius: '999px', backgroundColor: '#EDE9FE', color: '#5B21B6', fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600 }}>
+                <span key={code} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 10px', borderRadius: '999px', backgroundColor: '#E8F5F4', color: '#1B3A6B', fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600 }}>
                   {code}
                   {ref && <span style={{ fontWeight: 400 }}>· {ref.description.substring(0, 30)}{ref.description.length > 30 ? '…' : ''}</span>}
-                  <button onClick={() => toggleDx(code)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#5B21B6', padding: '0 2px', lineHeight: 1 }}>×</button>
+                  <button onClick={() => toggleDx(code)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#1B3A6B', padding: '0 2px', lineHeight: 1 }}>×</button>
                 </span>
               )
             })}
@@ -760,7 +760,7 @@ function CarePlanForm({ memberId, agencyId, nextVersion, onSave, onCancel }: Car
             </div>
             <div style={{ overflowY: 'auto', flex: 1 }}>
               {filteredDx.map((ref: any) => (
-                <button key={ref.code} onClick={() => toggleDx(ref.code)} style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', background: form.diagnoses.includes(ref.code) ? '#F5F3FF' : '#fff', border: 'none', borderBottom: '1px solid #F3F4F6', cursor: 'pointer', textAlign: 'left' }}>
+                <button key={ref.code} onClick={() => toggleDx(ref.code)} style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 14px', background: form.diagnoses.includes(ref.code) ? '#E8F5F4' : '#fff', border: 'none', borderBottom: '1px solid #F3F4F6', cursor: 'pointer', textAlign: 'left' }}>
                   <div>
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 700, color: 'var(--color-navy)' }}>{ref.code}</span>
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--color-text-secondary)', marginLeft: '8px' }}>{ref.description}</span>

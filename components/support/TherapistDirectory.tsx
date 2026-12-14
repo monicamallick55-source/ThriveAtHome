@@ -34,7 +34,7 @@ const CATEGORY_TABS = [
 
 const TIER_BADGE: Record<string, { label: string; bg: string; color: string }> = {
   premier: { label: '⭐ Premier', bg: '#fef9c3', color: '#854d0e' },
-  featured: { label: '✦ Featured', bg: '#ede9fe', color: '#5b21b6' },
+  featured: { label: '✦ Featured', bg: '#E8F5F4', color: '#1B3A6B' },
   basic: { label: 'Listed', bg: '#f3f4f6', color: '#6b7280' },
 }
 

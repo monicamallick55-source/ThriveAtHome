@@ -67,7 +67,7 @@ export default function VavsExportPanel() {
             type="date"
             value={from}
             onChange={e => setFrom(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
           />
         </div>
         <div>
@@ -76,7 +76,7 @@ export default function VavsExportPanel() {
             type="date"
             value={to}
             onChange={e => setTo(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
           />
         </div>
         <div>
@@ -84,7 +84,7 @@ export default function VavsExportPanel() {
           <select
             value={vso}
             onChange={e => setVso(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
           >
             {VSO_OPTIONS.map(o => (
               <option key={o.value} value={o.value}>{o.label}</option>
@@ -100,7 +100,7 @@ export default function VavsExportPanel() {
       <button
         onClick={handleDownload}
         disabled={loading}
-        className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+        className="inline-flex items-center gap-2 rounded-lg bg-[#1A7A6A] px-4 py-2 text-sm font-medium text-white hover:bg-[#1B3A6B] disabled:opacity-50 transition-colors"
       >
         {loading ? (
           <>

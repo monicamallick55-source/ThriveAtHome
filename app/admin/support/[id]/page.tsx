@@ -56,7 +56,7 @@ export default function AdminTicketDetailPage() {
           <div style={{ display: 'flex', gap: 8 }}>
             {STATUSES.map(s => (
               <button key={s} onClick={() => setStatus(s)}
-                style={{ padding: '7px 14px', borderRadius: 8, border: 'none', cursor: 'pointer', fontSize: '0.8rem', textTransform: 'capitalize', fontWeight: status === s ? 700 : 400, background: status === s ? '#6366f1' : '#f3f4f6', color: status === s ? '#fff' : '#374151' }}>
+                style={{ padding: '7px 14px', borderRadius: 8, border: 'none', cursor: 'pointer', fontSize: '0.8rem', textTransform: 'capitalize', fontWeight: status === s ? 700 : 400, background: status === s ? '#1A7A6A' : '#f3f4f6', color: status === s ? '#fff' : '#374151' }}>
                 {s.replace(/_/g, ' ')}
               </button>
             ))}
@@ -69,7 +69,7 @@ export default function AdminTicketDetailPage() {
         </div>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
           <button onClick={save} disabled={saving}
-            style={{ padding: '10px 24px', background: saving ? '#a5b4fc' : '#6366f1', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 700, fontSize: '0.875rem', cursor: saving ? 'not-allowed' : 'pointer' }}>
+            style={{ padding: '10px 24px', background: saving ? '#a5b4fc' : '#1A7A6A', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 700, fontSize: '0.875rem', cursor: saving ? 'not-allowed' : 'pointer' }}>
             {saving ? 'Saving…' : 'Save Changes'}
           </button>
           {msg && <span style={{ fontSize: '0.82rem', color: msg.includes('Error') ? '#ef4444' : '#16a34a', fontWeight: 600 }}>{msg}</span>}

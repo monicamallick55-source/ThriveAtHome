@@ -24,7 +24,7 @@ interface Props {
 const STATUSES = ['inquiring', 'screening', 'matched', 'trial', 'active', 'paused', 'closed']
 const STATUS_COLORS: Record<string, string> = {
   inquiring: 'bg-blue-100 text-blue-700',
-  screening: 'bg-purple-100 text-purple-700',
+  screening: 'bg-[#E8F5F4] text-[#1B3A6B]',
   matched: 'bg-orange-100 text-orange-700',
   trial: 'bg-teal-100 text-teal-700',
   active: 'bg-green-100 text-green-700',

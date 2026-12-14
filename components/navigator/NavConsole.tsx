@@ -389,8 +389,8 @@ export function NavConsole({
             count={griefCount}
             active={activeFilter === 'grief'}
             onClick={() => handleStatCardClick('grief')}
-            accentColor={griefCount > 0 ? '#7C3AED' : 'var(--color-warm-grey)'}
-            textColor={griefCount > 0 ? '#7C3AED' : 'var(--color-text-secondary)'}
+            accentColor={griefCount > 0 ? '#1A7A6A' : 'var(--color-warm-grey)'}
+            textColor={griefCount > 0 ? '#1A7A6A' : 'var(--color-text-secondary)'}
           />
           <StatCard
             label="Open tasks"
@@ -478,27 +478,27 @@ export function NavConsole({
                   const req = griefRequests.find(r => r.id === item.id)
                   const isActive = activeGriefReq?.id === item.id
                   return (
-                    <div key={`grief-${item.id}`} style={{ borderRadius: 'var(--radius-md)', overflow: 'hidden', border: isActive ? '2px solid #7C3AED' : '1px solid #E9D5FF' }}>
-                      <div style={{ backgroundColor: '#FDF4FF', borderLeft: '4px solid #7C3AED', padding: '14px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
+                    <div key={`grief-${item.id}`} style={{ borderRadius: 'var(--radius-md)', overflow: 'hidden', border: isActive ? '2px solid #1A7A6A' : '1px solid #E8F5F4' }}>
+                      <div style={{ backgroundColor: '#FDF4FF', borderLeft: '4px solid #1A7A6A', padding: '14px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
                         <div style={{ flex: 1 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '4px' }}>
-                            <span style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 700, color: '#4C1D95' }}>{item.memberName}</span>
-                            <Badge label="GRIEF SUPPORT" bg="#7C3AED" text="white" />
-                            <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: '#7C3AED', opacity: 0.7 }}>{timeAgo(item.createdAt)}</span>
+                            <span style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 700, color: '#1B3A6B' }}>{item.memberName}</span>
+                            <Badge label="GRIEF SUPPORT" bg="#1A7A6A" text="white" />
+                            <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: '#1A7A6A', opacity: 0.7 }}>{timeAgo(item.createdAt)}</span>
                           </div>
-                          <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#5B21B6', margin: 0 }}>{LOSS_LABELS[item.lossType] ?? item.lossType}</p>
+                          <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: '#1B3A6B', margin: 0 }}>{LOSS_LABELS[item.lossType] ?? item.lossType}</p>
                         </div>
                         <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
                           <button
                             onClick={() => { panelTriggerRef.current = null; setPanelMemberName(item.memberName); setPanelMemberId(item.memberId) }}
-                            style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: '#7C3AED', background: 'white', border: '1px solid #7C3AED', borderRadius: 'var(--radius-sm)', padding: '6px 12px', cursor: 'pointer' }}
+                            style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: '#1A7A6A', background: 'white', border: '1px solid #1A7A6A', borderRadius: 'var(--radius-sm)', padding: '6px 12px', cursor: 'pointer' }}
                           >
                             View
                           </button>
                           <button
                             type="button"
                             onClick={() => { if (isActive) { setActiveGriefReq(null); setGriefNotes('') } else if (req) { setActiveGriefReq(req); setGriefNotes('') } }}
-                            style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, color: 'white', background: isActive ? '#5B21B6' : '#7C3AED', border: 'none', borderRadius: 'var(--radius-sm)', padding: '6px 12px', cursor: 'pointer' }}
+                            style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, color: 'white', background: isActive ? '#1B3A6B' : '#1A7A6A', border: 'none', borderRadius: 'var(--radius-sm)', padding: '6px 12px', cursor: 'pointer' }}
                           >
                             {isActive ? 'Close ×' : 'Contact member'}
                           </button>
@@ -506,19 +506,19 @@ export function NavConsole({
                       </div>
 
                       {isActive && req && (
-                        <div style={{ backgroundColor: 'white', borderTop: '1px solid #E9D5FF', padding: '18px 20px' }}>
+                        <div style={{ backgroundColor: 'white', borderTop: '1px solid #E8F5F4', padding: '18px 20px' }}>
                           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '10px', marginBottom: '14px' }}>
                             <DetailMini label="Phone">
                               {req.members?.phone_number
-                                ? <a href={`tel:${req.members.phone_number}`} style={{ color: '#7C3AED', textDecoration: 'none', fontSize: '14px', fontWeight: 600 }}>{req.members.phone_number}</a>
+                                ? <a href={`tel:${req.members.phone_number}`} style={{ color: '#1A7A6A', textDecoration: 'none', fontSize: '14px', fontWeight: 600 }}>{req.members.phone_number}</a>
                                 : <span style={{ color: '#9CA3AF' }}>—</span>}
                             </DetailMini>
-                            <DetailMini label="Support type"><span style={{ fontSize: '14px', color: '#4C1D95' }}>{LOSS_LABELS[req.loss_type] ?? req.loss_type}</span></DetailMini>
+                            <DetailMini label="Support type"><span style={{ fontSize: '14px', color: '#1B3A6B' }}>{LOSS_LABELS[req.loss_type] ?? req.loss_type}</span></DetailMini>
                             {req.circle_type_requested && <DetailMini label="Requested"><span style={{ fontSize: '14px', color: '#6B7280' }}>{req.circle_type_requested}</span></DetailMini>}
                             {req.availability_preference && <DetailMini label="Best time"><span style={{ fontSize: '14px', color: '#6B7280' }}>{req.availability_preference}</span></DetailMini>}
                           </div>
                           {(req as GriefSupportRequest & { additional_notes?: string }).additional_notes && (
-                            <div style={{ backgroundColor: '#F5F3FF', borderRadius: '8px', padding: '10px 14px', marginBottom: '12px', fontSize: '14px', color: '#4C1D95', lineHeight: 1.5, fontFamily: 'var(--font-body)' }}>
+                            <div style={{ backgroundColor: '#E8F5F4', borderRadius: '8px', padding: '10px 14px', marginBottom: '12px', fontSize: '14px', color: '#1B3A6B', lineHeight: 1.5, fontFamily: 'var(--font-body)' }}>
                               {(req as GriefSupportRequest & { additional_notes?: string }).additional_notes}
                             </div>
                           )}
@@ -529,14 +529,14 @@ export function NavConsole({
                               onChange={e => setGriefNotes(e.target.value)}
                               placeholder="e.g. Called at 2pm — left voicemail."
                               rows={2}
-                              style={{ width: '100%', border: '1.5px solid #E9D5FF', borderRadius: '8px', padding: '8px 12px', fontSize: '13px', resize: 'vertical', boxSizing: 'border-box', fontFamily: 'inherit' }}
+                              style={{ width: '100%', border: '1.5px solid #E8F5F4', borderRadius: '8px', padding: '8px 12px', fontSize: '13px', resize: 'vertical', boxSizing: 'border-box', fontFamily: 'inherit' }}
                             />
                           </div>
                           <button
                             type="button"
                             disabled={griefContacting}
                             onClick={handleMarkContacted}
-                            style={{ padding: '8px 18px', borderRadius: '8px', backgroundColor: griefContacting ? '#9CA3AF' : '#7C3AED', color: 'white', border: 'none', fontSize: '13px', fontWeight: 700, cursor: griefContacting ? 'not-allowed' : 'pointer', fontFamily: 'var(--font-body)' }}
+                            style={{ padding: '8px 18px', borderRadius: '8px', backgroundColor: griefContacting ? '#9CA3AF' : '#1A7A6A', color: 'white', border: 'none', fontSize: '13px', fontWeight: 700, cursor: griefContacting ? 'not-allowed' : 'pointer', fontFamily: 'var(--font-body)' }}
                           >
                             {griefContacting ? 'Saving…' : '✓ Mark as contacted'}
                           </button>
@@ -662,7 +662,7 @@ export function NavConsole({
                   <button
                     type="button"
                     onClick={() => setCaseloadFilter('grief_path')}
-                    style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: caseloadFilter === 'grief_path' ? 700 : 500, padding: '6px 14px', borderRadius: '8px', border: caseloadFilter === 'grief_path' ? '2px solid #7C3AED' : '1.5px solid #E9D5FF', backgroundColor: caseloadFilter === 'grief_path' ? '#7C3AED' : '#FDF4FF', color: caseloadFilter === 'grief_path' ? 'white' : '#7C3AED', cursor: 'pointer' }}
+                    style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: caseloadFilter === 'grief_path' ? 700 : 500, padding: '6px 14px', borderRadius: '8px', border: caseloadFilter === 'grief_path' ? '2px solid #1A7A6A' : '1.5px solid #E8F5F4', backgroundColor: caseloadFilter === 'grief_path' ? '#1A7A6A' : '#FDF4FF', color: caseloadFilter === 'grief_path' ? 'white' : '#1A7A6A', cursor: 'pointer' }}
                   >
                     🕊️ Grief path ({griefPathMembers.length})
                   </button>
@@ -713,7 +713,7 @@ export function NavConsole({
                               <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                 {entry.member.preferred_name || entry.member.full_name}
                                 {(entry.member as Member & { grief_welcome_path?: boolean }).grief_welcome_path && (
-                                  <span style={{ fontSize: '10px', fontWeight: 700, color: '#7C3AED', backgroundColor: '#F5F3FF', padding: '2px 7px', borderRadius: '20px', whiteSpace: 'nowrap' }}>GRIEF PATH</span>
+                                  <span style={{ fontSize: '10px', fontWeight: 700, color: '#1A7A6A', backgroundColor: '#E8F5F4', padding: '2px 7px', borderRadius: '20px', whiteSpace: 'nowrap' }}>GRIEF PATH</span>
                                 )}
                               </span>
                             </td>

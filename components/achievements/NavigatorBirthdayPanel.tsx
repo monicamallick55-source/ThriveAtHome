@@ -93,7 +93,7 @@ export default function NavigatorBirthdayPanel() {
             key={d}
             onClick={() => setDays(d)}
             className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-              days === d ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              days === d ? 'bg-[#1A7A6A] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
             }`}
           >
             {d} days
@@ -109,7 +109,7 @@ export default function NavigatorBirthdayPanel() {
 
       {loading ? (
         <div className="py-8 text-center">
-          <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
+          <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-[#1A7A6A] border-t-transparent" />
         </div>
       ) : birthdays.length === 0 ? (
         <div className="rounded-xl border border-gray-200 bg-gray-50 p-8 text-center">
@@ -191,7 +191,7 @@ function BirthdayCard({
     <div className={`rounded-xl border p-4 ${highlight ? 'border-amber-300 bg-amber-50' : 'border-gray-200 bg-white'}`}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className={`w-10 h-10 rounded-full flex items-center justify-center text-lg font-bold flex-shrink-0 ${highlight ? 'bg-amber-200 text-amber-800' : 'bg-indigo-100 text-indigo-700'}`}>
+          <div className={`w-10 h-10 rounded-full flex items-center justify-center text-lg font-bold flex-shrink-0 ${highlight ? 'bg-amber-200 text-amber-800' : 'bg-[#E8F5F4] text-[#1B3A6B]'}`}>
             {MONTH_NAMES[entry.birth_month - 1]}<br/>
             <span className="text-xs leading-none">{entry.birth_day}</span>
           </div>
@@ -212,7 +212,7 @@ function BirthdayCard({
             <button
               onClick={onStartSend}
               className={`rounded-lg px-3 py-1.5 text-xs font-medium text-white transition-colors ${
-                highlight ? 'bg-amber-500 hover:bg-amber-600' : 'bg-indigo-600 hover:bg-indigo-700'
+                highlight ? 'bg-amber-500 hover:bg-amber-600' : 'bg-[#1A7A6A] hover:bg-[#1B3A6B]'
               }`}
             >
               Send message
@@ -231,7 +231,7 @@ function BirthdayCard({
                   key={i}
                   onClick={() => onMessageChange(m)}
                   className={`rounded-lg px-2 py-1 text-xs border transition-colors ${
-                    message === m ? 'border-indigo-400 bg-indigo-50 text-indigo-700' : 'border-gray-200 text-gray-600 hover:bg-gray-50'
+                    message === m ? 'border-[#1A7A6A] bg-[#E8F5F4] text-[#1B3A6B]' : 'border-gray-200 text-gray-600 hover:bg-gray-50'
                   }`}
                 >
                   Option {i + 1}
@@ -243,13 +243,13 @@ function BirthdayCard({
             value={message}
             onChange={e => onMessageChange(e.target.value)}
             rows={2}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A] resize-none"
           />
           <div className="flex gap-2">
             <button
               onClick={onSend}
               disabled={submitting || !message.trim()}
-              className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+              className="rounded-lg bg-[#1A7A6A] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1B3A6B] disabled:opacity-50 transition-colors"
             >
               {submitting ? 'Sending…' : 'Send birthday message'}
             </button>

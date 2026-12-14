@@ -35,12 +35,12 @@ export default async function OrgTicketsPage() {
       <Link href="/org-admin/support" style={{ fontSize: '0.82rem', color: '#6b7280', textDecoration: 'none' }}>← Back to Support</Link>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '12px 0 24px' }}>
         <h1 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#1f2937', margin: 0 }}>Your Support Tickets</h1>
-        <Link href="/org-admin/support" style={{ padding: '8px 16px', background: '#6366f1', color: '#fff', borderRadius: 8, textDecoration: 'none', fontWeight: 600, fontSize: '0.875rem' }}>+ New Ticket</Link>
+        <Link href="/org-admin/support" style={{ padding: '8px 16px', background: '#1A7A6A', color: '#fff', borderRadius: 8, textDecoration: 'none', fontWeight: 600, fontSize: '0.875rem' }}>+ New Ticket</Link>
       </div>
 
       {(!tickets || tickets.length === 0) ? (
         <div style={{ background: '#fff', border: '1px solid #e5e7eb', borderRadius: 12, padding: '48px 24px', textAlign: 'center' }}>
-          <p style={{ color: '#6b7280', margin: 0 }}>No tickets yet. <Link href="/org-admin/support" style={{ color: '#6366f1' }}>Submit one →</Link></p>
+          <p style={{ color: '#6b7280', margin: 0 }}>No tickets yet. <Link href="/org-admin/support" style={{ color: '#1A7A6A' }}>Submit one →</Link></p>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>

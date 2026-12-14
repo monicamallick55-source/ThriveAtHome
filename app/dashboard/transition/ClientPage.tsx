@@ -135,7 +135,7 @@ export default function ClientPage() {
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 20 }}>
               {plans.map(p => (
                 <button key={p.id} onClick={() => setSelected(p)}
-                  style={{ padding: '8px 16px', borderRadius: 8, border: `2px solid ${selected?.id === p.id ? 'var(--color-teal)' : '#e5e7eb'}`, background: selected?.id === p.id ? '#f5f3ff' : '#fff', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer', color: '#374151' }}>
+                  style={{ padding: '8px 16px', borderRadius: 8, border: `2px solid ${selected?.id === p.id ? 'var(--color-teal)' : '#e5e7eb'}`, background: selected?.id === p.id ? '#E8F5F4' : '#fff', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer', color: '#374151' }}>
                   {p.title}
                 </button>
               ))}

@@ -129,7 +129,7 @@ export default function NavigatorContentPanel({ circles }: Props) {
           <select
             value={selectedCircle}
             onChange={e => setSelectedCircle(e.target.value)}
-            className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
           >
             {circles.map(c => (
               <option key={c.id} value={c.id}>{c.circle_name}</option>
@@ -138,7 +138,7 @@ export default function NavigatorContentPanel({ circles }: Props) {
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 transition-colors"
+          className="rounded-lg bg-[#1A7A6A] px-4 py-2 text-sm font-medium text-white hover:bg-[#1B3A6B] transition-colors"
         >
           {showForm ? 'Cancel' : '+ Add content'}
         </button>
@@ -152,8 +152,8 @@ export default function NavigatorContentPanel({ circles }: Props) {
 
       {/* Post form */}
       {showForm && (
-        <form onSubmit={handleSubmit} className="rounded-xl border border-indigo-200 bg-indigo-50 p-5 space-y-4">
-          <h3 className="font-semibold text-indigo-900">New content for {circleName}</h3>
+        <form onSubmit={handleSubmit} className="rounded-xl border border-[#E8F5F4] bg-[#E8F5F4] p-5 space-y-4">
+          <h3 className="font-semibold text-[#1B3A6B]">New content for {circleName}</h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -161,7 +161,7 @@ export default function NavigatorContentPanel({ circles }: Props) {
               <select
                 value={form.content_type}
                 onChange={e => setForm(f => ({ ...f, content_type: e.target.value }))}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               >
                 {CONTENT_TYPES.map(t => (
                   <option key={t.value} value={t.value}>{t.label}</option>
@@ -175,7 +175,7 @@ export default function NavigatorContentPanel({ circles }: Props) {
                 placeholder="e.g. AARP, NPR, NYT Cooking"
                 value={form.source_name}
                 onChange={e => setForm(f => ({ ...f, source_name: e.target.value }))}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               />
             </div>
           </div>
@@ -188,7 +188,7 @@ export default function NavigatorContentPanel({ circles }: Props) {
               value={form.title}
               onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
               placeholder="Content title"
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
             />
           </div>
 
@@ -199,7 +199,7 @@ export default function NavigatorContentPanel({ circles }: Props) {
               onChange={e => setForm(f => ({ ...f, body: e.target.value }))}
               rows={3}
               placeholder="A brief summary or introduction for members…"
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A] resize-none"
             />
           </div>
 
@@ -211,7 +211,7 @@ export default function NavigatorContentPanel({ circles }: Props) {
                 value={form.url}
                 onChange={e => setForm(f => ({ ...f, url: e.target.value }))}
                 placeholder="https://…"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               />
             </div>
             <div>
@@ -221,7 +221,7 @@ export default function NavigatorContentPanel({ circles }: Props) {
                 value={form.image_url}
                 onChange={e => setForm(f => ({ ...f, image_url: e.target.value }))}
                 placeholder="https://…"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               />
             </div>
           </div>
@@ -233,7 +233,7 @@ export default function NavigatorContentPanel({ circles }: Props) {
               value={form.tags}
               onChange={e => setForm(f => ({ ...f, tags: e.target.value }))}
               placeholder="e.g. health, recipes, heritage"
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
             />
           </div>
 
@@ -242,7 +242,7 @@ export default function NavigatorContentPanel({ circles }: Props) {
               type="checkbox"
               checked={form.is_pinned}
               onChange={e => setForm(f => ({ ...f, is_pinned: e.target.checked }))}
-              className="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+              className="rounded border-gray-300 text-[#1A7A6A] focus:ring-[#1A7A6A]"
             />
             <span className="text-sm text-gray-700">📌 Pin this item to the top</span>
           </label>
@@ -251,7 +251,7 @@ export default function NavigatorContentPanel({ circles }: Props) {
             <button
               type="submit"
               disabled={submitting || !form.title.trim()}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+              className="rounded-lg bg-[#1A7A6A] px-4 py-2 text-sm font-medium text-white hover:bg-[#1B3A6B] disabled:opacity-50 transition-colors"
             >
               {submitting ? 'Posting…' : 'Post content'}
             </button>
@@ -269,7 +269,7 @@ export default function NavigatorContentPanel({ circles }: Props) {
       {/* Items list */}
       {loadingItems ? (
         <div className="py-6 text-center">
-          <div className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
+          <div className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-[#1A7A6A] border-t-transparent" />
         </div>
       ) : items.length === 0 ? (
         <div className="rounded-xl border border-gray-200 bg-gray-50 p-6 text-center">

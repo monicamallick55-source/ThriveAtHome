@@ -95,7 +95,7 @@ export default function FamilySummaryPanel({ members }: { members: Member[] }) {
         <select
           value={selectedId}
           onChange={e => { setSelectedId(e.target.value); setPreview('') }}
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
         >
           {members.map(m => (
             <option key={m.id} value={m.id}>{displayName(m)}</option>
@@ -108,14 +108,14 @@ export default function FamilySummaryPanel({ members }: { members: Member[] }) {
         <button
           onClick={handlePreview}
           disabled={previewing || !selectedId}
-          className="rounded-lg border border-indigo-200 px-4 py-2 text-sm font-medium text-indigo-700 hover:bg-indigo-50 disabled:opacity-50"
+          className="rounded-lg border border-[#E8F5F4] px-4 py-2 text-sm font-medium text-[#1B3A6B] hover:bg-[#E8F5F4] disabled:opacity-50"
         >
           {previewing ? 'Loading…' : '👁 Preview message'}
         </button>
         <button
           onClick={handleSendOne}
           disabled={sending || !selectedId}
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+          className="rounded-lg bg-[#1A7A6A] px-4 py-2 text-sm font-medium text-white hover:bg-[#1B3A6B] disabled:opacity-50"
         >
           {sending ? 'Sending…' : '📤 Send now'}
         </button>

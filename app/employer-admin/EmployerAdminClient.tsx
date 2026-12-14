@@ -9,7 +9,7 @@ export default function EmployerAdminClient() {
       <section style={{ marginTop: '1.5rem', display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
         <div style={{ padding: '1rem', border: '1px solid #e5e7eb', borderRadius: '8px' }}>
           <h3>Member Count</h3>
-          <p style={{ fontSize: '2rem', fontWeight: 'bold', color: '#7c3aed' }}>142</p>
+          <p style={{ fontSize: '2rem', fontWeight: 'bold', color: '#1A7A6A' }}>142</p>
           <p style={{ fontSize: '0.875rem', color: '#6b7280' }}>Active enrolled employees</p>
         </div>
         <div style={{ padding: '1rem', border: '1px solid #e5e7eb', borderRadius: '8px' }}>
@@ -33,7 +33,7 @@ export default function EmployerAdminClient() {
           <div style={{ padding: '1rem', background: '#d1fae5', borderRadius: '8px', border: '1px solid #6ee7b7' }}>
             <strong>Silver Tier</strong> — 501–1,500 hours ← Current
           </div>
-          <div style={{ padding: '1rem', background: '#ede9fe', borderRadius: '8px', border: '1px solid #c4b5fd' }}>
+          <div style={{ padding: '1rem', background: '#E8F5F4', borderRadius: '8px', border: '1px solid #c4b5fd' }}>
             <strong>Gold Tier</strong> — 1,500+ hours
           </div>
         </div>
@@ -44,29 +44,29 @@ export default function EmployerAdminClient() {
         <p>Send invitations to enroll employees in the ThriveAtHome program.</p>
         <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.75rem' }}>
           <input type="email" placeholder="employee@company.com" style={{ flex: 1, padding: '0.5rem', border: '1px solid #d1d5db', borderRadius: '6px' }} />
-          <button style={{ padding: '0.5rem 1rem', background: '#7c3aed', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>
+          <button style={{ padding: '0.5rem 1rem', background: '#1A7A6A', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>
             Send Invite
           </button>
         </div>
       </section>
 
-      <section style={{ marginTop: '2rem', background: '#f5f3ff', border: '1px solid #ede9fe', borderRadius: 12, padding: '1.5rem' }}>
+      <section style={{ marginTop: '2rem', background: '#E8F5F4', border: '1px solid #E8F5F4', borderRadius: 12, padding: '1.5rem' }}>
         <h2 style={{ fontSize: '1rem', fontWeight: 700, color: '#1f2937', margin: '0 0 0.5rem' }}>Corporate Volunteer Tier Progress</h2>
         <p style={{ fontSize: '0.875rem', color: '#6b7280', margin: '0 0 1rem' }}>
           Partner: 50–200 hrs/yr &nbsp;·&nbsp; Champion: 200–500 hrs/yr &nbsp;·&nbsp; Leader: 500+ hrs/yr
         </p>
         <div style={{ display: 'flex', gap: '1rem', marginBottom: '1rem' }}>
           {(['Partner', 'Champion', 'Leader'] as const).map((tier) => (
-            <div key={tier} style={{ flex: 1, background: '#fff', border: '1px solid #ede9fe', borderRadius: 8, padding: '0.75rem 1rem', textAlign: 'center' }}>
-              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#7c3aed', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{tier}</div>
+            <div key={tier} style={{ flex: 1, background: '#fff', border: '1px solid #E8F5F4', borderRadius: 8, padding: '0.75rem 1rem', textAlign: 'center' }}>
+              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#1A7A6A', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{tier}</div>
               <div style={{ fontSize: '0.75rem', color: '#9ca3af', marginTop: 2 }}>
                 {tier === 'Partner' ? '50–200 hrs' : tier === 'Champion' ? '200–500 hrs' : '500+ hrs'}
               </div>
             </div>
           ))}
         </div>
-        <div style={{ background: '#ede9fe', borderRadius: 999, height: 10, overflow: 'hidden' }}>
-          <div style={{ background: '#7c3aed', height: '100%', width: '26%', borderRadius: 999, transition: 'width 0.5s' }} />
+        <div style={{ background: '#E8F5F4', borderRadius: 999, height: 10, overflow: 'hidden' }}>
+          <div style={{ background: '#1A7A6A', height: '100%', width: '26%', borderRadius: 999, transition: 'width 0.5s' }} />
         </div>
         <p style={{ fontSize: '0.75rem', color: '#6b7280', marginTop: '0.5rem' }}>1,284 of 5,000 annual hours toward Leader tier</p>
       </section>

@@ -114,7 +114,7 @@ export default function NavigatorTimeLogger({ members, isAdmin = false }: Props)
           { label: 'Pending approval', value: pendingCount },
         ].map(stat => (
           <div key={stat.label} className="rounded-xl border border-gray-200 bg-white p-4 text-center">
-            <p className="text-2xl font-bold text-indigo-700">{stat.value}</p>
+            <p className="text-2xl font-bold text-[#1B3A6B]">{stat.value}</p>
             <p className="text-xs text-gray-500 mt-1">{stat.label}</p>
           </div>
         ))}
@@ -125,7 +125,7 @@ export default function NavigatorTimeLogger({ members, isAdmin = false }: Props)
         <select
           value={filterMember}
           onChange={e => setFilterMember(e.target.value)}
-          className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
         >
           <option value="">All members</option>
           {members.map(m => (
@@ -136,7 +136,7 @@ export default function NavigatorTimeLogger({ members, isAdmin = false }: Props)
           <select
             value={filterApproved}
             onChange={e => setFilterApproved(e.target.value)}
-            className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
           >
             <option value="">All status</option>
             <option value="false">Pending approval</option>
@@ -146,7 +146,7 @@ export default function NavigatorTimeLogger({ members, isAdmin = false }: Props)
         <div className="ml-auto">
           <button
             onClick={() => setShowForm(!showForm)}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+            className="rounded-lg bg-[#1A7A6A] px-4 py-2 text-sm font-medium text-white hover:bg-[#1B3A6B]"
           >
             + Log time
           </button>
@@ -170,7 +170,7 @@ export default function NavigatorTimeLogger({ members, isAdmin = false }: Props)
                 value={form.member_id}
                 onChange={e => setForm(f => ({ ...f, member_id: e.target.value }))}
                 required
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               >
                 {members.map(m => (
                   <option key={m.id} value={m.id}>{m.preferred_name ?? m.full_name}</option>
@@ -185,7 +185,7 @@ export default function NavigatorTimeLogger({ members, isAdmin = false }: Props)
                 value={form.duration_minutes}
                 onChange={e => setForm(f => ({ ...f, duration_minutes: parseInt(e.target.value) || 0 }))}
                 required
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               />
             </div>
             <div>
@@ -194,7 +194,7 @@ export default function NavigatorTimeLogger({ members, isAdmin = false }: Props)
                 type="datetime-local"
                 value={form.logged_at}
                 onChange={e => setForm(f => ({ ...f, logged_at: e.target.value }))}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               />
             </div>
             <div className="col-span-2">
@@ -202,7 +202,7 @@ export default function NavigatorTimeLogger({ members, isAdmin = false }: Props)
               <select
                 value={form.activity_type}
                 onChange={e => setForm(f => ({ ...f, activity_type: e.target.value }))}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               >
                 {Object.entries(ACTIVITY_LABELS).map(([k, v]) => (
                   <option key={k} value={k}>{v}</option>
@@ -216,7 +216,7 @@ export default function NavigatorTimeLogger({ members, isAdmin = false }: Props)
                 onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
                 rows={2}
                 placeholder="Brief description of interaction..."
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A] resize-none"
               />
             </div>
             <div className="col-span-2">
@@ -225,7 +225,7 @@ export default function NavigatorTimeLogger({ members, isAdmin = false }: Props)
                   type="checkbox"
                   checked={form.billable}
                   onChange={e => setForm(f => ({ ...f, billable: e.target.checked }))}
-                  className="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                  className="rounded border-gray-300 text-[#1A7A6A] focus:ring-[#1A7A6A]"
                 />
                 <span className="text-sm text-gray-700">Billable time</span>
               </label>
@@ -235,7 +235,7 @@ export default function NavigatorTimeLogger({ members, isAdmin = false }: Props)
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+              className="rounded-lg bg-[#1A7A6A] px-4 py-2 text-sm font-medium text-white hover:bg-[#1B3A6B] disabled:opacity-50"
             >
               {submitting ? 'Saving…' : 'Save log entry'}
             </button>
@@ -253,7 +253,7 @@ export default function NavigatorTimeLogger({ members, isAdmin = false }: Props)
       {/* Log list */}
       {loading ? (
         <div className="py-8 text-center">
-          <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
+          <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-[#1A7A6A] border-t-transparent" />
         </div>
       ) : logs.length === 0 ? (
         <div className="rounded-xl border border-gray-200 bg-gray-50 p-8 text-center">
@@ -297,7 +297,7 @@ export default function NavigatorTimeLogger({ members, isAdmin = false }: Props)
                   ) : isAdmin ? (
                     <button
                       onClick={() => handleApprove(log.id, true)}
-                      className="rounded-full bg-indigo-100 px-2 py-0.5 text-xs text-indigo-700 hover:bg-indigo-200"
+                      className="rounded-full bg-[#E8F5F4] px-2 py-0.5 text-xs text-[#1B3A6B] hover:bg-[#E8F5F4]"
                     >
                       Approve
                     </button>

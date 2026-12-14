@@ -192,7 +192,7 @@ export default function VillageReferralsPage() {
       )}
 
       <div style={{ marginBottom: 24 }}>
-        <a href="/org-admin" style={{ fontSize: '0.82rem', color: '#6366f1', textDecoration: 'none', fontWeight: 600 }}>← Org Admin</a>
+        <a href="/org-admin" style={{ fontSize: '0.82rem', color: '#1A7A6A', textDecoration: 'none', fontWeight: 600 }}>← Org Admin</a>
         <h1 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '8px 0 4px', color: '#1f2937' }}>Village-to-Village Referrals</h1>
         <p style={{ color: '#6b7280', fontSize: '0.875rem', margin: 0 }}>
           Coordinate member transfers when someone moves outside your service area.
@@ -209,8 +209,8 @@ export default function VillageReferralsPage() {
           <button key={t.id} onClick={() => setTab(t.id as any)} style={{
             padding: '10px 18px', border: 'none', background: 'none', cursor: 'pointer',
             fontWeight: tab === t.id ? 700 : 400, fontSize: '0.875rem',
-            color: tab === t.id ? '#6366f1' : '#6b7280',
-            borderBottom: tab === t.id ? '2px solid #6366f1' : '2px solid transparent',
+            color: tab === t.id ? '#1A7A6A' : '#6b7280',
+            borderBottom: tab === t.id ? '2px solid #1A7A6A' : '2px solid transparent',
             marginBottom: -2,
           }}>
             {t.label}
@@ -324,7 +324,7 @@ export default function VillageReferralsPage() {
             <button onClick={submitReferral} disabled={submitting || !memberId || !receivingVillageId || !reason}
               style={{
                 padding: '12px 0', border: 'none', borderRadius: 10,
-                background: submitting || !memberId || !receivingVillageId || !reason ? '#e5e7eb' : '#6366f1',
+                background: submitting || !memberId || !receivingVillageId || !reason ? '#e5e7eb' : '#1A7A6A',
                 color: submitting || !memberId || !receivingVillageId || !reason ? '#9ca3af' : '#fff',
                 fontWeight: 700, fontSize: '0.95rem',
                 cursor: submitting || !memberId || !receivingVillageId || !reason ? 'default' : 'pointer',

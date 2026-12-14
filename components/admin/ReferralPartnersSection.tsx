@@ -138,7 +138,7 @@ export function ReferralPartnersSection() {
               <div style={{ flex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '4px' }}>
                   <span style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 700, color: p.is_active ? 'var(--color-navy)' : '#9CA3AF' }}>{p.org_name}</span>
-                  <span style={{ fontSize: '11px', fontWeight: 600, color: '#7C3AED', backgroundColor: '#F5F3FF', padding: '2px 8px', borderRadius: '12px', fontFamily: 'var(--font-body)' }}>{typeLabel(p.partner_type)}</span>
+                  <span style={{ fontSize: '11px', fontWeight: 600, color: '#1A7A6A', backgroundColor: '#E8F5F4', padding: '2px 8px', borderRadius: '12px', fontFamily: 'var(--font-body)' }}>{typeLabel(p.partner_type)}</span>
                   {!p.is_active && <span style={{ fontSize: '11px', fontWeight: 600, color: '#9CA3AF', backgroundColor: '#F3F4F6', padding: '2px 8px', borderRadius: '12px', fontFamily: 'var(--font-body)' }}>INACTIVE</span>}
                 </div>
                 {p.contact && <div style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: '#6B7280' }}>{p.contact}</div>}

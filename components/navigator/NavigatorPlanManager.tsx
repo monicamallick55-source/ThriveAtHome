@@ -127,7 +127,7 @@ export default function NavigatorPlanManager({ members }: { members: Member[] })
         <select
           value={selectedMember}
           onChange={e => setSelectedMember(e.target.value)}
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
         >
           {members.map(m => (
             <option key={m.id} value={m.id}>{m.preferred_name ?? m.full_name}</option>
@@ -185,7 +185,7 @@ export default function NavigatorPlanManager({ members }: { members: Member[] })
           max={90}
           value={trialDays}
           onChange={e => setTrialDays(parseInt(e.target.value) || 0)}
-          className="w-20 rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-20 rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
         />
       </div>
 
@@ -196,21 +196,21 @@ export default function NavigatorPlanManager({ members }: { members: Member[] })
           {plans.map(plan => {
             const isCurrent = memberPlan?.plan_id === plan.id
             return (
-              <div key={plan.id} className={`rounded-xl border-2 p-4 ${isCurrent ? 'border-indigo-400 bg-indigo-50' : 'border-gray-200 bg-white'}`}>
+              <div key={plan.id} className={`rounded-xl border-2 p-4 ${isCurrent ? 'border-[#1A7A6A] bg-[#E8F5F4]' : 'border-gray-200 bg-white'}`}>
                 <p className="font-semibold text-gray-900">{plan.name}</p>
-                <p className="text-indigo-700 font-medium text-sm mt-0.5">{fmt(plan.price_cents, plan.billing_interval)}</p>
+                <p className="text-[#1B3A6B] font-medium text-sm mt-0.5">{fmt(plan.price_cents, plan.billing_interval)}</p>
                 <p className="text-xs text-gray-500 mt-1 leading-snug">{plan.description}</p>
                 {!isCurrent && (
                   <button
                     onClick={() => assignPlan(plan.id)}
                     disabled={assigning}
-                    className="mt-3 w-full rounded-lg bg-indigo-600 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+                    className="mt-3 w-full rounded-lg bg-[#1A7A6A] py-1.5 text-xs font-medium text-white hover:bg-[#1B3A6B] disabled:opacity-50"
                   >
                     {assigning ? 'Assigning…' : `Assign ${plan.name}`}
                   </button>
                 )}
                 {isCurrent && (
-                  <p className="mt-3 text-center text-xs font-medium text-indigo-600">✓ Current plan</p>
+                  <p className="mt-3 text-center text-xs font-medium text-[#1A7A6A]">✓ Current plan</p>
                 )}
               </div>
             )
@@ -231,14 +231,14 @@ export default function NavigatorPlanManager({ members }: { members: Member[] })
                   <p className="text-xs text-gray-500">{addon.description}</p>
                 </div>
                 <div className="flex-shrink-0 text-right">
-                  <p className="text-xs font-semibold text-indigo-700">{fmt(addon.price_cents, addon.billing_interval)}</p>
+                  <p className="text-xs font-semibold text-[#1B3A6B]">{fmt(addon.price_cents, addon.billing_interval)}</p>
                   {isActive ? (
                     <span className="text-xs text-green-700 font-medium">Active</span>
                   ) : (
                     <button
                       onClick={() => assignAddon(addon.id)}
                       disabled={assigning}
-                      className="text-xs text-indigo-600 hover:text-indigo-800 font-medium disabled:opacity-50"
+                      className="text-xs text-[#1A7A6A] hover:text-[#1B3A6B] font-medium disabled:opacity-50"
                     >
                       Add →
                     </button>

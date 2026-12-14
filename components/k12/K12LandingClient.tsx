@@ -9,9 +9,9 @@ const PROGRAMS = [
     age: 'Ages 8–18',
     description: 'Students write regular letters or emails to a matched senior, building a meaningful friendship across generations.',
     benefits: ['Improves student writing skills', 'Reduces senior isolation', '10–15 min per week'],
-    color: '#EEF2FF',
-    border: '#C7D2FE',
-    text: '#3730A3',
+    color: '#E8F5F4',
+    border: '#E8F5F4',
+    text: '#1B3A6B',
   },
   {
     id: 'life_stories',

@@ -88,7 +88,7 @@ export default function NavigatorRidesPanel() {
             key={s}
             onClick={() => setStatusFilter(s)}
             className={`rounded-full px-3 py-1 text-xs font-medium capitalize transition-colors ${
-              statusFilter === s ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              statusFilter === s ? 'bg-[#1A7A6A] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
             }`}
           >
             {s}
@@ -104,7 +104,7 @@ export default function NavigatorRidesPanel() {
 
       {loading ? (
         <div className="py-8 text-center">
-          <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
+          <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-[#1A7A6A] border-t-transparent" />
         </div>
       ) : bookings.length === 0 ? (
         <div className="rounded-xl border border-gray-200 bg-gray-50 p-8 text-center">
@@ -175,14 +175,14 @@ export default function NavigatorRidesPanel() {
                           placeholder="Driver name"
                           value={driverForm.driver_name}
                           onChange={e => setDriverForm(f => ({ ...f, driver_name: e.target.value }))}
-                          className="flex-1 rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                          className="flex-1 rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
                         />
                         <input
                           type="text"
                           placeholder="Phone"
                           value={driverForm.driver_phone}
                           onChange={e => setDriverForm(f => ({ ...f, driver_phone: e.target.value }))}
-                          className="w-32 rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                          className="w-32 rounded-lg border border-gray-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
                         />
                       </div>
                     </div>

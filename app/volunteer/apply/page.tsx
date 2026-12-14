@@ -375,7 +375,7 @@ export default function VolunteerApplyPage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: form.is_retired_professional ? '16px' : '0' }}>
                 <button type="button"
                   onClick={() => setField('is_retired_professional', !form.is_retired_professional)}
-                  style={{ width: '48px', height: '28px', borderRadius: '14px', border: 'none', cursor: 'pointer', position: 'relative', transition: 'background 0.2s', backgroundColor: form.is_retired_professional ? '#4F46E5' : 'var(--color-warm-grey)' }}
+                  style={{ width: '48px', height: '28px', borderRadius: '14px', border: 'none', cursor: 'pointer', position: 'relative', transition: 'background 0.2s', backgroundColor: form.is_retired_professional ? '#1A7A6A' : 'var(--color-warm-grey)' }}
                   aria-label="Retired professional?"
                 >
                   <span style={{ position: 'absolute', top: '4px', left: form.is_retired_professional ? '24px' : '4px', width: '20px', height: '20px', borderRadius: '50%', backgroundColor: 'white', transition: 'left 0.2s' }} />
@@ -383,16 +383,16 @@ export default function VolunteerApplyPage() {
                 <span style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'var(--color-text)', fontWeight: 500 }}>🎓 I am a retired professional offering my expertise</span>
               </div>
               {form.is_retired_professional && (
-                <div style={{ padding: '20px', backgroundColor: '#EEF2FF', borderRadius: '10px', border: '1.5px solid #C7D2FE', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <div style={{ padding: '20px', backgroundColor: '#E8F5F4', borderRadius: '10px', border: '1.5px solid #E8F5F4', display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   <div>
-                    <label style={{ ...labelStyle, color: '#3730A3' }}>Your specialty</label>
+                    <label style={{ ...labelStyle, color: '#1B3A6B' }}>Your specialty</label>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '8px' }}>
                       {PROFESSIONAL_SPECIALTIES.map((s: any) => (
                         <button key={s.value} type="button"
                           onClick={() => setField('volunteer_specialty', form.volunteer_specialty === s.value ? '' : s.value)}
                           style={{
-                            padding: '6px 14px', borderRadius: '20px', border: form.volunteer_specialty === s.value ? '2px solid #4F46E5' : '1.5px solid #C7D2FE',
-                            backgroundColor: form.volunteer_specialty === s.value ? '#4F46E5' : 'white', color: form.volunteer_specialty === s.value ? 'white' : '#3730A3',
+                            padding: '6px 14px', borderRadius: '20px', border: form.volunteer_specialty === s.value ? '2px solid #1A7A6A' : '1.5px solid #E8F5F4',
+                            backgroundColor: form.volunteer_specialty === s.value ? '#1A7A6A' : 'white', color: form.volunteer_specialty === s.value ? 'white' : '#1B3A6B',
                             fontSize: '13px', fontFamily: 'var(--font-body)', cursor: 'pointer',
                           }}
                         >{s.label}</button>
@@ -400,7 +400,7 @@ export default function VolunteerApplyPage() {
                     </div>
                   </div>
                   <div>
-                    <label style={{ ...labelStyle, color: '#3730A3' }} htmlFor="pro-background">Professional background (optional)</label>
+                    <label style={{ ...labelStyle, color: '#1B3A6B' }} htmlFor="pro-background">Professional background (optional)</label>
                     <textarea id="pro-background" rows={3}
                       value={form.professional_background}
                       onChange={e => setField('professional_background', e.target.value)}

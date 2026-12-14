@@ -108,7 +108,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 const COLOR_MAP: Record<string, { bg: string; border: string; icon: string; btn: string; tag: string }> = {
   rose:   { bg: 'bg-rose-50',   border: 'border-rose-200',   icon: 'bg-rose-100',   btn: 'bg-rose-600 hover:bg-rose-700', tag: 'bg-rose-100 text-rose-700' },
-  purple: { bg: 'bg-purple-50', border: 'border-purple-200', icon: 'bg-purple-100', btn: 'bg-purple-600 hover:bg-purple-700', tag: 'bg-purple-100 text-purple-700' },
+  purple: { bg: 'bg-[#E8F5F4]', border: 'border-[#E8F5F4]', icon: 'bg-[#E8F5F4]', btn: 'bg-[#1A7A6A] hover:bg-[#1B3A6B]', tag: 'bg-[#E8F5F4] text-[#1B3A6B]' },
   amber:  { bg: 'bg-amber-50',  border: 'border-amber-200',  icon: 'bg-amber-100',  btn: 'bg-amber-600 hover:bg-amber-700', tag: 'bg-amber-100 text-amber-700' },
   blue:   { bg: 'bg-blue-50',   border: 'border-blue-200',   icon: 'bg-blue-100',   btn: 'bg-blue-600 hover:bg-blue-700', tag: 'bg-blue-100 text-blue-700' },
 }
@@ -181,19 +181,19 @@ export default function GriefSupportClient({ memberId, advisors, connections, tr
           <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-3">Active Move Plans</h2>
           <div className="space-y-2">
             {transitionPlans.map(plan => (
-              <div key={plan.id} className="rounded-xl border border-indigo-200 bg-indigo-50 p-4 flex items-center justify-between">
+              <div key={plan.id} className="rounded-xl border border-[#E8F5F4] bg-[#E8F5F4] p-4 flex items-center justify-between">
                 <div>
-                  <p className="font-medium text-indigo-900">{plan.title}</p>
-                  {plan.facility_name && <p className="text-sm text-indigo-700">{plan.facility_name}</p>}
+                  <p className="font-medium text-[#1B3A6B]">{plan.title}</p>
+                  {plan.facility_name && <p className="text-sm text-[#1B3A6B]">{plan.facility_name}</p>}
                   {plan.target_move_date && (
-                    <p className="text-xs text-indigo-600 mt-0.5">
+                    <p className="text-xs text-[#1A7A6A] mt-0.5">
                       Target: {new Date(plan.target_move_date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
                     </p>
                   )}
                 </div>
                 <a
                   href={`/dashboard/transitions/${plan.id}`}
-                  className="text-sm font-medium text-indigo-600 hover:text-indigo-800"
+                  className="text-sm font-medium text-[#1A7A6A] hover:text-[#1B3A6B]"
                 >
                   View plan →
                 </a>
@@ -244,7 +244,7 @@ export default function GriefSupportClient({ memberId, advisors, connections, tr
                             href={r.url}
                             target={r.url.startsWith('http') ? '_blank' : undefined}
                             rel="noopener noreferrer"
-                            className="text-sm text-indigo-600 hover:text-indigo-800 underline"
+                            className="text-sm text-[#1A7A6A] hover:text-[#1B3A6B] underline"
                           >
                             {r.label}
                           </a>
@@ -312,7 +312,7 @@ export default function GriefSupportClient({ memberId, advisors, connections, tr
                       ) : (
                         <button
                           onClick={() => setRequestingAdvisor(advisor.id)}
-                          className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 transition-colors"
+                          className="rounded-lg bg-[#1A7A6A] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1B3A6B] transition-colors"
                         >
                           Request intro
                         </button>
@@ -330,13 +330,13 @@ export default function GriefSupportClient({ memberId, advisors, connections, tr
                         onChange={e => setRequestNote(e.target.value)}
                         placeholder="e.g. I am going through a difficult divorce and would like to speak with someone."
                         rows={2}
-                        className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+                        className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A] resize-none"
                       />
                       <div className="flex gap-2 mt-2">
                         <button
                           onClick={() => handleAdvisorRequest(advisor.id)}
                           disabled={submitting}
-                          className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+                          className="rounded-lg bg-[#1A7A6A] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1B3A6B] disabled:opacity-50 transition-colors"
                         >
                           {submitting ? 'Sending…' : 'Send request'}
                         </button>

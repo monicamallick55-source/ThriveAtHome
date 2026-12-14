@@ -14,25 +14,25 @@ type AgentLine = { name: string; label: string; phone: string; color: string; ho
 const AGENTS_BY_VARIANT: Record<SupportVariant, AgentLine[]> = {
   member: [
     { name: 'Rosa', label: 'Care Line', phone: PHONE.rosa, color: '#10b981', hours: 'Mon–Fri 8am–8pm', emoji: '🌿' },
-    { name: 'Quinn', label: '24/7 Concierge', phone: PHONE.quinn, color: '#6366f1', hours: 'Always open', emoji: '✨' },
+    { name: 'Quinn', label: '24/7 Concierge', phone: PHONE.quinn, color: '#1A7A6A', hours: 'Always open', emoji: '✨' },
     { name: 'Hope', label: 'Crisis Support', phone: PHONE.hope, color: '#ef4444', hours: 'Always open', emoji: '🤝' },
   ],
   family: [
-    { name: 'Claire', label: 'Family Support', phone: PHONE.claire, color: '#8b5cf6', hours: 'Mon–Fri 8am–8pm', emoji: '💜' },
-    { name: 'Quinn', label: '24/7 Concierge', phone: PHONE.quinn, color: '#6366f1', hours: 'Always open', emoji: '✨' },
+    { name: 'Claire', label: 'Family Support', phone: PHONE.claire, color: '#1A7A6A', hours: 'Mon–Fri 8am–8pm', emoji: '💜' },
+    { name: 'Quinn', label: '24/7 Concierge', phone: PHONE.quinn, color: '#1A7A6A', hours: 'Always open', emoji: '✨' },
     { name: 'Hope', label: 'Crisis Support', phone: PHONE.hope, color: '#ef4444', hours: 'Always open', emoji: '🤝' },
   ],
   b2b: [
-    { name: 'Jordan', label: 'Partner Support', phone: PHONE.jordan, color: '#6366f1', hours: 'Mon–Fri 8am–6pm PT', emoji: '💼' },
+    { name: 'Jordan', label: 'Partner Support', phone: PHONE.jordan, color: '#1A7A6A', hours: 'Mon–Fri 8am–6pm PT', emoji: '💼' },
     { name: 'Quinn', label: '24/7 Concierge', phone: PHONE.quinn, color: '#10b981', hours: 'Always open', emoji: '✨' },
   ],
   navigator: [
-    { name: 'Nova', label: 'Navigator Assist', phone: PHONE.nova, color: '#6366f1', hours: 'Mon–Fri 8am–6pm', emoji: '🔭' },
+    { name: 'Nova', label: 'Navigator Assist', phone: PHONE.nova, color: '#1A7A6A', hours: 'Mon–Fri 8am–6pm', emoji: '🔭' },
     { name: 'Quinn', label: '24/7 Concierge', phone: PHONE.quinn, color: '#10b981', hours: 'Always open', emoji: '✨' },
   ],
   volunteer: [
     { name: 'Sam', label: 'Volunteer Support', phone: PHONE.sam, color: '#f59e0b', hours: 'Mon–Fri 9am–5pm', emoji: '🌟' },
-    { name: 'Quinn', label: '24/7 Concierge', phone: PHONE.quinn, color: '#6366f1', hours: 'Always open', emoji: '✨' },
+    { name: 'Quinn', label: '24/7 Concierge', phone: PHONE.quinn, color: '#1A7A6A', hours: 'Always open', emoji: '✨' },
   ],
 }
 const TICKET_LABEL: Record<SupportVariant, string> = {
@@ -48,7 +48,7 @@ export default function SupportWidget({ variant, orgName, compact = false }: Sup
   return (
     <div style={containerStyle}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-        <div style={{ width: 36, height: 36, borderRadius: '50%', background: isB2B ? '#ede9fe' : '#ecfdf5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem' }}>
+        <div style={{ width: 36, height: 36, borderRadius: '50%', background: isB2B ? '#E8F5F4' : '#ecfdf5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem' }}>
           {isB2B ? '💼' : '🤝'}
         </div>
         <div>
@@ -76,7 +76,7 @@ export default function SupportWidget({ variant, orgName, compact = false }: Sup
         <div style={{ fontSize: '0.78rem', color: '#6b7280', marginBottom: 10 }}>
           {isB2B ? "Can't call right now? Submit a ticket and we'll respond within 24 hours." : "Prefer to write? Submit a request and we'll follow up."}
         </div>
-        <a href={isB2B ? '/org-admin/support' : '/dashboard/support'} style={{ display: 'block', textAlign: 'center', padding: '9px 16px', borderRadius: 8, background: '#6366f1', color: '#fff', fontWeight: 600, fontSize: '0.82rem', textDecoration: 'none' }}>
+        <a href={isB2B ? '/org-admin/support' : '/dashboard/support'} style={{ display: 'block', textAlign: 'center', padding: '9px 16px', borderRadius: 8, background: '#1A7A6A', color: '#fff', fontWeight: 600, fontSize: '0.82rem', textDecoration: 'none' }}>
           {TICKET_LABEL[variant]}
         </a>
       </div>

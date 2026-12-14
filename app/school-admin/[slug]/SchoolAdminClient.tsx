@@ -70,7 +70,7 @@ export default function SchoolAdminClient({
           { label: 'Activities available', value: activities.length },
         ].map((s) => (
           <div key={s.label} style={{ border: '1px solid #e5e7eb', borderRadius: 10, padding: '14px 18px', background: '#fff', flex: 1, minWidth: 130 }}>
-            <div style={{ fontSize: 22, fontWeight: 800, color: '#7c3aed' }}>{s.value}</div>
+            <div style={{ fontSize: 22, fontWeight: 800, color: '#1A7A6A' }}>{s.value}</div>
             <div style={{ fontSize: 12, color: '#6b7280' }}>{s.label}</div>
           </div>
         ))}
@@ -88,8 +88,8 @@ export default function SchoolAdminClient({
             style={{
               padding: '8px 16px', background: 'none', border: 'none', cursor: 'pointer', fontSize: 14,
               fontWeight: tab === t.key ? 700 : 400,
-              color: tab === t.key ? '#7c3aed' : '#6b7280',
-              borderBottom: tab === t.key ? '2px solid #7c3aed' : '2px solid transparent',
+              color: tab === t.key ? '#1A7A6A' : '#6b7280',
+              borderBottom: tab === t.key ? '2px solid #1A7A6A' : '2px solid transparent',
               marginBottom: -2,
             }}
           >{t.label}</button>
@@ -104,9 +104,9 @@ export default function SchoolAdminClient({
               onClick={() => setGradeBandFilter('all')}
               style={{
                 padding: '6px 14px', borderRadius: 20, border: '1px solid',
-                borderColor: gradeBandFilter === 'all' ? '#7c3aed' : '#e5e7eb',
-                background: gradeBandFilter === 'all' ? '#f5f3ff' : '#fff',
-                color: gradeBandFilter === 'all' ? '#7c3aed' : '#374151',
+                borderColor: gradeBandFilter === 'all' ? '#1A7A6A' : '#e5e7eb',
+                background: gradeBandFilter === 'all' ? '#E8F5F4' : '#fff',
+                color: gradeBandFilter === 'all' ? '#1A7A6A' : '#374151',
                 fontSize: 13, cursor: 'pointer', fontWeight: gradeBandFilter === 'all' ? 600 : 400,
               }}
             >All grades</button>
@@ -116,9 +116,9 @@ export default function SchoolAdminClient({
                 onClick={() => setGradeBandFilter(gb)}
                 style={{
                   padding: '6px 14px', borderRadius: 20, border: '1px solid',
-                  borderColor: gradeBandFilter === gb ? '#7c3aed' : '#e5e7eb',
-                  background: gradeBandFilter === gb ? '#f5f3ff' : '#fff',
-                  color: gradeBandFilter === gb ? '#7c3aed' : '#374151',
+                  borderColor: gradeBandFilter === gb ? '#1A7A6A' : '#e5e7eb',
+                  background: gradeBandFilter === gb ? '#E8F5F4' : '#fff',
+                  color: gradeBandFilter === gb ? '#1A7A6A' : '#374151',
                   fontSize: 13, cursor: 'pointer', fontWeight: gradeBandFilter === gb ? 600 : 400,
                 }}
               >{GRADE_LABELS[gb]}</button>
@@ -134,7 +134,7 @@ export default function SchoolAdminClient({
                     <div style={{ fontSize: 13, color: '#6b7280', marginTop: 4 }}>{a.description}</div>
                   </div>
                   <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
-                    <span style={{ fontSize: 11, padding: '3px 10px', borderRadius: 10, background: '#f5f3ff', color: '#7c3aed', fontWeight: 700 }}>
+                    <span style={{ fontSize: 11, padding: '3px 10px', borderRadius: 10, background: '#E8F5F4', color: '#1A7A6A', fontWeight: 700 }}>
                       {GRADE_LABELS[a.grade_band]}
                     </span>
                     <span style={{ fontSize: 11, padding: '3px 10px', borderRadius: 10, background: '#f0fdf4', color: '#166534', fontWeight: 700 }}>
@@ -162,7 +162,7 @@ export default function SchoolAdminClient({
             <button
               onClick={() => downloadSessionCsv(sessions, school.name)}
               style={{
-                padding: '8px 16px', background: '#7c3aed', color: '#fff',
+                padding: '8px 16px', background: '#1A7A6A', color: '#fff',
                 border: 'none', borderRadius: 7, fontSize: 13, fontWeight: 600, cursor: 'pointer',
               }}
             >↓ Export CSV</button>
