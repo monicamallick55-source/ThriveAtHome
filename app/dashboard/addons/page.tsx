@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 
-// Retired static page; the real add-ons catalog lives at /dashboard/add-ons.
+// Add-ons are not for sale yet.
 export default function AddonsPage() {
-  redirect('/dashboard/add-ons')
+  redirect('/dashboard')
 }
