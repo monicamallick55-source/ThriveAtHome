@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { emailProvider } from '@/lib/providers'
+import { createClient } from '@/lib/supabase/server'
 
 export async function POST(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -19,6 +20,25 @@ export async function POST(_req: NextRequest, { params }: { params: Promise<{ id
 
   if (error) return NextResponse.json({ error: 'Could not look up this donation.' }, { status: 500 })
   if (!donation) return NextResponse.json({ error: 'Donation not found.' }, { status: 404 })
+  // Only the donor (matching email) or staff may trigger a receipt.
+  let allowed = false
+  try {
+    const sb = await createClient()
+    const { data: { user } } = await sb.auth.getUser()
+    if (user) {
+      const own = user.email?.toLowerCase()
+      if (own && donation.donor_email && own === donation.donor_email.toLowerCase()) allowed = true
+      if (!allowed) {
+        const { data: fm } = await (admin.from as any)('family_members')
+          .select('role')
+          .eq('supabase_auth_id', user.id) as unknown as { data: Array<{ role: string | null }> | null }
+        const staff = ['admin', 'super_admin', 'org_admin', 'navigator']
+        allowed = (fm ?? []).some(r => staff.includes(r.role ?? ''))
+      }
+    }
+  } catch { /* treated as not allowed */ }
+  if (!allowed) return NextResponse.json({ error: 'Donation not found.' }, { status: 404 })
+
   if (!donation.donor_email) return NextResponse.json({ error: 'No email address on file for this donation.' }, { status: 400 })
 
   try {
