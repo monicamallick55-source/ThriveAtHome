@@ -42,7 +42,8 @@ export async function GET(req: NextRequest) {
 
   const { data: monthRows, error: monthError } = await (admin.from as any)('donations')
     .select('amount_cents')
-    .gte('donation_date', startOfMonthStr) as unknown as { data: Array<{ amount_cents: number }> | null; error: unknown }
+    .gte('donation_date', startOfMonthStr)
+    .eq('paid', true) as unknown as { data: Array<{ amount_cents: number }> | null; error: unknown }
 
   if (monthError) console.error('[api/donations GET] month aggregate failed:', monthError)
   const totalThisMonthCents = (monthRows ?? []).reduce((sum, r) => sum + Number(r.amount_cents ?? 0), 0)
