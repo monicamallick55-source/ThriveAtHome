@@ -30,7 +30,7 @@ const CULTURE_COLORS: Record<string, { bg: string; color: string }> = {
   Indian:     { bg: '#fef3c7', color: '#92400e' },
   Mexican:    { bg: '#d1fae5', color: '#065f46' },
   Japanese:   { bg: '#fce7f3', color: '#be185d' },
-  African:    { bg: '#ede9fe', color: '#6d28d9' },
+  African:    { bg: '#E8F5F4', color: '#1A7A6A' },
   Filipino:   { bg: '#dbeafe', color: '#1e40af' },
   Korean:     { bg: '#e0f2fe', color: '#075985' },
   Vietnamese: { bg: '#d1fae5', color: '#065f46' },
@@ -230,10 +230,10 @@ export default function ClientPage() {
               return (
                 <div key={day} style={{
                   minHeight: 80, border: '1px solid #f3f4f6', borderRadius: 8, padding: '5px 6px',
-                  background: isToday ? '#faf5ff' : '#fff',
+                  background: isToday ? '#E8F5F4' : '#fff',
                   borderColor: isToday ? '#c4b5fd' : '#f3f4f6',
                 }}>
-                  <div style={{ fontSize: '0.78rem', fontWeight: isToday ? 800 : 500, color: isToday ? '#7c3aed' : '#374151', marginBottom: 3 }}>{day}</div>
+                  <div style={{ fontSize: '0.78rem', fontWeight: isToday ? 800 : 500, color: isToday ? '#1A7A6A' : '#374151', marginBottom: 3 }}>{day}</div>
                   {dayFestivals.map(f => {
                     const cs = cultureStyle(f.culture)
                     return (

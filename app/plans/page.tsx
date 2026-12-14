@@ -25,11 +25,11 @@ export default async function PlansPage() {
       <div className="grid grid-cols-3 gap-6 mb-10">
         {[
           { name: 'Basic', price: '$39', annual: '$421', tier: 'basic', color: 'border-gray-200' },
-          { name: 'Complete', price: '$79', annual: '$853', tier: 'complete', color: 'border-indigo-400', highlight: true },
-          { name: 'Premier', price: '$199', annual: '$2,149', tier: 'premier', color: 'border-purple-400' },
+          { name: 'Complete', price: '$79', annual: '$853', tier: 'complete', color: 'border-[#1A7A6A]', highlight: true },
+          { name: 'Premier', price: '$199', annual: '$2,149', tier: 'premier', color: 'border-[#1A7A6A]' },
         ].map(plan => (
-          <div key={plan.tier} className={`rounded-2xl border-2 p-6 text-center ${plan.color} ${plan.highlight ? 'bg-indigo-50' : 'bg-white'}`}>
-            {plan.highlight && <span className="inline-block bg-indigo-600 text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">Most Popular</span>}
+          <div key={plan.tier} className={`rounded-2xl border-2 p-6 text-center ${plan.color} ${plan.highlight ? 'bg-[#E8F5F4]' : 'bg-white'}`}>
+            {plan.highlight && <span className="inline-block bg-[#1A7A6A] text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">Most Popular</span>}
             <h2 className="text-xl font-bold text-gray-900">{plan.name}</h2>
             <p className="text-4xl font-bold text-gray-900 mt-2">{plan.price}<span className="text-base font-normal text-gray-500">/mo</span></p>
             <p className="text-sm text-gray-400 mt-1">{plan.annual}/yr (save 10%)</p>
@@ -37,7 +37,7 @@ export default async function PlansPage() {
               href={`/enroll?plan=${plan.tier}`}
               className={`mt-5 block w-full py-2.5 rounded-lg font-medium text-sm transition ${
                 plan.highlight
-                  ? 'bg-indigo-600 text-white hover:bg-indigo-700'
+                  ? 'bg-[#1A7A6A] text-white hover:bg-[#1B3A6B]'
                   : 'border border-gray-300 text-gray-700 hover:bg-gray-50'
               }`}
             >
@@ -54,8 +54,8 @@ export default async function PlansPage() {
             <tr className="bg-gray-50 border-b border-gray-200">
               <th className="text-left px-6 py-3 font-semibold text-gray-700 w-1/2">Feature</th>
               <th className="text-center px-4 py-3 font-semibold text-gray-700">Basic</th>
-              <th className="text-center px-4 py-3 font-semibold text-indigo-700 bg-indigo-50">Complete</th>
-              <th className="text-center px-4 py-3 font-semibold text-purple-700">Premier</th>
+              <th className="text-center px-4 py-3 font-semibold text-[#1B3A6B] bg-[#E8F5F4]">Complete</th>
+              <th className="text-center px-4 py-3 font-semibold text-[#1B3A6B]">Premier</th>
             </tr>
           </thead>
           <tbody>
@@ -68,8 +68,8 @@ export default async function PlansPage() {
                   <tr key={i} className="border-b border-gray-100 hover:bg-gray-50 transition">
                     <td className="px-6 py-3 text-gray-700">{row.feature}</td>
                     <td className="px-4 py-3 text-center text-gray-600">{row.basic}</td>
-                    <td className="px-4 py-3 text-center text-indigo-700 bg-indigo-50/50 font-medium">{row.complete}</td>
-                    <td className="px-4 py-3 text-center text-purple-700">{row.premier}</td>
+                    <td className="px-4 py-3 text-center text-[#1B3A6B] bg-[#E8F5F4]/50 font-medium">{row.complete}</td>
+                    <td className="px-4 py-3 text-center text-[#1B3A6B]">{row.premier}</td>
                   </tr>
                 ))}
               </>

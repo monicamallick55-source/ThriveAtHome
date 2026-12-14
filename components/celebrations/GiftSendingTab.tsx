@@ -75,7 +75,7 @@ export default function GiftSendingTab({
         </p>
         <button
           onClick={() => { setStep('choose'); setSelected(null); setForm({ recipient_name: '', recipient_email: '', recipient_address: '', message: '', sign_as: memberName }) }}
-          className="px-4 py-2 text-sm bg-purple-600 text-white rounded-lg hover:bg-purple-700"
+          className="px-4 py-2 text-sm bg-[#1A7A6A] text-white rounded-lg hover:bg-[#1B3A6B]"
         >
           Send another gift
         </button>
@@ -99,12 +99,12 @@ export default function GiftSendingTab({
                 <button
                   key={item.id}
                   onClick={() => { setSelected(item); setStep('personalize') }}
-                  className="text-left p-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 hover:border-purple-300 dark:hover:border-purple-700 transition-colors"
+                  className="text-left p-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 hover:border-[#1A7A6A] dark:hover:border-[#1B3A6B] transition-colors"
                 >
                   <div className="text-2xl mb-2">{item.image_emoji}</div>
                   <div className="font-medium text-sm text-gray-900 dark:text-white">{item.title}</div>
                   <div className="text-xs text-gray-500 mt-0.5">{item.description}</div>
-                  <div className="text-sm font-semibold text-purple-600 mt-2">
+                  <div className="text-sm font-semibold text-[#1A7A6A] mt-2">
                     {item.price_cents === 0 ? 'Free' : `$${(item.price_cents / 100).toFixed(2)}`}
                     {item.platform_fee_pct > 0 && <span className="text-xs text-gray-400 font-normal"> + {item.platform_fee_pct}%</span>}
                   </div>
@@ -204,7 +204,7 @@ export default function GiftSendingTab({
           <button
             onClick={handleSubmit}
             disabled={submitting || !form.recipient_name || (selected.requires_email && !form.recipient_email) || (selected.requires_address && !form.recipient_address)}
-            className="w-full py-3 bg-purple-600 text-white rounded-xl font-medium hover:bg-purple-700 disabled:opacity-50 transition-colors"
+            className="w-full py-3 bg-[#1A7A6A] text-white rounded-xl font-medium hover:bg-[#1B3A6B] disabled:opacity-50 transition-colors"
           >
             {submitting ? 'Placing order…' : selected.price_cents === 0 ? 'Send now' : `Send for $${(selected.price_cents / 100).toFixed(2)}`}
           </button>

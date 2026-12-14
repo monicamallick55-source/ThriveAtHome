@@ -29,7 +29,7 @@ export default async function CircleMembersPage({ params }: Props) {
 
   return (
     <div className="max-w-2xl mx-auto py-8 px-4">
-      <Link href="/dashboard/cultural-circles" className="text-sm text-indigo-600 hover:underline mb-4 block">
+      <Link href="/dashboard/cultural-circles" className="text-sm text-[#1A7A6A] hover:underline mb-4 block">
         ← Back to circles
       </Link>
       <h1 className="text-2xl font-bold text-gray-900 mb-1">{circle.circle_name}</h1>
@@ -47,7 +47,7 @@ export default async function CircleMembersPage({ params }: Props) {
             <li key={m.id} className="flex items-center justify-between px-4 py-3">
               <span className="text-gray-800 font-medium">{name}</span>
               {m.is_ambassador && (
-                <span className="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">
+                <span className="text-xs bg-[#E8F5F4] text-[#1B3A6B] px-2 py-0.5 rounded-full">
                   Ambassador
                 </span>
               )}

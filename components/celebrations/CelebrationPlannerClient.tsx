@@ -106,7 +106,7 @@ export default function CelebrationPlannerClient({
         {requestId && (
           <a
             href={`/dashboard/celebrations/${requestId}`}
-            className="inline-block px-5 py-2.5 bg-purple-600 text-white rounded-xl font-medium hover:bg-purple-700 transition-colors"
+            className="inline-block px-5 py-2.5 bg-[#1A7A6A] text-white rounded-xl font-medium hover:bg-[#1B3A6B] transition-colors"
           >
             Open coordination room →
           </a>
@@ -122,8 +122,8 @@ export default function CelebrationPlannerClient({
         {(['details', 'tier', 'confirm'] as const).map((s, i) => (
           <div key={s} className="flex items-center gap-2">
             <div className={`w-6 h-6 rounded-full text-xs flex items-center justify-center font-medium ${
-              step === s ? 'bg-purple-600 text-white' :
-              ['details','tier','confirm'].indexOf(step) > i ? 'bg-purple-100 text-purple-600' :
+              step === s ? 'bg-[#1A7A6A] text-white' :
+              ['details','tier','confirm'].indexOf(step) > i ? 'bg-[#E8F5F4] text-[#1A7A6A]' :
               'bg-gray-100 text-gray-400'
             }`}>{i + 1}</div>
             <span className="text-xs text-gray-500 capitalize">{s}</span>
@@ -145,7 +145,7 @@ export default function CelebrationPlannerClient({
                   onClick={() => setOccasion(o.value)}
                   className={`text-left px-3 py-2.5 rounded-lg border text-sm transition-colors ${
                     occasion === o.value
-                      ? 'border-purple-500 bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300'
+                      ? 'border-[#1A7A6A] bg-[#E8F5F4] dark:bg-[#1B3A6B]/20 text-[#1B3A6B] dark:text-[#1A7A6A]'
                       : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
                   }`}
                 >
@@ -183,7 +183,7 @@ export default function CelebrationPlannerClient({
           <button
             disabled={!occasionDate}
             onClick={() => setStep('tier')}
-            className="w-full py-3 bg-purple-600 text-white rounded-xl font-medium hover:bg-purple-700 disabled:opacity-50 transition-colors"
+            className="w-full py-3 bg-[#1A7A6A] text-white rounded-xl font-medium hover:bg-[#1B3A6B] disabled:opacity-50 transition-colors"
           >
             Choose celebration tier →
           </button>
@@ -199,7 +199,7 @@ export default function CelebrationPlannerClient({
               onClick={() => setSelectedTier(tier.id)}
               className={`w-full text-left p-4 rounded-xl border-2 transition-colors ${
                 selectedTier === tier.id
-                  ? 'border-purple-500 bg-purple-50 dark:bg-purple-900/20'
+                  ? 'border-[#1A7A6A] bg-[#E8F5F4] dark:bg-[#1B3A6B]/20'
                   : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
               }`}
             >
@@ -208,7 +208,7 @@ export default function CelebrationPlannerClient({
                   <span className="text-xl">{tier.emoji}</span>
                   <span className="font-medium text-gray-900 dark:text-white">{tier.label}</span>
                 </div>
-                <span className="font-semibold text-purple-600">
+                <span className="font-semibold text-[#1A7A6A]">
                   {tier.price === 0 ? 'Free' : `$${(tier.price / 100).toFixed(2)}`}
                 </span>
               </div>
@@ -228,7 +228,7 @@ export default function CelebrationPlannerClient({
             </button>
             <button
               onClick={() => setStep('confirm')}
-              className="flex-1 py-3 bg-purple-600 text-white rounded-xl font-medium hover:bg-purple-700 transition-colors"
+              className="flex-1 py-3 bg-[#1A7A6A] text-white rounded-xl font-medium hover:bg-[#1B3A6B] transition-colors"
             >
               Review →
             </button>
@@ -259,7 +259,7 @@ export default function CelebrationPlannerClient({
             </div>
             <div className="border-t border-gray-200 dark:border-gray-700 pt-2 flex justify-between font-semibold">
               <span>Total</span>
-              <span className="text-purple-600">
+              <span className="text-[#1A7A6A]">
                 {TIERS.find(t => t.id === selectedTier)!.price === 0
                   ? 'Free'
                   : `$${(TIERS.find(t => t.id === selectedTier)!.price / 100).toFixed(2)}`}
@@ -280,7 +280,7 @@ export default function CelebrationPlannerClient({
             <button
               onClick={handleSubmit}
               disabled={submitting}
-              className="flex-1 py-3 bg-purple-600 text-white rounded-xl font-medium hover:bg-purple-700 disabled:opacity-50 transition-colors"
+              className="flex-1 py-3 bg-[#1A7A6A] text-white rounded-xl font-medium hover:bg-[#1B3A6B] disabled:opacity-50 transition-colors"
             >
               {submitting ? 'Planning…' : 'Confirm celebration'}
             </button>

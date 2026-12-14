@@ -49,7 +49,7 @@ const BRAIN_ACTIVITIES = [
 ]
 
 const CATEGORY_COLORS: Record<string, string> = {
-  memory: 'bg-purple-50 text-purple-700 border-purple-200',
+  memory: 'bg-[#E8F5F4] text-[#1B3A6B] border-[#E8F5F4]',
   attention: 'bg-blue-50 text-blue-700 border-blue-200',
   reasoning: 'bg-orange-50 text-orange-700 border-orange-200',
   language: 'bg-green-50 text-green-700 border-green-200',
@@ -116,15 +116,15 @@ export default function CognitivePage() {
       </section>
 
       {/* Navigator CTA */}
-      <section className="bg-purple-50 border border-purple-200 rounded-xl p-6 flex items-start gap-4">
+      <section className="bg-[#E8F5F4] border border-[#E8F5F4] rounded-xl p-6 flex items-start gap-4">
         <span className="text-2xl">🧠</span>
         <div className="flex-1">
-          <h2 className="font-semibold text-purple-900 mb-1">Have memory concerns?</h2>
-          <p className="text-sm text-purple-800">Our Care Navigators can connect you with memory care specialists and local support groups.</p>
+          <h2 className="font-semibold text-[#1B3A6B] mb-1">Have memory concerns?</h2>
+          <p className="text-sm text-[#1B3A6B]">Our Care Navigators can connect you with memory care specialists and local support groups.</p>
         </div>
         <Link
           href="/dashboard"
-          className="shrink-0 bg-purple-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors"
+          className="shrink-0 bg-[#1A7A6A] text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-[#1B3A6B] transition-colors"
         >
           Talk to a Navigator
         </Link>

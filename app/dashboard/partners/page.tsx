@@ -28,7 +28,7 @@ export default async function PartnersPage() {
       <p className="text-gray-500 mb-6">Trusted services and discounts for Thrive members.</p>
       {categories.map(cat => (
         <div key={cat} className="mb-8">
-          <h2 className="text-lg font-semibold text-indigo-700 capitalize mb-3">{cat.replace(/_/g, " ")}</h2>
+          <h2 className="text-lg font-semibold text-[#1B3A6B] capitalize mb-3">{cat.replace(/_/g, " ")}</h2>
           <ul className="space-y-3">
             {partners.filter((p: any) => p.category === cat).map((p: any) => (
               <li key={p.id} className="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
@@ -42,8 +42,8 @@ export default async function PartnersPage() {
                     <p className="text-xs text-gray-400 mt-1">{[p.city, p.state].filter(Boolean).join(", ")}</p>
                   </div>
                   <div className="flex flex-col gap-1 shrink-0">
-                    {p.phone && <a href={"tel:" + p.phone} className="text-xs text-indigo-600 hover:underline">{p.phone}</a>}
-                    {p.website && <a href={p.website} target="_blank" rel="noopener noreferrer" className="text-xs text-indigo-600 hover:underline">Website</a>}
+                    {p.phone && <a href={"tel:" + p.phone} className="text-xs text-[#1A7A6A] hover:underline">{p.phone}</a>}
+                    {p.website && <a href={p.website} target="_blank" rel="noopener noreferrer" className="text-xs text-[#1A7A6A] hover:underline">Website</a>}
                   </div>
                 </div>
               </li>

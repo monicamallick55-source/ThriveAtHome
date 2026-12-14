@@ -15,7 +15,7 @@ const WORK_TYPE_LABELS: Record<WorkType, string> = {
 const WORK_TYPE_COLORS: Record<WorkType, string> = {
   full_time: 'bg-blue-100 text-blue-700',
   part_time: 'bg-teal-100 text-teal-700',
-  contract: 'bg-purple-100 text-purple-700',
+  contract: 'bg-[#E8F5F4] text-[#1B3A6B]',
   volunteer: 'bg-green-100 text-green-700',
   consulting: 'bg-orange-100 text-orange-700',
   flexible: 'bg-gray-100 text-gray-600',

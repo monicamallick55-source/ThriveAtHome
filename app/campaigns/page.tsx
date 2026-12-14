@@ -17,7 +17,7 @@ function ProgressBar({ raised, goal }: { raised: number; goal: number }) {
   const pct = Math.min(100, Math.round((raised / goal) * 100))
   return (
     <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 mt-2">
-      <div className="bg-indigo-600 h-2 rounded-full transition-all" style={{ width: `${pct}%` }} />
+      <div className="bg-[#1A7A6A] h-2 rounded-full transition-all" style={{ width: `${pct}%` }} />
     </div>
   )
 }
@@ -39,12 +39,12 @@ export default function CampaignsPage() {
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Member Campaigns</h1>
           <p className="text-gray-500 dark:text-gray-400 mt-1">Fundraising causes started by our community</p>
         </div>
-        <Link href="/campaigns/new" className="inline-block bg-indigo-600 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-indigo-700 text-sm">+ Start a Campaign</Link>
+        <Link href="/campaigns/new" className="inline-block bg-[#1A7A6A] text-white px-5 py-2.5 rounded-lg font-medium hover:bg-[#1B3A6B] text-sm">+ Start a Campaign</Link>
       </div>
       <div className="flex flex-wrap gap-2 mb-8">
         {CATEGORIES.map(cat => (
           <button key={cat} onClick={() => setCategory(cat)}
-            className={`px-4 py-1.5 rounded-full text-sm font-medium capitalize transition-colors ${category === cat ? 'bg-indigo-600 text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'}`}>
+            className={`px-4 py-1.5 rounded-full text-sm font-medium capitalize transition-colors ${category === cat ? 'bg-[#1A7A6A] text-white' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'}`}>
             {cat}
           </button>
         ))}
@@ -58,10 +58,10 @@ export default function CampaignsPage() {
               <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
                 {c.cover_image_url
                   ? <img src={c.cover_image_url} alt={c.title} className="w-full h-40 object-cover" />
-                  : <div className="w-full h-40 bg-gradient-to-br from-indigo-100 to-purple-100 dark:from-indigo-900/30 dark:to-purple-900/30 flex items-center justify-center"><span className="text-4xl">🎗️</span></div>}
+                  : <div className="w-full h-40 bg-gradient-to-br from-[#E8F5F4] to-[#E8F5F4] dark:from-[#1B3A6B]/30 dark:to-[#1B3A6B]/30 flex items-center justify-center"><span className="text-4xl">🎗️</span></div>}
                 <div className="p-4">
-                  <span className="text-xs font-medium uppercase tracking-wide text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/20 px-2 py-0.5 rounded-full">{c.cause_category}</span>
-                  <h2 className="mt-2 font-semibold text-gray-900 dark:text-white line-clamp-2 group-hover:text-indigo-600 transition-colors">{c.title}</h2>
+                  <span className="text-xs font-medium uppercase tracking-wide text-[#1A7A6A] dark:text-[#1A7A6A] bg-[#E8F5F4] dark:bg-[#1B3A6B]/20 px-2 py-0.5 rounded-full">{c.cause_category}</span>
+                  <h2 className="mt-2 font-semibold text-gray-900 dark:text-white line-clamp-2 group-hover:text-[#1A7A6A] transition-colors">{c.title}</h2>
                   <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">by {c.members.first_name} {c.members.last_name}</p>
                   <ProgressBar raised={c.raised_amount} goal={c.goal_amount} />
                   <div className="flex justify-between items-center mt-2 text-sm">

@@ -25,7 +25,7 @@ export default async function ConciergeRequestsPage() {
     <div className="max-w-2xl mx-auto py-8 px-4">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Concierge Requests</h1>
-        <a href="/dashboard/concierge/new" className="bg-indigo-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-indigo-700">
+        <a href="/dashboard/concierge/new" className="bg-[#1A7A6A] text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-[#1B3A6B]">
           New Request
         </a>
       </div>

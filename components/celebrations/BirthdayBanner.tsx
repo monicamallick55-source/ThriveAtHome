@@ -28,7 +28,7 @@ export function BirthdayBanner({ memberName, dateOfBirth, memberId }: Props) {
   return (
     <div className={`rounded-xl p-5 mb-6 flex items-center gap-4 ${
       isBirthday
-        ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white'
+        ? 'bg-gradient-to-r from-[#1A7A6A] to-pink-500 text-white'
         : 'bg-amber-50 border border-amber-200 text-amber-900'
     }`}>
       <span className="text-4xl">{isBirthday ? '🎂' : '🎉'}</span>

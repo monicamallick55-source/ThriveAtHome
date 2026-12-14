@@ -124,7 +124,7 @@ export default function RideBookingWidget({
       {/* Active rides */}
       {loading ? (
         <div className="py-4 text-center">
-          <div className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
+          <div className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-[#1A7A6A] border-t-transparent" />
         </div>
       ) : activeBookings.length > 0 ? (
         <div className="space-y-3">
@@ -138,7 +138,7 @@ export default function RideBookingWidget({
           <p className="text-sm text-gray-500 mb-3">No rides scheduled.</p>
           <button
             onClick={() => setShowForm(true)}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+            className="rounded-lg bg-[#1A7A6A] px-4 py-2 text-sm font-medium text-white hover:bg-[#1B3A6B]"
           >
             Request a ride
           </button>
@@ -149,7 +149,7 @@ export default function RideBookingWidget({
       {activeBookings.length > 0 && !showForm && (
         <button
           onClick={() => setShowForm(true)}
-          className="w-full rounded-lg border border-indigo-200 py-2 text-sm font-medium text-indigo-600 hover:bg-indigo-50"
+          className="w-full rounded-lg border border-[#E8F5F4] py-2 text-sm font-medium text-[#1A7A6A] hover:bg-[#E8F5F4]"
         >
           + Request another ride
         </button>
@@ -160,7 +160,7 @@ export default function RideBookingWidget({
         <form onSubmit={handleSubmit} className="rounded-xl border border-gray-200 bg-white p-5 space-y-4">
           <h3 className="font-semibold text-gray-900">Request a Ride</h3>
           {eventTitle && (
-            <div className="rounded-lg bg-indigo-50 px-3 py-2 text-sm text-indigo-800">
+            <div className="rounded-lg bg-[#E8F5F4] px-3 py-2 text-sm text-[#1B3A6B]">
               🗓 For: <strong>{eventTitle}</strong>
               {eventTime && ` at ${new Date(eventTime).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`}
             </div>
@@ -178,7 +178,7 @@ export default function RideBookingWidget({
                 value={form.pickup_address}
                 onChange={e => setForm(f => ({ ...f, pickup_address: e.target.value }))}
                 placeholder="Leave blank to use home address on file"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               />
             </div>
             <div>
@@ -188,7 +188,7 @@ export default function RideBookingWidget({
                 value={form.dropoff_address}
                 onChange={e => setForm(f => ({ ...f, dropoff_address: e.target.value }))}
                 placeholder="Destination"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               />
             </div>
             <div>
@@ -198,7 +198,7 @@ export default function RideBookingWidget({
                 value={form.pickup_time}
                 onChange={e => setForm(f => ({ ...f, pickup_time: e.target.value }))}
                 required
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A]"
               />
             </div>
             <div>
@@ -208,7 +208,7 @@ export default function RideBookingWidget({
                 onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
                 rows={2}
                 placeholder="Wheelchair accessible vehicle needed, etc."
-                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1A7A6A] resize-none"
               />
             </div>
           </div>
@@ -217,7 +217,7 @@ export default function RideBookingWidget({
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+              className="rounded-lg bg-[#1A7A6A] px-4 py-2 text-sm font-medium text-white hover:bg-[#1B3A6B] disabled:opacity-50"
             >
               {submitting ? 'Requesting…' : 'Request ride'}
             </button>
@@ -267,7 +267,7 @@ function RideCard({ booking, onCancel }: { booking: RideBooking; onCancel?: () =
       </div>
 
       {booking.events && (
-        <p className="text-xs text-indigo-700 font-medium">📅 {booking.events.title}</p>
+        <p className="text-xs text-[#1B3A6B] font-medium">📅 {booking.events.title}</p>
       )}
 
       <div className="text-sm text-gray-600 space-y-0.5">

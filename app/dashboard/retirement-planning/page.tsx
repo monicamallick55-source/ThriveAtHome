@@ -104,10 +104,10 @@ export default function RetirementPlanningPage() {
             <div className="text-xl font-bold text-blue-900">${MEDICARE_2026.partB.standardPremium}/mo</div>
             <div className="text-xs text-blue-600 mt-1">Deductible: ${MEDICARE_2026.partB.deductible}</div>
           </div>
-          <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
-            <div className="text-xs font-medium text-purple-700 mb-1">Part A Deductible</div>
-            <div className="text-xl font-bold text-purple-900">${MEDICARE_2026.partA.deductible.toLocaleString()}</div>
-            <div className="text-xs text-purple-600 mt-1">Per benefit period</div>
+          <div className="bg-[#E8F5F4] border border-[#E8F5F4] rounded-lg p-4">
+            <div className="text-xs font-medium text-[#1B3A6B] mb-1">Part A Deductible</div>
+            <div className="text-xl font-bold text-[#1B3A6B]">${MEDICARE_2026.partA.deductible.toLocaleString()}</div>
+            <div className="text-xs text-[#1A7A6A] mt-1">Per benefit period</div>
           </div>
           <div className="bg-green-50 border border-green-200 rounded-lg p-4">
             <div className="text-xs font-medium text-green-700 mb-1">Open Enrollment</div>

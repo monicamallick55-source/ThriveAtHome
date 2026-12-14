@@ -39,7 +39,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 const PLAN_BADGE: Record<string, { label: string; color: string }> = {
   basics:   { label: 'Basics+', color: '#2563eb' },
-  complete: { label: 'Complete+', color: '#7c3aed' },
+  complete: { label: 'Complete+', color: '#1A7A6A' },
   premier:  { label: 'Premier', color: '#d97706' },
   any:      { label: 'All Plans', color: '#059669' },
 }

@@ -60,7 +60,7 @@ export default function MemberPlanCard() {
 
   if (loading) return (
     <div className="py-12 text-center">
-      <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
+      <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-[#1A7A6A] border-t-transparent" />
     </div>
   )
 
@@ -74,17 +74,17 @@ export default function MemberPlanCard() {
       <section>
         <h2 className="text-lg font-semibold text-gray-900 mb-4">Your Plan</h2>
         {memberPlan ? (
-          <div className="rounded-2xl border-2 border-indigo-200 bg-indigo-50 p-5">
+          <div className="rounded-2xl border-2 border-[#E8F5F4] bg-[#E8F5F4] p-5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-xl font-bold text-indigo-900">{memberPlan.plans.name}</p>
+                <p className="text-xl font-bold text-[#1B3A6B]">{memberPlan.plans.name}</p>
                 {memberPlan.status === 'trial' && memberPlan.trial_ends_at && (
                   <p className="text-sm text-amber-700 mt-0.5">
                     Trial ends {new Date(memberPlan.trial_ends_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}
                   </p>
                 )}
               </div>
-              <span className="rounded-full bg-indigo-600 px-3 py-1 text-xs font-medium text-white capitalize">
+              <span className="rounded-full bg-[#1A7A6A] px-3 py-1 text-xs font-medium text-white capitalize">
                 {memberPlan.status}
               </span>
             </div>
@@ -94,7 +94,7 @@ export default function MemberPlanCard() {
                 if (!label) return null
                 const isOn = val === true || (typeof val === 'number' && val !== 0)
                 return (
-                  <div key={key} className={`flex items-center gap-2 text-sm ${isOn ? 'text-indigo-800' : 'text-gray-400 line-through'}`}>
+                  <div key={key} className={`flex items-center gap-2 text-sm ${isOn ? 'text-[#1B3A6B]' : 'text-gray-400 line-through'}`}>
                     <span>{isOn ? '✓' : '✗'}</span>
                     <span>{label}
                       {typeof val === 'number' && val > 0 && ` (${val}/mo)`}
@@ -122,14 +122,14 @@ export default function MemberPlanCard() {
               <div
                 key={plan.id}
                 className={`rounded-xl border-2 p-4 ${
-                  isCurrent ? 'border-indigo-400 bg-indigo-50' : 'border-gray-200 bg-white'
+                  isCurrent ? 'border-[#1A7A6A] bg-[#E8F5F4]' : 'border-gray-200 bg-white'
                 }`}
               >
                 {isCurrent && (
-                  <p className="text-xs font-semibold text-indigo-600 mb-2">✓ Current plan</p>
+                  <p className="text-xs font-semibold text-[#1A7A6A] mb-2">✓ Current plan</p>
                 )}
                 <p className="font-bold text-gray-900">{plan.name}</p>
-                <p className="text-lg font-semibold text-indigo-700 mt-1">
+                <p className="text-lg font-semibold text-[#1B3A6B] mt-1">
                   {formatPrice(plan.price_cents, plan.billing_interval)}
                 </p>
                 <p className="text-xs text-gray-500 mt-1 leading-snug">{plan.description}</p>
@@ -177,7 +177,7 @@ export default function MemberPlanCard() {
                   </div>
                   <p className="text-xs text-gray-500 mt-0.5">{addon.description}</p>
                 </div>
-                <p className="text-sm font-semibold text-indigo-700 flex-shrink-0">
+                <p className="text-sm font-semibold text-[#1B3A6B] flex-shrink-0">
                   {formatPrice(addon.price_cents, addon.billing_interval)}
                 </p>
               </div>

@@ -23,7 +23,7 @@ interface TierData {
 const TIER_COLORS: Record<string, { bg: string; bar: string; badge: string; label: string }> = {
   partner:  { bg: 'bg-blue-50',   bar: 'bg-blue-500',   badge: 'bg-blue-100 text-blue-800',   label: 'Partner'  },
   champion: { bg: 'bg-amber-50',  bar: 'bg-amber-500',  badge: 'bg-amber-100 text-amber-800',  label: 'Champion' },
-  leader:   { bg: 'bg-purple-50', bar: 'bg-purple-500', badge: 'bg-purple-100 text-purple-800', label: 'Leader'  },
+  leader:   { bg: 'bg-[#E8F5F4]', bar: 'bg-[#1A7A6A]', badge: 'bg-[#E8F5F4] text-[#1B3A6B]', label: 'Leader'  },
 }
 
 export default function VolunteerTierCard({ programId }: { programId: string }) {

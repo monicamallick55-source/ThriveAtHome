@@ -38,17 +38,17 @@ type Application = {
 
 const TYPE_LABELS: Record<string, { label: string; color: string; bg: string }> = {
   part_time:    { label: 'Part-Time', color: '#1d4ed8', bg: '#dbeafe' },
-  consulting:   { label: 'Consulting', color: '#7c3aed', bg: '#ede9fe' },
+  consulting:   { label: 'Consulting', color: '#1A7A6A', bg: '#E8F5F4' },
   board:        { label: 'Board Role', color: '#065f46', bg: '#d1fae5' },
   volunteer_pro:{ label: 'Pro Bono', color: '#92400e', bg: '#fef3c7' },
-  flex:         { label: 'Flexible', color: '#1e40af', bg: '#e0e7ff' },
+  flex:         { label: 'Flexible', color: '#1e40af', bg: '#E8F5F4' },
   full_time:    { label: 'Full-Time', color: '#be185d', bg: '#fce7f3' },
 }
 
 const APP_STATUS: Record<string, { label: string; color: string }> = {
   submitted:  { label: 'Submitted', color: '#6b7280' },
   reviewed:   { label: 'Under Review', color: '#d97706' },
-  interview:  { label: 'Interview', color: '#7c3aed' },
+  interview:  { label: 'Interview', color: '#1A7A6A' },
   offered:    { label: 'Offered', color: '#059669' },
   declined:   { label: 'Not Selected', color: '#dc2626' },
   withdrawn:  { label: 'Withdrawn', color: '#9ca3af' },

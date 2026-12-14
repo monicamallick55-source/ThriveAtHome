@@ -26,7 +26,7 @@ interface Props {
 
 const TYPE_META: Record<string, { label: string; icon: string; bg: string; text: string }> = {
   article:      { label: 'Article',      icon: '📰', bg: 'bg-blue-100',   text: 'text-blue-700' },
-  video:        { label: 'Video',        icon: '🎬', bg: 'bg-purple-100', text: 'text-purple-700' },
+  video:        { label: 'Video',        icon: '🎬', bg: 'bg-[#E8F5F4]', text: 'text-[#1B3A6B]' },
   recipe:       { label: 'Recipe',       icon: '🍽️', bg: 'bg-amber-100',  text: 'text-amber-700' },
   spotlight:    { label: 'Spotlight',    icon: '✨', bg: 'bg-yellow-100', text: 'text-yellow-700' },
   announcement: { label: 'Announcement', icon: '📢', bg: 'bg-green-100',  text: 'text-green-700' },
@@ -72,7 +72,7 @@ export default function CircleContentFeed({ circleId, circleName }: Props) {
   if (loading) {
     return (
       <div className="py-12 text-center">
-        <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
+        <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-[#1A7A6A] border-t-transparent" />
         <p className="mt-2 text-sm text-gray-500">Loading content…</p>
       </div>
     )
@@ -103,7 +103,7 @@ export default function CircleContentFeed({ circleId, circleName }: Props) {
                 onClick={() => setFilter(t)}
                 className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                   filter === t
-                    ? 'bg-indigo-600 text-white'
+                    ? 'bg-[#1A7A6A] text-white'
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
               >
@@ -236,7 +236,7 @@ function ContentCard({
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-800"
+            className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-[#1A7A6A] hover:text-[#1B3A6B]"
           >
             Read more
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

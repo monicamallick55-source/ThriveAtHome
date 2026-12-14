@@ -33,7 +33,7 @@ export default function MemberAchievements() {
   if (loading) {
     return (
       <div className="py-12 text-center">
-        <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
+        <div className="inline-block h-6 w-6 animate-spin rounded-full border-2 border-[#1A7A6A] border-t-transparent" />
       </div>
     )
   }
@@ -41,11 +41,11 @@ export default function MemberAchievements() {
   return (
     <div className="space-y-6">
       {/* Summary */}
-      <div className="rounded-xl bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-100 p-5 flex items-center gap-5">
+      <div className="rounded-xl bg-gradient-to-r from-[#E8F5F4] to-[#E8F5F4] border border-[#E8F5F4] p-5 flex items-center gap-5">
         <div className="text-4xl">🏆</div>
         <div>
-          <p className="text-2xl font-bold text-indigo-900">{earned.length}</p>
-          <p className="text-sm text-indigo-700">
+          <p className="text-2xl font-bold text-[#1B3A6B]">{earned.length}</p>
+          <p className="text-sm text-[#1B3A6B]">
             achievement{earned.length !== 1 ? 's' : ''} earned out of {catalog.length}
           </p>
         </div>
@@ -55,7 +55,7 @@ export default function MemberAchievements() {
               <span key={a.key} className="text-2xl" title={a.title}>{a.icon}</span>
             ))}
             {earned.length > 6 && (
-              <span className="text-sm text-indigo-500 self-center">+{earned.length - 6}</span>
+              <span className="text-sm text-[#1A7A6A] self-center">+{earned.length - 6}</span>
             )}
           </div>
         )}
@@ -68,7 +68,7 @@ export default function MemberAchievements() {
             key={f}
             onClick={() => setFilter(f)}
             className={`rounded-full px-3 py-1 text-xs font-medium capitalize transition-colors ${
-              filter === f ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              filter === f ? 'bg-[#1A7A6A] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
             }`}
           >
             {f === 'all' ? `All (${catalog.length})` : f === 'earned' ? `Earned (${earned.length})` : `Locked (${catalog.length - earned.length})`}
@@ -83,7 +83,7 @@ export default function MemberAchievements() {
             key={a.key}
             className={`rounded-xl border p-4 text-center transition-all ${
               a.earned
-                ? 'border-indigo-200 bg-white shadow-sm'
+                ? 'border-[#E8F5F4] bg-white shadow-sm'
                 : 'border-gray-100 bg-gray-50 opacity-50'
             }`}
           >
@@ -93,7 +93,7 @@ export default function MemberAchievements() {
             </p>
             <p className="text-xs text-gray-500 mt-1 leading-snug">{a.description}</p>
             {a.earned && a.awarded_at && (
-              <p className="text-xs text-indigo-500 mt-2">
+              <p className="text-xs text-[#1A7A6A] mt-2">
                 {new Date(a.awarded_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
               </p>
             )}

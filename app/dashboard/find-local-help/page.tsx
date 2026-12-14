@@ -41,7 +41,7 @@ export default async function FindLocalHelpPage() {
       desc: 'Volunteer leadership, part-time paid work, SCSEP paid training, or start something new.',
       href: '/dashboard/encore-careers',
       cta: 'Find opportunities',
-      color: 'border-purple-300 bg-purple-50',
+      color: 'border-[#1A7A6A] bg-[#E8F5F4]',
     },
     {
       label: 'Community Campaigns',

@@ -77,7 +77,7 @@ const AI_ROLES = [
     ]
   },
   {
-    role: 'Buddy & Volunteer', color: '#7c3aed', bg: 'rgba(124,58,237,0.06)', flows: [
+    role: 'Buddy & Volunteer', color: '#1A7A6A', bg: 'rgba(124,58,237,0.06)', flows: [
       'Buddy matching algorithm (interests, language, background)', 'Buddy call scheduling & reminders',
       'Buddy check-in logging', 'Volunteer hour tracking & recognition',
       'Corporate CSR CSV export (Benevity/YourCause)', 'Student service hour verification',

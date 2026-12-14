@@ -94,7 +94,7 @@ export default function FamilyCalendarTab({
         </p>
         <button
           onClick={() => setShowForm(v => !v)}
-          className="px-3 py-1.5 text-sm bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+          className="px-3 py-1.5 text-sm bg-[#1A7A6A] text-white rounded-lg hover:bg-[#1B3A6B] transition-colors"
         >
           + Add a family date
         </button>
@@ -203,7 +203,7 @@ export default function FamilyCalendarTab({
             <button
               type="submit"
               disabled={submitting}
-              className="px-4 py-2 text-sm bg-purple-600 text-white rounded-lg hover:bg-purple-700 disabled:opacity-50"
+              className="px-4 py-2 text-sm bg-[#1A7A6A] text-white rounded-lg hover:bg-[#1B3A6B] disabled:opacity-50"
             >
               {submitting ? 'Saving…' : 'Save date'}
             </button>
@@ -218,7 +218,7 @@ export default function FamilyCalendarTab({
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
                 <span className="font-medium text-gray-900 dark:text-white text-sm">{event.title}</span>
-                {event.recurs_yearly && <span className="text-xs text-purple-600 bg-purple-50 dark:bg-purple-900/20 px-1.5 py-0.5 rounded">yearly</span>}
+                {event.recurs_yearly && <span className="text-xs text-[#1A7A6A] bg-[#E8F5F4] dark:bg-[#1B3A6B]/20 px-1.5 py-0.5 rounded">yearly</span>}
                 {!event.aria_can_mention && <span className="text-xs text-gray-400">private</span>}
               </div>
               <div className="text-xs text-gray-500 mt-0.5">
