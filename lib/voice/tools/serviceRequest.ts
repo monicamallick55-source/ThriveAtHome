@@ -35,11 +35,27 @@ export async function run(args: ToolArgs, ctx: ToolContext): Promise<ToolOutcome
   const admin = toolAdmin()
   const { data: member, error: memberErr } = await admin
     .from('members')
-    .select('id, full_name, preferred_name, plan_tier')
+    .select('id, full_name, preferred_name, plan_tier, supabase_auth_id')
     .eq('id', memberId)
     .maybeSingle()
 
   if (memberErr || !member) return { status: 404, body: { error: 'Member not found' } }
+
+  // Requesting services is a Complete-plan feature.
+  const authId = (member as any).supabase_auth_id
+  const { data: subRow } = authId
+    ? await (admin as any).from('member_subscriptions').select('plan_tier').eq('auth_user_id', authId).maybeSingle()
+    : { data: null }
+  const plan = String((subRow as any)?.plan_tier ?? (member as any).plan_tier ?? 'basics').toLowerCase()
+  if (plan !== 'complete' && plan !== 'premier') {
+    return {
+      status: 200,
+      body: {
+        success: false,
+        result: "Requesting services is part of the Complete plan. I can tell you how to upgrade, or point you to local resources on your dashboard. Is there anything else I can help with?",
+      },
+    }
+  }
 
   // Check if this is the member's first booking of this type
   const { count: existingCount } = await admin
@@ -71,7 +87,7 @@ export async function run(args: ToolArgs, ctx: ToolContext): Promise<ToolOutcome
       service_type: serviceType,
       booking_details: { description, urgency, subtype: subtype ?? null, preferred_date: preferredDate ?? null, source: 'voice_call' },
       requested_for: requestedFor,
-      status: decision.route === 'auto' ? 'confirmed' : 'requested',
+      status: 'requested',
       notes: `Requested during a call. Urgency: ${urgency}. ${description}. Auto-route: ${decision.route} — ${decision.reason}`,
     })
     .select('id')
@@ -83,7 +99,7 @@ export async function run(args: ToolArgs, ctx: ToolContext): Promise<ToolOutcome
   }
 
   // ── If review needed, create navigator task ───────────────────────────────
-  if (decision.route === 'review') {
+  { // a person always follows up; nothing is confirmed automatically
     await createToolTask(caller, {
       taskType: 'service_request',
       heading: buildTaskDescription(
@@ -99,16 +115,14 @@ export async function run(args: ToolArgs, ctx: ToolContext): Promise<ToolOutcome
   }
 
   // ── Response to Retell ────────────────────────────────────────────────────
-  const memberResponse = decision.route === 'auto'
-    ? `Great — your ${serviceType.replace(/_/g, ' ')} is confirmed. You'll receive a confirmation shortly. Is there anything else I can help you with?`
-    : `I've submitted your ${serviceType.replace(/_/g, ' ')} request and your care team will follow up with you soon. Is there anything else I can help you with today?`
+  const memberResponse = `I've sent your ${serviceType.replace(/_/g, ' ')} request to your care team. Someone will confirm the details with you. Is there anything else I can help you with today?`
 
   return {
     status: 200,
     body: {
       success: true,
       booking_id: booking.id,
-      auto_confirmed: decision.route === 'auto',
+      auto_confirmed: false,
       result: memberResponse,
     },
   }
