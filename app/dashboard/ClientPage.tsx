@@ -39,12 +39,12 @@ export default async function DashboardPage() {
   const ariaOn = !!member?.aria_call_opted_in
 
   const tiles = [
-    { href: '/dashboard/explore', emoji: '🧭', label: 'Explore', ok: true },
-    { href: '/dashboard/messages', emoji: '✉️', label: 'Messages', ok: true },
-    { href: '/dashboard/communities', emoji: '🌍', label: 'Community', ok: true },
+    { href: '/dashboard/services', emoji: '🛎️', label: 'Request Services', ok: isComplete },
+    { href: '/dashboard/buddy', emoji: '🤝', label: 'My Buddy', ok: isComplete },
+    { href: '/dashboard/family', emoji: '👨‍👩‍👧', label: 'Family', ok: true },
     { href: '/dashboard/home-safety', emoji: '🏠', label: 'Home Safety', ok: true },
-    { href: '/dashboard/profile', emoji: '👤', label: 'My Profile', ok: true },
-    { href: '/member-portal#services', emoji: '🛎️', label: 'Request Services', ok: isComplete },
+    { href: '/dashboard/calls', emoji: '📋', label: 'Call History', ok: true },
+    { href: '/dashboard/documents', emoji: '📄', label: 'Documents', ok: true },
   ]
 
   const card: React.CSSProperties = { background: '#fff', border: '1.5px solid var(--color-warm-grey)', borderRadius: 16, padding: 20, marginBottom: 16 }
@@ -81,6 +81,12 @@ export default async function DashboardPage() {
         ))}
       </div>
 
+      {memberId && isComplete && (
+        <div style={{ marginBottom: 16 }}>
+          <BuddySection memberId={memberId} memberName={name} planTier={planTier} hasActiveBuddy={member?.has_active_buddy ?? false} />
+        </div>
+      )}
+
       <div style={card}>
         <h2 style={h2}>📞 Aria check-in calls</h2>
         {ariaOn ? (
@@ -94,12 +100,6 @@ export default async function DashboardPage() {
         <Link href="/dashboard/profile" style={link}>{ariaOn ? 'Change call settings →' : 'Turn on Aria calls →'}</Link>
       </div>
 
-      {memberId && isComplete && (
-        <div style={{ marginBottom: 16 }}>
-          <BuddySection memberId={memberId} memberName={name} planTier={planTier} hasActiveBuddy={member?.has_active_buddy ?? false} />
-        </div>
-      )}
-
       <div style={card}>
         <h2 style={h2}>👨‍👩‍👧 Family portal</h2>
         <p style={p}>
@@ -112,7 +112,7 @@ export default async function DashboardPage() {
 
       <div style={{ ...card, background: 'var(--color-teal-muted)', borderColor: 'var(--color-teal-light)' }}>
         <h2 style={h2}>Need help?</h2>
-        <p style={p}>Call us any time, or use the Quinn button in the corner to talk with our assistant.</p>
+        <p style={p}>Call us any time, or use the Help button in the corner to chat with Quinn.</p>
         <a href="tel:+16507609680" style={{ ...link, fontSize: 22 }}>(650) 760-9680</a>
       </div>
     </div>
