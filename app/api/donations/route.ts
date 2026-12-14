@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { createClient } from '@/lib/supabase/server'
 
 // Impact statements shown on the donation receipt + past-donation history.
 // Keyed by the minimum dollar amount the tier applies to.
@@ -22,7 +23,15 @@ const DOLLARS_PER_SENIOR_MONTH = 25
 /** GET /api/donations?email=foo@bar.com — a donor's own giving history with impact statements.
  *  Always includes this month's aggregate impact statement, regardless of email. */
 export async function GET(req: NextRequest) {
-  const email = req.nextUrl.searchParams.get('email')?.trim().toLowerCase()
+  // Gift history is private: only the signed-in donor's own email is ever used.
+  const requested = req.nextUrl.searchParams.get('email')?.trim().toLowerCase()
+  let email: string | undefined
+  try {
+    const sb = await createClient()
+    const { data: { user } } = await sb.auth.getUser()
+    const own = user?.email?.toLowerCase()
+    if (own && (!requested || requested === own)) email = own
+  } catch { /* not signed in: aggregate only */ }
   const admin = createAdminClient()
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const db = admin as any
