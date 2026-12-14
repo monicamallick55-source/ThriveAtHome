@@ -10,8 +10,6 @@ export default function BuddySection({ memberId, memberName, planTier, hasActive
   const [loading, setLoading] = useState(true)
   const [showAllCalls, setShowAllCalls] = useState(false)
 
-  if (!['connect','complete','premier'].includes(planTier)) return null
-
   useEffect(() => {
     const load = async () => {
       try {
@@ -29,15 +27,17 @@ export default function BuddySection({ memberId, memberName, planTier, hasActive
     load()
   }, [memberId])
 
+  if (!['complete','premier'].includes(planTier)) return null
+
   if (loading) return <div className="bg-white rounded-2xl border border-gray-200 p-5 animate-pulse"><div className="h-4 bg-gray-200 rounded w-1/3 mb-3" /><div className="h-3 bg-gray-100 rounded w-2/3" /></div>
 
   if (!assignment || !hasActiveBuddy) return (
     <div className="bg-white rounded-2xl border border-gray-200 p-5">
       <div className="flex items-center gap-3 mb-3">
         <div className="w-10 h-10 bg-[#E8F5F4] rounded-full flex items-center justify-center text-xl">🤝</div>
-        <div><div className="font-semibold text-gray-900">{memberName}'s buddy</div><div className="text-sm text-[#1A7A6A]">Coming soon</div></div>
+        <div><div className="font-semibold text-gray-900">{memberName}'s buddy</div><div className="text-sm text-[#1A7A6A]">Match in progress</div></div>
       </div>
-      <p className="text-sm text-gray-600">We're matching {memberName} with a buddy now — typically takes 5–7 days. You'll get an email as soon as they're introduced.</p>
+      <p className="text-sm text-gray-600">{memberName}'s buddy match is in progress. Questions? Call us at (650) 760-9680.</p>
       <div className="mt-3 h-1.5 bg-gray-100 rounded-full overflow-hidden"><div className="h-full bg-[#2A9D8F] rounded-full w-1/3 animate-pulse" /></div>
       <p className="text-xs text-gray-400 mt-1.5">Matching in progress…</p>
     </div>
