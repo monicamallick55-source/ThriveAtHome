@@ -65,6 +65,22 @@ export default function MessagesClient({ initialConversations, currentMemberId }
   const [showNew, setShowNew] = useState(false)
   const [sendError, setSendError] = useState<string | null>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
+  const [contacts, setContacts] = useState<{ id: string; name: string; bio: string | null }[]>([])
+  const [search, setSearch] = useState('')
+  const [contactsLoaded, setContactsLoaded] = useState(false)
+
+  // Load people who can be messaged when the "new message" panel is open
+  useEffect(() => {
+    if (!showNew) return
+    const t = setTimeout(() => {
+      fetch(`/api/messages/contacts?q=${encodeURIComponent(search)}`, { credentials: 'include' })
+        .then(r => r.json())
+        .then((j: { contacts?: { id: string; name: string; bio: string | null }[] }) => setContacts(j.contacts ?? []))
+        .catch(() => {})
+        .finally(() => setContactsLoaded(true))
+    }, 250)
+    return () => clearTimeout(t)
+  }, [showNew, search])
 
   // Load thread when active conversation changes
   useEffect(() => {
@@ -166,13 +182,30 @@ export default function MessagesClient({ initialConversations, currentMemberId }
 
         {showNew && (
           <div style={{ padding: '12px', borderBottom: '1px solid var(--color-border)', backgroundColor: '#f8fffe' }}>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'var(--color-text-secondary)', margin: '0 0 8px' }}>Enter member ID to start a conversation:</p>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'var(--color-text-secondary)', margin: '0 0 8px' }}>Choose someone to message:</p>
             <input
-              placeholder="Member ID"
-              value={newRecipientId}
-              onChange={e => setNewRecipientId(e.target.value)}
+              placeholder="Search by name"
+              value={search}
+              onChange={e => setSearch(e.target.value)}
               style={{ width: '100%', padding: '6px 8px', borderRadius: '6px', border: '1px solid var(--color-border)', fontFamily: 'var(--font-body)', fontSize: '13px', boxSizing: 'border-box', marginBottom: '6px' }}
             />
+            <div style={{ maxHeight: '160px', overflowY: 'auto', marginBottom: '6px', border: '1px solid var(--color-border)', borderRadius: '6px', backgroundColor: 'white' }}>
+              {contactsLoaded && contacts.length === 0 && (
+                <p style={{ margin: 0, padding: '10px', fontFamily: 'var(--font-body)', fontSize: '12px', color: 'var(--color-text-secondary)' }}>
+                  No members found. People appear here once they turn on &quot;Let other members find and message me&quot; in their profile.
+                </p>
+              )}
+              {contacts.map(c => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => setNewRecipientId(c.id)}
+                  style={{ display: 'block', width: '100%', textAlign: 'left', padding: '8px 10px', border: 'none', borderBottom: '1px solid var(--color-border)', cursor: 'pointer', fontFamily: 'var(--font-body)', fontSize: '14px', color: 'var(--color-navy)', fontWeight: newRecipientId === c.id ? 700 : 500, backgroundColor: newRecipientId === c.id ? 'rgba(26,122,106,0.12)' : 'transparent' }}>
+                  {newRecipientId === c.id ? '✓ ' : ''}{c.name}
+                  {c.bio && <span style={{ display: 'block', fontSize: '11px', fontWeight: 400, color: 'var(--color-text-secondary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.bio}</span>}
+                </button>
+              ))}
+            </div>
             <input
               placeholder="First message (optional)"
               value={body}
@@ -247,7 +280,7 @@ export default function MessagesClient({ initialConversations, currentMemberId }
                       padding: '10px 14px',
                     }}>
                       <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', margin: 0, lineHeight: 1.4 }}>{msg.body}</p>
-                      <p style={{ fontFamily: 'var(--font-body)', fontSize: '11px', margin: '4px 0 0', opacity: 0.7 }}>{timeAgo(msg.created_at)}</p>
+                      <p style={{ fontFamily: 'var(--font-body)', fontSize: '11px', margin: '4px 0 0', opacity: 0.7 }}>{timeAgo(msg.created_at || (msg as any).sent_at)}</p>
                     </div>
                   </div>
                 )
