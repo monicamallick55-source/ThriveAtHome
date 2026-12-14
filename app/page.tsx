@@ -202,7 +202,7 @@ export default function HomePage() {
                 {
                   icon: '🤝',
                   title: 'Your own Human Buddy',
-                  desc: 'Every Connect+ member is matched with a vetted volunteer buddy — compatible by interests, language, and background. Weekly calls that feel like friendship.',
+                  desc: 'Every Complete member is matched with a vetted volunteer buddy — compatible by interests, language, and background. Weekly calls that feel like friendship.',
                   link: '/how-it-works',
                 },
                 {

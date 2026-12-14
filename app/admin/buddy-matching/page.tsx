@@ -41,7 +41,7 @@ export default async function AdminBuddyMatchingPage() {
             Assign Human Buddies
           </h1>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '17px', color: 'rgba(250,250,245,0.7)' }}>
-            Connect+ and above members waiting for a buddy. Matches scored by location, shared interests, language, and availability.
+            Complete members waiting for a buddy. Matches scored by location, shared interests, language, and availability.
           </p>
         </div>
       </header>

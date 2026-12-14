@@ -20,7 +20,7 @@ const COMPARISONS: CompareData[] = [
     tagline: 'ThriveAtHome vs Papa — which is right for your family?',
     intro: 'Papa offers on-demand companion visits through a network of college-age "Papa Pals." It\'s a solid choice for occasional in-person visits, but it doesn\'t offer daily AI check-ins, Care Navigator support, or a community of peers. Here\'s how the two platforms compare.',
     theirPrice: '$29–$99/mo + per-visit fees',
-    ourPrice: 'From $49/mo all-inclusive',
+    ourPrice: 'From $39/mo all-inclusive',
     rows: [
       { feature: 'Daily wellness check-in call', them: '❌ Not included', us: '✅ Aria calls every morning', winner: 'us' },
       { feature: 'Dedicated Care Navigator', them: '❌ No navigator', us: '✅ Named navigator, same person every time', winner: 'us' },
@@ -39,7 +39,7 @@ const COMPARISONS: CompareData[] = [
     tagline: 'ThriveAtHome vs Duos — a full comparison',
     intro: 'Duos pairs older adults with trained "Duos Aides" for light tasks and companionship. The model is thoughtful, but it\'s primarily a marketplace for task help rather than a full care platform.',
     theirPrice: '$25–$75/mo + per-task fees',
-    ourPrice: 'From $49/mo all-inclusive',
+    ourPrice: 'From $39/mo all-inclusive',
     rows: [
       { feature: 'Daily AI companion calls', them: '❌ Not included', us: '✅ Aria calls every morning', winner: 'us' },
       { feature: 'Care Navigator (human)', them: '❌ No navigator', us: '✅ Dedicated navigator for every member', winner: 'us' },
@@ -58,7 +58,7 @@ const COMPARISONS: CompareData[] = [
     tagline: 'ThriveAtHome vs GrandPad — which senior platform wins?',
     intro: 'GrandPad is a simplified tablet designed for seniors with cognitive decline, primarily focused on video calls with family. It\'s a hardware device, not a care coordination platform. Here\'s how it compares to ThriveAtHome.',
     theirPrice: '$40–$80/mo (includes tablet)',
-    ourPrice: 'From $49/mo (works on any device)',
+    ourPrice: 'From $39/mo (works on any device)',
     rows: [
       { feature: 'Works on any phone/tablet', them: '❌ Requires GrandPad device', us: '✅ App + phone + web — any device', winner: 'us' },
       { feature: 'Daily wellness check-in', them: '❌ Family must initiate calls', us: '✅ Aria calls the senior each morning', winner: 'us' },
@@ -77,7 +77,7 @@ const COMPARISONS: CompareData[] = [
     tagline: 'ThriveAtHome vs Homethrive — the full breakdown',
     intro: 'Homethrive is an employer benefit that gives employees access to a "Home Thrive Advisor" — essentially a care navigator for working caregivers. It\'s a B2B HR benefit, not a consumer senior care platform. Here\'s how it compares to ThriveAtHome.',
     theirPrice: 'Employer-funded (not available direct)',
-    ourPrice: 'From $49/mo direct + employer plans',
+    ourPrice: 'From $39/mo direct + employer plans',
     rows: [
       { feature: 'Available direct to families', them: '❌ Employer benefit only', us: '✅ Direct sign-up, no employer needed', winner: 'us' },
       { feature: 'Support for the senior directly', them: '⚠️ Advisor helps family, not senior', us: '✅ Senior gets Aria calls + navigator + community', winner: 'us' },

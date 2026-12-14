@@ -107,7 +107,7 @@ export function AdminBuddyMatching({ unmatchedMembers, volunteers }: Props) {
         </div>
         {displayMembers.length === 0 ? (
           <div style={{ padding: '32px', textAlign: 'center', fontFamily: 'var(--font-body)', color: 'var(--color-text-muted)' }}>
-            All Connect+ members have buddies
+            All Complete members have buddies
           </div>
         ) : (
           <div style={{ maxHeight: '600px', overflowY: 'auto' }}>
