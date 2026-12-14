@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import QuinnWidget from '@/components/shared/QuinnWidget'
+import QuinnChat from '@/components/shared/QuinnChat'
 
 const pill = {
   fontFamily: 'var(--font-body)', fontSize: 14, fontWeight: 600, padding: '10px 16px', borderRadius: 999,
@@ -19,6 +20,7 @@ export default function HelpDock() {
       <Link href="/dashboard/support" style={{ ...pill, background: 'var(--color-navy)', color: '#fff' }}>
         Get Support
       </Link>
+      <QuinnChat />
       <QuinnWidget variant="teal" label="Talk to Quinn" compact />
     </div>
   )
