@@ -77,7 +77,7 @@ export default async function JoinPage({
               textDecoration: 'none', boxSizing: 'border-box',
             }}
           >
-            Start free trial →
+            Get started →
           </Link>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'var(--color-text-secondary)', marginTop: '12px' }}>
             30 days free · No credit card required

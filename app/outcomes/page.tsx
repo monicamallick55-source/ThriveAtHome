@@ -178,7 +178,7 @@ export default async function OutcomesPage() {
               Partner with us
             </Link>
             <Link href="/signup" style={{ display: 'inline-flex', alignItems: 'center', fontFamily: 'var(--font-body)', fontSize: '17px', fontWeight: 500, color: 'var(--color-navy)', backgroundColor: 'transparent', textDecoration: 'none', borderRadius: 'var(--radius-md)', padding: '13px 28px', minHeight: '48px', border: '1.5px solid var(--color-navy)' }}>
-              Start a free trial
+              Get started
             </Link>
           </div>
         </div>

@@ -118,7 +118,7 @@ export default async function PricingPage() {
             Simple, honest pricing
           </h1>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '19px', color: 'var(--color-text-secondary)', lineHeight: 1.65, maxWidth: '500px', margin: '0 auto 12px' }}>
-            No hidden fees, no long-term contracts. 14-day free trial on every plan.
+            No hidden fees, no long-term contracts. Cancel any time.
           </p>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'var(--color-teal)', fontWeight: 600, margin: 0 }}>
             Save 20% with annual billing

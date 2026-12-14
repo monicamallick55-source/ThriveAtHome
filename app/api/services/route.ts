@@ -69,7 +69,18 @@ export async function POST(req: NextRequest) {
   const subtype = (booking_details as Record<string, string>).subtype ?? ''
 
   // ─── AUTO-DISPATCH: Transport ────────────────────────────────────────────
-  if (service_type === 'transport' && booking) {
+  // Rides are only auto-booked once a real ride partner is connected (TRANSPORT_AUTODISPATCH=true).
+  // Until then the request is saved as pending and handed to the care team.
+  if (service_type === 'transport' && booking && process.env.TRANSPORT_AUTODISPATCH !== 'true') {
+    const rideDetails = booking_details as Record<string, string>
+    await db.from('navigator_tasks').insert({
+      member_id: memberId,
+      task_type: 'ride_request',
+      notes: `Ride requested. Pickup: ${rideDetails.pickup_address ?? rideDetails.pickup ?? 'unspecified'}. Destination: ${rideDetails.destination ?? rideDetails.destination_address ?? 'unspecified'}. When: ${rideDetails.date_time ?? requested_for ?? 'unspecified'}. Arrange with a partner and confirm with the member.`,
+      priority: 'high',
+    })
+  }
+  if (service_type === 'transport' && booking && process.env.TRANSPORT_AUTODISPATCH === 'true') {
     const details = booking_details as Record<string, string>
     const pickup = details.pickup_address ?? details.pickup ?? ''
     const dest   = details.destination ?? details.destination_address ?? ''

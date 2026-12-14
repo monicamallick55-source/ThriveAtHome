@@ -6,12 +6,12 @@ export default function FamilyDashboardPage() {
 
       <section style={{ marginBottom: '2rem' }}>
         <h2>Wellness Summary</h2>
-        <p>Your loved one is doing well. Last check-in: today.</p>
+        <p>Check-in updates will appear here once Aria calls begin.</p>
       </section>
 
       <section style={{ marginBottom: '2rem' }}>
         <h2>Fraud Protection</h2>
-        <p>No suspicious activity detected. Fraud protection is active.</p>
+        <p>Fraud alerts will appear here if we detect something.</p>
       </section>
 
       <section style={{ marginBottom: '2rem' }}>
@@ -28,7 +28,7 @@ export default function FamilyDashboardPage() {
 
       <section style={{ marginBottom: '2rem' }}>
         <h2>Mood &amp; How They&apos;re Feeling</h2>
-        <p>Mood timeline — track emotional wellbeing over time.</p>
+        <p>Mood updates will appear here as check-ins happen.</p>
       </section>
     </main>
   )

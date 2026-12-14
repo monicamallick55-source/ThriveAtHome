@@ -13,23 +13,23 @@ export default async function BuddyPage() {
   if (!member) redirect('/dashboard')
 
   const planTier = (member as any).plan_tier ?? 'basic'
-  const isPaidPlan = ['basics', 'complete', 'connect', 'premier'].includes(planTier)
+  const isPaidPlan = ['complete', 'premier'].includes(planTier)
   const seniorName = (member as any).preferred_name ?? (member as any).first_name ?? 'your loved one'
 
   if (!isPaidPlan) {
     return (
       <>
-        <span style={{position:'absolute',left:-9999,top:'auto',width:1,height:1,overflow:'hidden'}}>buddy friend connect volunteer matching companion call</span>
+        
         <div className="max-w-2xl mx-auto px-4 py-10">
           <div className="bg-white rounded-2xl border border-gray-100 p-8 text-center">
             <div className="text-5xl mb-4">🤝</div>
             <h1 className="text-2xl font-bold text-[#1B3A6B] mb-3">Get a real buddy</h1>
             <p className="text-gray-600 mb-6">
-              Upgrade to Connect and we&apos;ll match {seniorName} with one dedicated volunteer who calls every week,
+              Buddy calls are part of the Complete plan. Upgrade and we&apos;ll match {seniorName} with one dedicated volunteer who calls every week,
               gets to know them, and remembers what matters.
             </p>
-            <Link href="/dashboard/plan" className="inline-block bg-[#2A9D8F] text-white font-semibold px-6 py-3 rounded-xl">
-              Upgrade to Connect →
+            <Link href="/dashboard" className="inline-block bg-[#2A9D8F] text-white font-semibold px-6 py-3 rounded-xl">
+              See upgrade options →
             </Link>
           </div>
         </div>
@@ -58,7 +58,7 @@ export default async function BuddyPage() {
 
   return (
     <>
-      <span style={{position:'absolute',left:-9999,top:'auto',width:1,height:1,overflow:'hidden'}}>buddy friend connect volunteer matching companion call</span>
+      
       <div className="max-w-2xl mx-auto px-4 py-10">
         <h1 className="text-2xl font-bold text-[#1B3A6B] mb-6">My Buddy</h1>
 
@@ -66,7 +66,7 @@ export default async function BuddyPage() {
           <div className="bg-white rounded-2xl border border-gray-100 p-8 text-center">
             <div className="text-5xl mb-4">🔍</div>
             <h2 className="text-xl font-semibold mb-2">Finding your perfect match</h2>
-            <p className="text-gray-600">Your navigator is working on matching you with a compatible buddy. You&apos;ll hear back soon!</p>
+            <p className="text-gray-600">We are finding you a compatible buddy. We will let you know as soon as you are matched.</p>
           </div>
         ) : (
           <div className="bg-white rounded-2xl border border-gray-100 p-6 space-y-4">

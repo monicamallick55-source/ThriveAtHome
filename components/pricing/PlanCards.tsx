@@ -130,7 +130,7 @@ export default function PlanCards({ signedIn }: { signedIn: boolean }) {
           ))}
         </div>
         <p style={{ textAlign: 'center', marginTop: '32px', fontFamily: 'var(--font-body)', fontSize: '15px', color: 'var(--color-text-secondary)' }}>
-          All plans include a 14-day free trial. No credit card required to start.
+          Cancel any time. Family members you invite join free.
         </p>
       </div>
     </section>
