@@ -4,7 +4,7 @@ export async function run(args: Record<string, unknown>, memberId: string | null
   const { error } = await supabase.from('navigator_tasks').insert({
     member_id: memberId,
     task_type: args.task_type ?? 'general',
-    priority: args.priority ?? 'normal',
+    priority: ['low', 'medium', 'high', 'critical'].includes(String(args.priority)) ? args.priority : 'medium',
     status: 'pending',
     description: args.description ?? '',
   })

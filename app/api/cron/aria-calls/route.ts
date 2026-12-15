@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
     const { count } = await supabase.from('navigator_tasks').select('id',{count:'exact',head:true})
       .eq('member_id',m.id).eq('task_type','aria_intro')
     if (!count) await supabase.from('navigator_tasks').insert({
-      member_id:m.id, task_type:'aria_intro', priority:'normal', status:'pending',
+      member_id:m.id, task_type:'aria_intro', priority:'medium', status:'pending',
       description:'Offer Aria (play sample call if wanted). Default is NO.',
     }).catch(console.error)
   }
