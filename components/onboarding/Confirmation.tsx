@@ -21,7 +21,7 @@ function frequencyPhrase(freq: Props['ariaFrequency']): string {
 }
 
 export function Confirmation({ preferredName, isSelf = false, ariaOptedIn = false, ariaFrequency = 'daily' }: Props) {
-  const destination = isSelf ? '/member-portal' : '/dashboard'
+  const destination = isSelf ? '/dashboard' : '/dashboard'
 
   let body: string
   if (ariaOptedIn) {
