@@ -230,6 +230,17 @@ export async function POST(req: NextRequest) {
   try {
     event = stripe.webhooks.constructEvent(body, sig, webhookSecret)
   } catch (err) {
+    if (err instanceof Error && err.message.includes('parseEventNotification')) {
+      // Stripe Ping / v2 event notifications are thin events. We take no action on them,
+      // but verify the signature and acknowledge so the destination shows healthy.
+      try {
+        await (stripe as any).parseEventNotification(body, sig, webhookSecret)
+        return NextResponse.json({ received: true })
+      } catch (thinErr) {
+        console.error('[stripe-subscriptions webhook] Invalid signature (event notification):', thinErr)
+        return NextResponse.json({ error: 'Invalid signature' }, { status: 400 })
+      }
+    }
     console.error('[stripe-subscriptions webhook] Invalid signature:', err)
     return NextResponse.json({ error: 'Invalid signature' }, { status: 400 })
   }
