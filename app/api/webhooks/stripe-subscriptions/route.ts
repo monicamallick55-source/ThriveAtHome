@@ -41,22 +41,22 @@ async function sendWelcomeEmail(email: string, firstName: string, plan: string) 
     return
   }
 
-  const planName = plan === 'complete' ? 'Thrive Complete' : 'Thrive Basics'
+  const planName = plan === 'complete' ? 'Complete' : 'Basic'
   const dashboardUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://thriveathome.app'}/dashboard`
 
   const html = `
     <div style="font-family: Georgia, serif; max-width: 560px; margin: 0 auto; color: #1a1a1a;">
-      <div style="background: #2d6a4f; padding: 32px 40px; border-radius: 16px 16px 0 0; text-align: center;">
+      <div style="background: #1B3A6B; padding: 32px 40px; border-radius: 16px 16px 0 0; text-align: center;">
         <h1 style="color: #fff; font-size: 28px; margin: 0; letter-spacing: -0.5px;">Welcome to ThriveAtHome!</h1>
       </div>
-      <div style="background: #f7faf7; padding: 40px; border-radius: 0 0 16px 16px; border: 1px solid #d4edda;">
+      <div style="background: #FAFAF5; padding: 40px; border-radius: 0 0 16px 16px; border: 1px solid #E8F5F4;">
         <p style="font-size: 17px; margin-top: 0;">Dear ${firstName},</p>
         <p style="font-size: 15px; color: #444; line-height: 1.7;">
-          You're now a <strong style="color: #2d6a4f;">${planName}</strong> member — and we're so glad you're here.
+          You're now a <strong style="color: #1B3A6B;">${planName}</strong> member — and we're so glad you're here.
           ThriveAtHome is your companion for living confidently, safely, and joyfully at home.
         </p>
-        <div style="background: #fff; border-radius: 12px; padding: 24px; margin: 24px 0; border: 1px solid #e0ede8;">
-          <h2 style="font-size: 16px; color: #2d6a4f; margin-top: 0;">What to expect next</h2>
+        <div style="background: #fff; border-radius: 12px; padding: 24px; margin: 24px 0; border: 1px solid #E8F5F4;">
+          <h2 style="font-size: 16px; color: #1B3A6B; margin-top: 0;">What to expect next</h2>
           <ul style="padding-left: 20px; margin: 0; color: #555; font-size: 14px; line-height: 2;">
             <li>Next, set up your profile with Quinn, your AI concierge. It takes a few minutes</li>
             <li>Aria check-in calls start once you choose to turn them on</li>
@@ -64,7 +64,7 @@ async function sendWelcomeEmail(email: string, firstName: string, plan: string) 
           </ul>
         </div>
         <div style="text-align: center; margin-top: 32px;">
-          <a href="${dashboardUrl}" style="background: #2d6a4f; color: #fff; text-decoration: none; padding: 14px 36px; border-radius: 10px; font-weight: 700; font-size: 15px; display: inline-block;">
+          <a href="${dashboardUrl}" style="background: #1B3A6B; color: #fff; text-decoration: none; padding: 14px 36px; border-radius: 10px; font-weight: 700; font-size: 15px; display: inline-block;">
             Go to my dashboard →
           </a>
         </div>

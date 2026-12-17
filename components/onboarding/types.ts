@@ -32,6 +32,7 @@ export interface OnboardingFormData {
   buddy_intro_note: string
   // Grief welcome path (Phase 75)
   grief_welcome_path: string // 'true' | '' (string to match onChange pattern)
+  pet_name: string
   grief_loss_type: string // who they lost — optional, personalises the grief circle invite
 }
 
@@ -61,6 +62,7 @@ export const EMPTY_FORM: OnboardingFormData = {
   buddy_intro_note: '',
   grief_welcome_path: '',
   grief_loss_type: '',
+  pet_name: '',
 }
 
 export const STORAGE_KEY = 'onboarding-form'

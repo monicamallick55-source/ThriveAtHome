@@ -158,6 +158,15 @@ export async function POST(req: NextRequest) {
     )
   }
 
+  // Keep members.plan_tier in step with what was actually paid for.
+  try {
+    const { getOrHealPlan } = await import('@/lib/billing/syncSubscription')
+    const paid = await getOrHealPlan(user.id)
+    if (paid) await (admin as any).from('members').update({ plan_tier: paid.plan }).eq('id', member.id)
+  } catch (planErr) {
+    console.error('[api/onboarding] plan sync failed:', planErr)
+  }
+
   // 7. Auto-join age-group circle based on date_of_birth
   if (date_of_birth) {
     try {
@@ -207,11 +216,14 @@ export async function POST(req: NextRequest) {
   // Pet loss routes to The Companion Circle (a peer space distinct from human bereavement).
   if (body.grief_welcome_path === 'true' && body.grief_loss_type === 'pet') {
     try {
-      const { createPetLossSupportRequest } = await import('@/lib/data/pet-loss')
+      const { createPetLossSupportRequest, joinPetLossCircle } = await import('@/lib/data/pet-loss')
       await createPetLossSupportRequest(member.id, member.preferred_name, {
         supportType: 'one_to_one',
+        petName: String(body.pet_name ?? '').trim() || null,
         message: 'Enrolled via onboarding — recent loss of a beloved pet.',
       })
+      const joined = await joinPetLossCircle(member.id, member.preferred_name, String(body.pet_name ?? '').trim() || null)
+      if (joined.error) console.error('[api/onboarding] pet circle join failed:', joined.error)
       console.log(`[STUB][Email] Companion Circle invitation sent to ${member.preferred_name}: "We have The Companion Circle — a gentle peer space for people missing a pet. You're welcome any time."`)
     } catch (petErr) {
       console.error('[api/onboarding] pet-loss support request failed:', petErr)

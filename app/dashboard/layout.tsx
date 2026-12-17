@@ -6,6 +6,7 @@ import HelpDock from '@/components/shared/HelpDock'
 import { redirect } from 'next/navigation'
 import { cookies } from 'next/headers'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { getOrHealPlan } from '@/lib/billing/syncSubscription'
 
 export default async function DashboardLayout({
   children,
@@ -23,7 +24,9 @@ export default async function DashboardLayout({
     const { data: sub, error: subErr } = await db
       .from('member_subscriptions').select('status').eq('auth_user_id', user.id).maybeSingle()
     if (!subErr) {
-      const active = !!sub && ['active', 'trialing'].includes(sub.status)
+      let active = !!sub && ['active', 'trialing'].includes(sub.status)
+      // Paid but the webhook has not recorded it yet? Repair from Stripe before sending them to pricing.
+      if (!active && (await getOrHealPlan(user.id))) active = true
       if (!active) {
         const { data: mem } = memberId
           ? await db.from('members').select('corporate_account_id, stripe_subscription_id').eq('id', memberId).maybeSingle()

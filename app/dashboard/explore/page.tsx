@@ -39,7 +39,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
     { title: 'Achievements', desc: 'Celebrate your milestones.', href: '#', tier: 'soon' },
   ] },
   { title: 'Help when you need it', items: [
-    { title: 'Request a service', desc: 'Rides, home help, meals and more.', href: '/member-portal#services', tier: 'complete' },
+    { title: 'Request a service', desc: 'Rides, home help, meals and more.', href: '/dashboard/services', tier: 'complete' },
     { title: 'Services marketplace and resources', desc: 'Browse trusted local partners and resources.', href: '/dashboard/find-local-help', tier: 'basics' },
   ] },
 ]

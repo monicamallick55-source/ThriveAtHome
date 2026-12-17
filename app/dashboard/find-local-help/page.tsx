@@ -73,7 +73,7 @@ export default async function FindLocalHelpPage() {
     label: 'Request a Service',
     icon: '🛎️',
     desc: 'Rides, home help and more, arranged through our vetted partners. Tell us what you need and we will set it up for you to review.',
-    href: '/member-portal#services',
+    href: '/dashboard/services',
     cta: 'Request a service',
     color: 'border-[#2A9D8F] bg-[#E8F5F4]',
   })
