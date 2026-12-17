@@ -18,6 +18,7 @@ const NAV_LINKS = [
   { href: '/dashboard/communities', label: 'Community', icon: '👥' },
   { href: '/dashboard/messages', label: 'Messages', icon: '✉️' },
   { href: '/dashboard/profile', label: 'Account', icon: '👤' },
+  { href: '/dashboard/more', label: 'More', icon: '☰' },
 ]
 
 const DESKTOP_LINKS = [
@@ -29,6 +30,7 @@ const DESKTOP_LINKS = [
   { href: '/dashboard/buddy', label: 'Buddy' },
   { href: '/dashboard/documents', label: 'Documents' },
   { href: '/dashboard/profile', label: 'Account' },
+  { href: '/dashboard/more', label: 'More' },
 ]
 
 export function DashNav({ seniorName, unreadCount = 0, onMarkAllRead, unreadMessages = 0 }: DashNavProps) {
