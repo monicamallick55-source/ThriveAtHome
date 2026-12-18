@@ -24,7 +24,7 @@ export default function NewCampaignPage() {
   return (
     <div className="max-w-xl mx-auto px-4 py-10">
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Start a Campaign</h1>
-      <p className="text-gray-500 dark:text-gray-400 mb-8 text-sm">Complete and Premier members can start fundraising campaigns. Your campaign will be reviewed by a navigator before going live.</p>
+      <p className="text-gray-500 dark:text-gray-400 mb-8 text-sm">Complete members can start fundraising campaigns. Your campaign will be reviewed by a navigator before going live.</p>
       <form onSubmit={submit} className="space-y-5">
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Campaign Title</label>

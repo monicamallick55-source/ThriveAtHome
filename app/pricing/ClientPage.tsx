@@ -121,7 +121,7 @@ export default async function PricingPage() {
             No hidden fees, no long-term contracts. Cancel any time.
           </p>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'var(--color-teal)', fontWeight: 600, margin: 0 }}>
-            Save 20% with annual billing
+            Save 10% with annual billing
           </p>
         </div>
       </section>

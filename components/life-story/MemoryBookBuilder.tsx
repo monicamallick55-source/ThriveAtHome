@@ -718,7 +718,7 @@ function MemoryBookPreviewPanel({
             <div style={{ fontWeight: 700, fontSize: '15px', color: isFree || regenInfo ? '#13665A' : '#92400E' }}>{priceLabel}</div>
             {!isFree && !regenInfo && (
               <div style={{ fontSize: '13px', color: '#78350F', marginTop: '2px' }}>
-                Memory Books are free with Complete and Premier plans.
+                Memory Books are free with the Complete plan.
                 {isMemorial && ' Memorial Edition pricing applies.'}
               </div>
             )}
@@ -1691,7 +1691,7 @@ export default function MemoryBookBuilder({
                 {priceCents ? formatPrice(priceCents) : '$0.00'} one-time {isMemorial ? '(Memorial Edition)' : ''}
               </div>
               <div style={{ fontSize: '13px', color: '#78350F' }}>
-                Included free with Complete and Premier plans. Payment processed at generation time.
+                Included free with the Complete plan. Payment processed at generation time.
                 {regenInfo === null && ' Or upgrade your plan for unlimited keepsakes.'}
               </div>
             </div>
