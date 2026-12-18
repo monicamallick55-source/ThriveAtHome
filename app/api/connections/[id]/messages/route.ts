@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/auth'
 import { resolveMemberContext } from '@/lib/data/members'
+import { scanForFraudPatterns } from '@/lib/fraud/detect'
 
 const FRAUD_PATTERNS = [
   /gift card/i, /wire transfer/i, /crypto/i, /bitcoin/i, /send me money/i,
@@ -64,7 +65,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   if (content.length > 2000) return NextResponse.json({ error: 'Message too long (max 2000 chars)' }, { status: 400 })
 
   const receiverId = conn.requester_id === memberId ? conn.addressee_id : conn.requester_id
-  const flagged = scanForFraud(content)
+  const fraudMatches = scanForFraudPatterns(content)
+  const flagged = scanForFraud(content) || fraudMatches.length > 0
 
   const { data, error } = await (supabase.from as any)('private_messages')
     .insert({ sender_id: memberId, receiver_id: receiverId, body: content.trim(), flagged })
@@ -72,7 +74,15 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
 
-  if (flagged) {
+  if (fraudMatches.length > 0 && (data as any)?.id) {
+    try {
+      const { createFraudFlag } = await import('@/lib/fraud/flagService')
+      for (const match of fraudMatches) {
+        await createFraudFlag({ memberId: receiverId, source: 'private_message', sourceId: (data as any).id, match })
+      }
+    } catch (e) { console.error('[messages] fraud flag failed', e) }
+  }
+  if (flagged && fraudMatches.length === 0) {
     const { createAdminClient } = await import('@/lib/supabase/admin')
     const admin = createAdminClient()
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

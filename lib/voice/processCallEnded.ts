@@ -62,6 +62,16 @@ export async function processCallEnded(call: RetellCall): Promise<void> {
     catch { await supabase.from('navigator_tasks').insert({ task_type:'crisis_review', priority:'critical', status:'pending',
       description:`Crisis detection failed for call ${rid} — manual review required`, member_id: memberId }).catch(console.error) }
   }
+  if (memberId) {
+    try {
+      // Scan only what the member said (not the agent), then raise flags + navigator task + family notice.
+      const spoken = (call.transcript_object ?? []).filter(x => x.role === 'user').map(x => x.content).join('\n') || call.transcript || ''
+      if (spoken) {
+        const { scanAndFlag } = await import('@/lib/fraud/flagService')
+        await scanAndFlag(spoken, memberId, 'call_transcript', callId ?? undefined)
+      }
+    } catch (e) { console.error('[Retell] fraud scan failed', rid, e) }
+  }
   const summary = await generateSummary(call.transcript ?? '')
   const scores = extractScores(call.transcript_object ?? [])
   if (callId) {
