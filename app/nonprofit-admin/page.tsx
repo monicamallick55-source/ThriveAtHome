@@ -560,7 +560,7 @@ export default function NonprofitAdminPage() {
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
                     {[
                       { icon: '💳', title: '1% of subscriptions', desc: 'Every ThriveAtHome paid plan automatically contributes 1% to fund Community Access memberships.' },
-                      { icon: '🎁', title: 'Donated memberships', desc: 'Members of the public can donate $29–$99/mo to directly fund a specific membership.' },
+                      { icon: '🎁', title: 'Donated memberships', desc: 'Members of the public can donate $39–$79/mo to directly fund a specific membership.' },
                       { icon: '🏛️', title: 'ThriveAtHome Foundation', desc: 'Our 501(c)(3) foundation pools donations to sustain long-term Community Access coverage.' },
                     ].map(f => (
                       <div key={f.title}>
