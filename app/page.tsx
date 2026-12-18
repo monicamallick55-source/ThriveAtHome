@@ -250,7 +250,7 @@ export default function HomePage() {
               <SectionLabel>Pricing</SectionLabel>
               <h2 style={heading2}>Simple, honest pricing</h2>
               <p style={{ ...bodyText, fontSize: '19px', maxWidth: '500px', margin: '16px auto 0' }}>
-                Plans for seniors and their families. No hidden fees, no long-term contracts. Save 20% with annual billing.
+                Plans for seniors and their families. No hidden fees, no long-term contracts. Save 10% with annual billing.
               </p>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(230px, 100%), 1fr))', gap: '20px', marginBottom: '40px' }}>
@@ -382,7 +382,7 @@ export default function HomePage() {
               ThriveAtHome tackles senior loneliness with real human connection — and AI that helps when it should. Always at home, always on their terms.
             </p>
             <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <CTAButton href="/signup" variant="teal" size="lg">Start for free</CTAButton>
+              <CTAButton href="/signup" variant="teal" size="lg">Join as a member</CTAButton>
               <CTAButton href="/for-volunteers" variant="white" size="lg">Volunteer as a buddy</CTAButton>
             </div>
             <div className="hidden md:flex" style={{ marginTop: '32px', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>

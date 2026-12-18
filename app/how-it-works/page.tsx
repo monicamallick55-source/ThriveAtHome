@@ -3,7 +3,7 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'How It Works — ThriveAtHome',
-  description: 'The full ThriveAtHome platform: 12 AI agents, 50+ automations, Human Buddy matching, 25+ communities, fraud protection, and family tools.',
+  description: 'The full ThriveAtHome platform: 12 AI agents, 50+ automations, Human Buddy matching, 20+ communities, fraud protection, and family tools.',
 }
 
 const heading2: React.CSSProperties = {
@@ -128,7 +128,7 @@ export default function HowItWorksPage() {
             The full ThriveAtHome platform
           </h1>
           <p style={{ ...bodyText, fontSize: '19px', maxWidth: '580px', margin: '0 auto 36px', lineHeight: 1.7 }}>
-            12 AI agents. 50+ automated flows. A matched human buddy. 25+ communities.
+            12 AI agents. 50+ automated flows. A matched human buddy. 20+ communities.
             Built-in fraud protection. And a family that stays close.
           </p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
@@ -258,7 +258,7 @@ export default function HowItWorksPage() {
         <div style={maxW}>
           <div style={{ textAlign: 'center', marginBottom: '56px' }}>
             <SectionLabel>Community & events</SectionLabel>
-            <h2 style={heading2}>25+ communities where your parent belongs</h2>
+            <h2 style={heading2}>20+ communities where your parent belongs</h2>
             <p style={{ ...bodyText, fontSize: '19px', maxWidth: '560px', margin: '16px auto 0' }}>
               12 cultural and heritage circles. 8 interest and hobby groups. 4 age-stage communities. Cultural identity isn&apos;t a nice-to-have — it&apos;s foundational to belonging.
             </p>
