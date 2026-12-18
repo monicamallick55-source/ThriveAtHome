@@ -7,7 +7,6 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { UpgradePlanCard } from '@/components/dashboard/UpgradePlanCard'
 import RecommendedForYou from '@/components/dashboard/RecommendedForYou'
 import BuddySection from '@/app/dashboard/_components/BuddySection'
-import { getOrAssignNavigator } from '@/lib/navigator/assignment'
 
 export const metadata = { title: 'My Dashboard | ThriveAtHome' }
 
@@ -31,7 +30,6 @@ export default async function DashboardPage() {
     member = r.data
   }
   const memberId: string | null = member?.id ?? fm?.member_id ?? null
-  const careNav = memberId ? await getOrAssignNavigator(memberId) : null
 
   const { data: sub } = await db.from('member_subscriptions').select('plan_tier').eq('auth_user_id', user.id).maybeSingle()
   const planTier: string = sub?.plan_tier ?? member?.plan_tier ?? 'basics'
@@ -103,14 +101,6 @@ export default async function DashboardPage() {
       <div style={{ marginBottom: 28 }}>
         <RecommendedForYou dateOfBirth={member?.date_of_birth ?? null} limit={4} />
       </div>
-
-      {careNav && isComplete && (
-        <div style={card}>
-          <h2 style={h2}>🧭 Your care navigator</h2>
-          <p style={p}>{careNav.full_name.split(' ')[0]} is your care navigator, here for requests, coordination, and anything you need.</p>
-          <a href="tel:+16507609680" style={link}>Call the care team: (650) 760-9680</a>
-        </div>
-      )}
 
       {memberId && isComplete && (
         <div style={{ marginBottom: 16 }}>
