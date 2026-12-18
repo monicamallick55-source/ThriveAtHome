@@ -156,7 +156,7 @@ export default function HomePage() {
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: '32px' }}>
               {[
-                { step: '1', days: 'Days 1–7', title: 'Your navigator calls', desc: 'A human navigator personally calls within 24 hours to introduce ThriveAtHome and get to know your parent — no AI yet.' },
+                { step: '1', days: 'Day one', title: 'Join and tell us about you', desc: 'Choose a plan, then answer a few questions with Quinn or a short form. Your care team uses your answers to get to know your parent.' },
                 { step: '2', days: 'Days 8–20', title: 'Buddy matched', desc: 'A compatible Human Buddy is matched on interests, language, and background. Regular calls begin.' },
                 { step: '3', days: 'Day 21', title: 'Aria introduced — optionally', desc: 'Your parent decides if and when Aria calls. Default is no. No pressure, no automatic enrollment.' },
                 { step: '4', days: 'Day 30+', title: 'Full platform activated', desc: "Communities, services, family dashboard, celebrations — everything becomes available at your parent's own pace." },
@@ -207,8 +207,8 @@ export default function HomePage() {
                 },
                 {
                   icon: '🧭',
-                  title: 'Dedicated care navigator',
-                  desc: 'A real human assigned to your parent. Available for coordination, crisis moments, and everything technology can\'t handle.',
+                  title: 'Navigators when you need them',
+                  desc: "AI support is there 24 hours a day. When you need a person, a care navigator steps in for coordination, crisis moments, and everything technology can't handle.",
                   link: '/how-it-works',
                 },
                 {
@@ -261,11 +261,11 @@ export default function HomePage() {
                 },
                 {
                   name: 'Thrive Complete', price: '$79', period: '/mo', highlight: true,
-                  features: ['Everything in Basic', 'Human Buddy (weekly)', '20+ communities', 'Dedicated navigator (2 hr/mo)', 'Grief & transition support', 'Services marketplace'],
+                  features: ['Everything in Basic', 'Human Buddy (weekly)', '20+ communities', 'Navigator help when needed', 'Grief & transition support', 'Services marketplace'],
                 },
                 ...(process.env.NEXT_PUBLIC_PREMIER_LIVE === 'true' ? [{
                   name: 'Thrive Premier', price: '$149', period: '/mo',
-                  features: ['Everything in Complete', 'Priority navigator (8 hr/mo)', 'Bi-weekly priority Buddy', 'Thrive Device included', 'Concierge line', 'Medicare Advantage eligible'],
+                  features: ['Everything in Complete', 'Priority navigator access', 'Bi-weekly priority Buddy', 'Thrive Device included', 'Concierge line', 'Medicare Advantage eligible'],
                 }] : []),
               ].map(plan => (
                 <div key={plan.name} style={{

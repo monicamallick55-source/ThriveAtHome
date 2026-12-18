@@ -158,7 +158,7 @@ export default function HowItWorksPage() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: '32px' }}>
             {[
-              { step: '1', days: 'Days 1–7', title: 'Your navigator calls', desc: 'A human navigator personally calls within 24 hours to introduce ThriveAtHome and get to know your parent — no AI yet.' },
+              { step: '1', days: 'Day one', title: 'Join and tell us about you', desc: 'Choose a plan, then answer a few questions with Quinn or a short form. Your care team uses your answers to get to know your parent.' },
               { step: '2', days: 'Days 8–20', title: 'Buddy matched', desc: 'A compatible Human Buddy is matched on interests, language, and background. Regular calls begin.' },
               { step: '3', days: 'Day 21', title: 'Aria introduced — optionally', desc: 'Your parent decides if and when Aria calls. Default is no. No pressure, no automatic enrollment.' },
               { step: '4', days: 'Day 30+', title: 'Full platform activated', desc: "Communities, services, family dashboard, celebrations — everything available at your parent's own pace." },
@@ -237,7 +237,7 @@ export default function HowItWorksPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: '24px' }}>
             {[
               { icon: '🤝', title: 'Human Buddy programme', desc: 'Every Complete member is matched with a vetted Human Buddy — a volunteer matched on shared interests, language, and background. Weekly calls that feel like catching up with an old friend.' },
-              { icon: '🧭', title: 'Dedicated care navigator', desc: 'A human navigator assigned to your parent. Available for coordination, crisis, and the moments technology can\'t handle. Included with the Complete plan.' },
+              { icon: '🧭', title: 'Navigators when you need them', desc: "AI support is there 24 hours a day. When you need a person, a care navigator steps in for coordination, crisis moments, and everything technology can't handle." },
               { icon: '🎓', title: 'Student & volunteer network', desc: 'College students, K-12 programmes, veterans, faith-community members, retired professionals — 8 categories of volunteer earning service hours and real connection.' },
               { icon: '🏢', title: 'Corporate volunteer teams', desc: 'Employee volunteers from corporate partner programmes. Three tiers: Community Partner, Champion, and Leader — with Benevity/YourCause-compatible CSV exports.' },
               { icon: '💼', title: 'Paid companions', desc: 'Vetted paid companions for errands, event attendance, and social visits. From $15/hr, 20% platform fee.' },
