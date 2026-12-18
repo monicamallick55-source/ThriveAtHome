@@ -21,6 +21,14 @@ export async function POST(request: Request) {
   const { circleId, content } = await request.json()
   if (!circleId || !content?.trim()) return NextResponse.json({ error: 'circleId and content required' }, { status: 400 })
   const fraudMatches = scanForFraudPatterns(content.trim())
+  if (fraudMatches.length > 0) {
+    try {
+      const { createFraudFlag } = await import('@/lib/fraud/flagService')
+      for (const match of fraudMatches) {
+        await createFraudFlag({ memberId, source: 'community_post', sourceId: circleId, match })
+      }
+    } catch (e) { console.error('[circles/posts] fraud flag failed', e) }
+  }
   if (fraudMatches.length > 0) return NextResponse.json(
     { error: 'Your post could not be submitted. It may contain content that looks like a scam or fraud attempt.' },
     { status: 422 }
