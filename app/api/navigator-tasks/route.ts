@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
   if (!me.memberId) return NextResponse.json({ error: 'No member account found.' }, { status: 404 })
 
   const body = (await req.json().catch(() => ({}))) as Record<string, any>
-  const taskType = String(body.task_type ?? body.type ?? body.category ?? 'member_request').slice(0, 80)
+  const taskType = String(body.task_type ?? body.taskType ?? body.type ?? body.advisor_type ?? body.category ?? 'member_request').slice(0, 80)
   const title = String(body.title ?? body.subject ?? taskType.replace(/_/g, ' ')).slice(0, 200)
   const description = String(body.description ?? body.body ?? body.notes ?? body.message ?? title).slice(0, 4000)
 
@@ -50,10 +50,12 @@ export async function POST(req: NextRequest) {
     description,
     category: body.category ? String(body.category).slice(0, 80) : null,
     source: 'member_request',
+    status: 'pending',
     caller_role: me.role,
     metadata: body,
   }
-  if (body.priority) row.priority = String(body.priority)
+  const prio = String(body.priority ?? 'medium').toLowerCase()
+  row.priority = ['low', 'medium', 'high', 'critical'].includes(prio) ? prio : (prio === 'urgent' ? 'critical' : 'medium')
 
   const { data, error } = await me.db.from('navigator_tasks').insert(row).select('id').single()
   if (error) {

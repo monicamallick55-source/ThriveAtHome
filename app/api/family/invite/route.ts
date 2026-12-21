@@ -37,7 +37,7 @@ export async function GET() {
   const limit = LIMITS[c.plan] ?? 3
   const { members, invites } = await seats(c.db, c.member.id, c.user.id)
   return NextResponse.json({
-    isOwner: true, plan: c.plan, limit, used: members.length + invites.length,
+    isOwner: true, plan: c.plan, limit: null, used: members.length + invites.length,
     members: members.map((m: any) => ({ id: m.id, name: m.full_name || m.email || 'Family member', email: m.email })),
     invites,
   })

@@ -21,7 +21,7 @@ export function FamilyAccess() {
   useEffect(() => { load().catch(() => {}) }, [load])
 
   if (!data || !data.isOwner) return null
-  const full = (data.used ?? 0) >= (data.limit ?? 0)
+  const full = data.limit != null && (data.used ?? 0) >= data.limit
 
   async function send() {
     setBusy(true); setMsg(null); setLink(null)
@@ -46,7 +46,7 @@ export function FamilyAccess() {
     <div style={{ backgroundColor: 'white', borderRadius: 'var(--radius-xl)', border: '1px solid var(--color-warm-grey)', boxShadow: 'var(--shadow-card)', padding: 28 }}>
       <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 500, color: 'var(--color-navy)', margin: '0 0 6px' }}>Family access</h2>
       <p style={{ fontFamily: 'var(--font-body)', fontSize: 17, color: 'var(--color-text-secondary)', margin: '0 0 16px' }}>
-        {data.used} of {data.limit} family seats used. Family you invite join free.
+        {data.used} family member{data.used === 1 ? '' : 's'} added. Family you invite join free, with no limit.
       </p>
       {full ? (
         <p style={{ fontSize: 17, color: 'var(--color-text-secondary)' }}>
