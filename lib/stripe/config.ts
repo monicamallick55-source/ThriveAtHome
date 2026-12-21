@@ -42,7 +42,7 @@ export const STRIPE_PLANS: Record<PlanTier, StripePlanConfig> = {
       'Matched Human Buddy (weekly calls)',
       '25+ communities access',
       'Community events & RSVP',
-      'Dedicated navigator (2 hr/mo)',
+      'Navigator help when needed',
       'Grief & transition support (9 pathways)',
       'Services marketplace access',
       'Celebrations & gift sending',
@@ -59,7 +59,7 @@ export const STRIPE_PLANS: Record<PlanTier, StripePlanConfig> = {
     annualTotal: 2149,
     features: [
       'Everything in Complete',
-      'Dedicated navigator (8 hr/mo)',
+      'Priority navigator access',
       'Milestone celebrations',
       'White-glove onboarding',
     ],

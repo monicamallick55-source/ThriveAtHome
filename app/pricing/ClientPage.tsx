@@ -33,7 +33,7 @@ const PLANS = [
       'Matched Human Buddy — via partner orgs (weekly calls)',
       '25+ interest & cultural communities',
       'Community events & RSVP',
-      'Dedicated navigator — via partner orgs (2 hr/mo)',
+      'Navigator help when needed — via partner orgs',
       'Grief & transition support (9 pathways)',
       'Services marketplace (200+ vetted providers)',
       'Celebrations & gift sending',
@@ -70,7 +70,7 @@ const COMPARISON: { category: string; rows: ComparisonRow[] }[] = [
   { category: 'Human Connection', rows: [
     { feature: 'Matched Human Buddy (via partner orgs)', basic: false, complete: true },
     { feature: 'Buddy call frequency', basic: '—', complete: 'Weekly' },
-    { feature: 'Dedicated navigator (via partner orgs)', basic: '—', complete: '2 hr/mo' },
+    { feature: 'Navigator help when needed (via partner orgs)', basic: '—', complete: 'Included' },
     { feature: '25+ interest & cultural communities', basic: true, complete: true },
     { feature: 'Community events & RSVP', basic: false, complete: true },
     { feature: 'Skill exchange & time banking', basic: false, complete: true },

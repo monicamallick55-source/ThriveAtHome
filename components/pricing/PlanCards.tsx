@@ -27,7 +27,7 @@ const PLANS = [
       'Matched Human Buddy (weekly calls)',
       '25+ communities access',
       'Community events & RSVP',
-      'Dedicated navigator (2 hr/mo)',
+      'Navigator help when needed',
       'Grief & transition support (9 pathways)',
       'Services marketplace access',
       'Celebrations & gift sending',
