@@ -49,6 +49,19 @@ export async function GET(req: NextRequest) {
       // Only remind if today >= reminderDate
       if (today < reminderDate) { results.skipped++; continue }
 
+      // Past due: roll recurring items to their next date, otherwise stop reminding
+      if (expiryDate < today) {
+        const cycle = Number(item.recurrence_cycle_days) || 0
+        if (item.is_recurring && cycle > 0) {
+          const next = new Date(expiryDate)
+          while (next < today) next.setUTCDate(next.getUTCDate() + cycle)
+          await supabaseAdmin.from('tracked_items')
+            .update({ expiration_or_appointment_date: next.toISOString().slice(0, 10), last_reminded_at: null })
+            .eq('id', item.id)
+        }
+        results.skipped++; continue
+      }
+
       // Don't re-remind if already reminded today
       if (item.last_reminded_at) {
         const lr = new Date(item.last_reminded_at)
@@ -77,24 +90,42 @@ export async function GET(req: NextRequest) {
         ? `Reminder: your appointment "${item.item_name}" is on ${item.expiration_or_appointment_date}.`
         : `Your ${typeLabel.toLowerCase()} "${item.item_name}" expires on ${item.expiration_or_appointment_date}.`
 
-      // Push realtime notification to family
+      // Queue email reminders (the notification drain sends them): the member, plus family who asked for due-date alerts
       const { data: fms } = await supabaseAdmin
         .from('family_members')
-        .select('id')
+        .select('email, relationship, notify_tracked_item_due')
         .eq('member_id', item.member_id)
-
+      const emails = new Set<string>()
       for (const fm of (fms ?? [])) {
-        try {
-          await (admin as any).from('realtime_notifications').insert({
-            member_id: item.member_id,
-            type: 'important_date_reminder',
-            severity: daysUntil <= 3 ? 'concern' : 'info',
-            title: notifTitle,
-            body: notifBody,
-          })
-        } catch (e) {
-          console.error(`[tracked-item-reminders] notif insert failed fm ${fm.id}:`, e)
-        }
+        const e = String(fm.email ?? '').trim().toLowerCase()
+        if (e && (fm.relationship === 'self' || fm.notify_tracked_item_due === true)) emails.add(e)
+      }
+      if (emails.size === 0) console.warn(`[tracked-item-reminders] no email address for member ${item.member_id}`)
+      for (const e of emails) {
+        const { error: qErr } = await supabaseAdmin.from('notification_queue').insert({
+          member_id: item.member_id,
+          channel: 'email',
+          email: e,
+          subject: `ThriveAtHome reminder: ${item.item_name} ${isAppointment ? 'is' : 'renews'} ${countdownText}`,
+          message: `${notifBody}\n\nSee all your important dates: https://www.thriveathome.app/dashboard/important-dates\n\nThe ThriveAtHome team`,
+          scheduled_at: new Date().toISOString(),
+          status: 'pending',
+          metadata: { source: 'tracked_item', item_id: item.id },
+        })
+        if (qErr) { console.error('[tracked-item-reminders] queue insert failed:', qErr.message); results.errors++ }
+      }
+
+      // One in-app notice
+      try {
+        await (admin as any).from('realtime_notifications').insert({
+          member_id: item.member_id,
+          type: 'important_date_reminder',
+          severity: daysUntil <= 3 ? 'concern' : 'info',
+          title: notifTitle,
+          body: notifBody,
+        })
+      } catch (e) {
+        console.error('[tracked-item-reminders] in-app notice failed:', e)
       }
 
       // Update last_reminded_at

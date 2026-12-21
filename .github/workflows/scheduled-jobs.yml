@@ -28,8 +28,8 @@ jobs:
             if [ "$code" != "200" ]; then head -c 300 /tmp/out; echo; FAIL=1; fi
           }
           case "$WHEN" in
-            "0 17 * * 0") call weekly-digest; call family-summary ;;
-            "0 17 * * 1-6") call family-summary ;;
+            "0 17 * * 0") call weekly-digest; call family-summary; call tracked-item-reminders ;;
+            "0 17 * * 1-6") call family-summary; call tracked-item-reminders ;;
             "*/30 * * * *"|"")
               call notification-drain
               if [ -z "$WHEN" ] || [ "$(date -u +%-M)" -lt 30 ]; then call check-ins; call automations; fi ;;
