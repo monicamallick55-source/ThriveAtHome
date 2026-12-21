@@ -1,0 +1,37 @@
+name: Scheduled jobs
+
+# Calls the app's job endpoints on a schedule. Free on GitHub Actions.
+# Times are UTC. 17:00 UTC is 9 am Pacific in winter and 10 am in summer.
+on:
+  schedule:
+    - cron: '*/30 * * * *'   # every 30 min: notification queue; on the hour also check-ins and automations
+    - cron: '0 17 * * 0'     # Sundays: weekly family digest and daily summary
+    - cron: '0 17 * * 1-6'   # Mon to Sat: daily family summary
+  workflow_dispatch:         # manual run from the Actions tab
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Call jobs
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          BASE: https://www.thriveathome.app
+          WHEN: ${{ github.event.schedule }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "CRON_SECRET is not set in GitHub secrets"; exit 1; fi
+          FAIL=0
+          call() {
+            code=$(curl -s -o /tmp/out -w '%{http_code}' --max-time 120 -H "Authorization: Bearer $CRON_SECRET" "$BASE/api/cron/$1")
+            echo "$1 -> HTTP $code"
+            if [ "$code" != "200" ]; then head -c 300 /tmp/out; echo; FAIL=1; fi
+          }
+          case "$WHEN" in
+            "0 17 * * 0") call weekly-digest; call family-summary ;;
+            "0 17 * * 1-6") call family-summary ;;
+            "*/30 * * * *"|"")
+              call notification-drain
+              if [ -z "$WHEN" ] || [ "$(date -u +%-M)" -lt 30 ]; then call check-ins; call automations; fi ;;
+          esac
+          exit $FAIL
