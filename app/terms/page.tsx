@@ -165,9 +165,11 @@ export default function TermsPage() {
         </p>
         <ul>
           <li>Automated telephone calls from AI voice agents for wellness check-ins and reminders.</li>
-          <li>SMS text messages for safety alerts, care coordination, and platform notifications.</li>
           <li>Email communications about your account, Services, and wellness resources.</li>
         </ul>
+        <p>
+          <strong>Text messages (SMS) are separate and optional.</strong> We send text messages (reminders, safety alerts and family updates) only if you separately agree by checking the text-message box where you enter your mobile number. The box is never checked for you. Message frequency varies. Message and data rates may apply. Reply STOP to cancel and HELP for help. Agreeing to texts is not a condition of purchase. See our <a href="/sms">text message program details</a>.
+        </p>
         <p>
           This consent is not a condition of purchase. You may opt out of non-emergency communications at any time. To opt out of SMS, reply STOP to any message. To opt out of calls, update your preferences in account settings or contact us. Standard message and data rates may apply.
         </p>

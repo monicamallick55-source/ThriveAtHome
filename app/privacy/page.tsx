@@ -121,7 +121,7 @@ export default function PrivacyPage() {
             <li><strong>Providing the service:</strong> Delivering daily AI check-in calls, generating wellness summaries, sending notifications to family members, and enabling care coordination.</li>
             <li><strong>Safety and emergency response:</strong> Detecting crisis language during calls and alerting family members and care navigators when a senior may need immediate help.</li>
             <li><strong>Care coordination:</strong> Sharing relevant health summaries with assigned care navigators to support proactive outreach.</li>
-            <li><strong>Communications:</strong> Sending call summaries, weekly digests, and important alerts via email and SMS (if opted in).</li>
+            <li><strong>Communications:</strong> Sending call summaries, weekly digests, and important alerts via email, and by text message only if you opt in. We do not sell or share mobile phone numbers or text message opt-in information with third parties or affiliates for marketing or promotional purposes. Reply STOP to any text to opt out.</li>
             <li><strong>Platform improvement:</strong> Analysing aggregate, de-identified usage data to improve our services. We never use individual PHI to train AI models without explicit consent.</li>
             <li><strong>Billing:</strong> Processing subscription payments via our payment processor.</li>
             <li><strong>Legal compliance:</strong> Meeting our obligations under HIPAA and other applicable laws.</li>
