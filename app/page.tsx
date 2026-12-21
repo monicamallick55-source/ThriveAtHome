@@ -129,7 +129,7 @@ export default function HomePage() {
           <div style={{ ...maxW, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', padding: '13px 0' }}>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '13.5px', color: 'rgba(250,250,245,0.8)', margin: 0, lineHeight: 1.4 }}>
               <span style={{ color: '#6fd4c4', fontWeight: 700 }}>Mission-driven: </span>
-              1% of every subscription funds free Community Access memberships for seniors who can&apos;t afford care.
+              Donated memberships help seniors who can&apos;t afford care stay connected.
             </p>
             <Link href="/donate" style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 700, color: '#6fd4c4', textDecoration: 'none', whiteSpace: 'nowrap', border: '1px solid #6fd4c4', borderRadius: '100px', padding: '6px 16px', flexShrink: 0 }}>
               Donate a membership →
