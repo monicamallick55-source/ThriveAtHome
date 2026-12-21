@@ -93,7 +93,7 @@ export async function GET(req: NextRequest) {
       // Queue email reminders (the notification drain sends them): the member, plus family who asked for due-date alerts
       const { data: fms } = await supabaseAdmin
         .from('family_members')
-        .select('email, relationship, notify_tracked_item_due')
+        .select('email, phone, sms_opted_in, relationship, notify_tracked_item_due')
         .eq('member_id', item.member_id)
       const emails = new Set<string>()
       for (const fm of (fms ?? [])) {
@@ -113,6 +113,28 @@ export async function GET(req: NextRequest) {
           metadata: { source: 'tracked_item', item_id: item.id },
         })
         if (qErr) { console.error('[tracked-item-reminders] queue insert failed:', qErr.message); results.errors++ }
+      }
+
+      // Text reminders: only people who opted in, and only when SMS_ENABLED=true (set it after Twilio approves)
+      if (process.env.SMS_ENABLED === 'true') {
+        const phones = new Set<string>()
+        for (const fm of (fms ?? [])) {
+          const ph = String(fm.phone ?? '').trim()
+          if (ph && fm.sms_opted_in === true && (fm.relationship === 'self' || fm.notify_tracked_item_due === true)) phones.add(ph)
+        }
+        const smsText = `ThriveAtHome reminder: ${String(item.item_name).slice(0, 60)} ${isAppointment ? 'is' : 'renews'} ${countdownText}. Reply STOP to opt out.`
+        for (const ph of phones) {
+          const { error: sErr } = await supabaseAdmin.from('notification_queue').insert({
+            member_id: item.member_id,
+            channel: 'sms',
+            phone: ph,
+            message: smsText,
+            scheduled_at: new Date().toISOString(),
+            status: 'pending',
+            metadata: { source: 'tracked_item', item_id: item.id },
+          })
+          if (sErr) { console.error('[tracked-item-reminders] sms queue insert failed:', sErr.message); results.errors++ }
+        }
       }
 
       // One in-app notice
