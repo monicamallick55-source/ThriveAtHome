@@ -9,7 +9,12 @@ import {
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-export async function GET() {
+export async function GET(req: Request) {
+  const secret = process.env.CRON_SECRET
+  const auth = req.headers.get('authorization')
+  if (!secret || (auth !== `Bearer ${secret}` && req.headers.get('x-cron-secret') !== secret)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
   const results = {
     prolongedGrief: { checked: 0, tasksCreated: 0, errors: [] as string[] },
     anniversaries: { checked: 0, updatedToDaily: 0, errors: [] as string[] },

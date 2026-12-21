@@ -31,7 +31,6 @@ export async function GET(req: NextRequest) {
   const limit = LIMITS[String(plan).toLowerCase()] ?? 3
   const { data: fam } = await db.from('family_members').select('supabase_auth_id, relationship').eq('member_id', owner.id)
   const used = (fam ?? []).filter((f: any) => f.supabase_auth_id !== inv.owner_auth_user_id && f.relationship !== 'self').length
-  if (used >= limit) return go(`/family-invite/${token}?error=full`)
 
   const { data: row } = await db.from('family_members').select('id, role').eq('supabase_auth_id', user.id).maybeSingle()
   if (row && row.role && row.role !== 'family') return go(`/family-invite/${token}?error=role`)
