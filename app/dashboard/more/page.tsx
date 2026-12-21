@@ -12,6 +12,7 @@ const GROUPS = [
     { href: '/dashboard/important-dates', icon: '📅', label: 'Important dates' },
     { href: '/dashboard/documents', icon: '📎', label: 'Documents' },
     { href: '/member-portal', icon: '🔔', label: 'Notifications and privacy' },
+    { href: '/dashboard/text-messages', icon: '💬', label: 'Text messages' },
   ] },
   { title: 'Help and services', items: [
     { href: '/dashboard/services', icon: '🛎️', label: 'Services and my requests' },
