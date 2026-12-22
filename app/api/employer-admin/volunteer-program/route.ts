@@ -8,6 +8,13 @@ import {
   getCorporateProgramTotals,
 } from '@/lib/data/corporate-volunteers'
 
+// Quote a spreadsheet cell: escape quotes, and stop values that start with = + - @ from running as formulas
+function csvSafe(v: unknown): string {
+  let t = String(v ?? '')
+  if (/^[=+\-@\t\r]/.test(t)) t = "'" + t
+  return '"' + t.replace(/"/g, '""') + '"'
+}
+
 // GET /api/employer-admin/volunteer-program?export=benevity|yourcause
 // Returns program details + volunteer roster, or triggers CSV export
 export async function GET(req: NextRequest) {
@@ -56,7 +63,7 @@ export async function GET(req: NextRequest) {
       for (const row of rows) {
         const verStatus = row.verified ? 'Verified' : 'Unverified'
         const activity = row.visit_type ? row.visit_type.replace(/_/g, ' ') : 'Volunteer service'
-        csv += `"${row.volunteer_email}","ThriveAtHome",${row.hours_logged},"${row.logged_date}","${activity}","${verStatus}"\n`
+        csv += [csvSafe(row.volunteer_email), csvSafe('ThriveAtHome'), Number(row.hours_logged) || 0, csvSafe(row.logged_date), csvSafe(activity), csvSafe(verStatus)].join(',') + '\n'
       }
     } else {
       // YourCause import format
@@ -64,7 +71,7 @@ export async function GET(req: NextRequest) {
       for (const row of rows) {
         const status = row.export_status === 'matched' ? 'Matched' : row.export_status === 'exported' ? 'Submitted' : 'Pending'
         const activity = row.visit_type ? row.visit_type.replace(/_/g, ' ') : 'Volunteer service'
-        csv += `"${row.volunteer_name}","${row.volunteer_email}","${row.logged_date}","${activity}",${row.hours_logged},"${status}","ThriveAtHome"\n`
+        csv += [csvSafe(row.volunteer_name), csvSafe(row.volunteer_email), csvSafe(row.logged_date), csvSafe(activity), Number(row.hours_logged) || 0, csvSafe(status), csvSafe('ThriveAtHome')].join(',') + '\n'
       }
     }
 
