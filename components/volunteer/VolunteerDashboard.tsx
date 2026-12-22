@@ -97,7 +97,7 @@ function CorporateProgramCard({ volunteerId, programId, totalHours, annualCapHou
   async function handleDownload() {
     setDownloading(true)
     try {
-      const res = await fetch(`/api/employer-admin/volunteer-export?format=benevity&volunteerId=${volunteerId}`)
+      const res = await fetch('/api/volunteers/hours/export')
       if (!res.ok) throw new Error('Export failed')
       const blob = await res.blob()
       const url = URL.createObjectURL(blob)
@@ -886,6 +886,13 @@ export function VolunteerDashboard({ volunteer, matchedMembers, recentVisits: in
                   ? 'Log your first visit to start tracking your hours'
                   : `${formatHours(totalHours)} of volunteer service`}
               </p>
+              <a
+                href="/api/volunteers/hours/export"
+                download
+                style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 500, color: '#1a7a6a', backgroundColor: 'white', border: '1.5px solid #1a7a6a', borderRadius: 'var(--radius-md)', padding: '10px 20px', textDecoration: 'none', display: 'inline-block' }}
+              >
+                ⬇ Download hours (CSV)
+              </a>
               <button
                 onClick={handleDownloadPDF}
                 disabled={visits.length === 0}
