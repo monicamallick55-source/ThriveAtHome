@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getCurrentUser } from '@/lib/auth'
 import { getVolunteerByAuthId, logVolunteerVisit } from '@/lib/data/volunteers'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { createCorporateHourFromVisit } from '@/lib/data/corporate-volunteers'
 import type { VisitType } from '@/lib/services/serviceTypes'
 
 // service_bookings.service_type → volunteer_visits.visit_type
@@ -70,7 +71,7 @@ export async function POST(req: NextRequest) {
   if (updErr) return NextResponse.json({ error: updErr.message }, { status: 500 })
 
   // 2. Auto-log the hours to the volunteer's service record
-  const { error: visitErr } = await logVolunteerVisit({
+  const { data: visitData, error: visitErr } = await logVolunteerVisit({
     volunteer_id: volunteer.id,
     member_id: booking.member_id,
     visit_date: visitDate,
@@ -82,6 +83,18 @@ export async function POST(req: NextRequest) {
     volunteer_rating: typeof body.rating === 'number' ? body.rating : undefined,
   })
   if (visitErr) console.error('[api/volunteer/complete-service] visit log failed:', visitErr)
+
+  // Corporate volunteer program: count these hours for the employer's report
+  if (volunteer.corporate_program_id && visitData?.id) {
+    const { error: corpErr } = await createCorporateHourFromVisit(
+      volunteer.corporate_program_id,
+      volunteer.id,
+      visitData.id,
+      durationMinutes / 60,
+      visitDate
+    )
+    if (corpErr) console.error('[api/volunteer/complete-service] corporate hour failed:', corpErr)
+  }
 
   // 3. Let the member know
   try {
