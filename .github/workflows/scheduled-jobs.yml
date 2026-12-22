@@ -32,6 +32,6 @@ jobs:
             "0 17 * * 1-6") call family-summary; call tracked-item-reminders ;;
             "*/30 * * * *"|"")
               call notification-drain
-              if [ -z "$WHEN" ] || [ "$(date -u +%-M)" -lt 30 ]; then call check-ins; call automations; fi ;;
+              if [ -z "$WHEN" ] || [ "$(date -u +%-M)" -lt 30 ]; then call check-ins; call automations; call volunteer-matching; fi ;;
           esac
           exit $FAIL
