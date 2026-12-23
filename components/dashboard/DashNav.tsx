@@ -19,7 +19,6 @@ const NAV_LINKS = [
   { href: '/dashboard/messages', label: 'Messages', icon: '✉️' },
   { href: '/dashboard/profile', label: 'Account', icon: '👤' },
   { href: '/dashboard/more', label: 'More', icon: '☰' },
-  { href: '/dashboard/more', label: 'More', icon: '☰' },
 ]
 
 const DESKTOP_LINKS = [
@@ -31,7 +30,6 @@ const DESKTOP_LINKS = [
   { href: '/dashboard/buddy', label: 'Buddy' },
   { href: '/dashboard/documents', label: 'Documents' },
   { href: '/dashboard/profile', label: 'Account' },
-  { href: '/dashboard/more', label: 'More' },
   { href: '/dashboard/more', label: 'More' },
 ]
 
@@ -104,8 +102,9 @@ export function DashNav({ seniorName, unreadCount = 0, onMarkAllRead, unreadMess
             )}
           <button onClick={handleSignOut} style={{
               background: 'none', border: 'none', cursor: 'pointer',
-              fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 400,
-              color: 'var(--color-text-secondary)', padding: '6px 0',
+              fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600,
+              color: 'var(--color-navy)', padding: '6px 14px',
+              borderRadius: '8px', boxShadow: 'inset 0 0 0 1px var(--color-navy)',
             }}>Sign out</button>
           </div>
         </div>

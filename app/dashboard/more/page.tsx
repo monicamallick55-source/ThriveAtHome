@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { requireAuth } from '@/lib/auth'
 import { createAdminClient } from '@/lib/supabase/admin'
 import RecommendedForYou from '@/components/dashboard/RecommendedForYou'
+import SignOutButton from '@/components/dashboard/SignOutButton'
 export const metadata = { title: 'More — ThriveAtHome' }
 
 const GROUPS = [
@@ -59,6 +60,7 @@ export default async function MorePage() {
       <div className="mt-8">
         <RecommendedForYou dateOfBirth={dob} />
       </div>
+      <SignOutButton />
     </div>
   )
 }
