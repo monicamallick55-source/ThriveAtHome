@@ -62,9 +62,9 @@ export async function GET(req: NextRequest) {
       if (member.family_can_see_call_summaries === false) { results.private++; continue }
 
       const { data: familyMembers } = await db.from('family_members')
-        .select('id, email, relationship, notify_checkin_summary').eq('member_id', member.id)
+        .select('id, email, relationship, role, notify_checkin_summary').eq('member_id', member.id)
       const recipients = (familyMembers ?? []).filter((fm: any) =>
-        fm.notify_checkin_summary === true && fm.relationship !== 'self' && /.+@.+\..+/.test(String(fm.email ?? '')))
+        fm.role === 'family' && fm.notify_checkin_summary === true && fm.relationship !== 'self' && /.+@.+\..+/.test(String(fm.email ?? '')))
       if (recipients.length === 0) { results.skipped++; continue }
 
       const { data: calls } = await db.from('check_in_calls').select('*')

@@ -61,12 +61,12 @@ async function run(req: NextRequest) {
 
       // 2. Family who asked to hear about missed calls (not the member themself)
       const { data: fams } = await db.from('family_members')
-        .select('email, phone, sms_opted_in, relationship, notify_missed_call')
+        .select('email, phone, sms_opted_in, relationship, role, notify_missed_call')
         .eq('member_id', call.member_id)
       const emails = new Set<string>()
       const phones = new Set<string>()
       for (const fm of (fams ?? [])) {
-        if (fm.relationship === 'self' || fm.notify_missed_call === false) continue
+        if (fm.role !== 'family' || fm.relationship === 'self' || fm.notify_missed_call === false) continue
         const e = String(fm.email ?? '').trim().toLowerCase()
         if (e) emails.add(e)
         const ph = String(fm.phone ?? '').trim()
