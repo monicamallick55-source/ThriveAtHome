@@ -1,0 +1,23 @@
+name: Aria test call (one member)
+
+on:
+  workflow_dispatch:
+    inputs:
+      member_id:
+        description: "Member id (uuid) to call right now"
+        required: true
+
+jobs:
+  call:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Place one test call
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          MEMBER_ID: ${{ inputs.member_id }}
+        run: |
+          if ! echo "$MEMBER_ID" | grep -Eq '^[0-9a-fA-F-]{36}$'; then echo "Not a valid member id"; exit 1; fi
+          code=$(curl -s -o /tmp/out.txt -w "%{http_code}" -H "Authorization: Bearer $CRON_SECRET" "https://www.thriveathome.app/api/cron/aria-calls?only=$MEMBER_ID&force=1")
+          echo "aria-calls -> HTTP $code"
+          cat /tmp/out.txt
+          if [ "$code" != "200" ]; then exit 1; fi
