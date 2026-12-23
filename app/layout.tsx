@@ -1,4 +1,4 @@
-// build-bust: 2026-12-23T18:48:16
+// build-bust: 2026-12-23T18:55:42
 import type { Metadata } from 'next'
 import { DM_Sans, DM_Mono } from 'next/font/google'
 import './globals.css'
