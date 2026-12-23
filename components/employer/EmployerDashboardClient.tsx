@@ -396,7 +396,7 @@ export default function EmployerDashboardClient({ account, employees, invitation
           <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(250,250,245,0.7)' }}>
             {account.company_name}
           </span>
-          <a href="/login" style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(250,250,245,0.7)', textDecoration: 'none' }}>
+          <a href="/api/auth/signout" style={{ fontFamily: 'var(--font-body)', fontSize: '14px', fontWeight: 600, color: 'var(--color-cream)', textDecoration: 'none', border: '1px solid rgba(250,250,245,0.6)', borderRadius: '8px', padding: '6px 14px' }}>
             Sign out
           </a>
         </div>
