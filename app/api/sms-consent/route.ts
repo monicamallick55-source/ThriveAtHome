@@ -44,6 +44,7 @@ export async function POST(req: NextRequest) {
   const existing = c.member?.phone_number ?? c.fams.find(f => f.phone)?.phone ?? null
   if (optIn && !phone && !existing) return NextResponse.json({ error: 'Please enter your mobile number to turn on texts.' }, { status: 400 })
 
+  const wasOptedIn = Boolean(c.member?.sms_opted_in) || c.fams.some(f => f.sms_opted_in)
   const stamp = optIn ? new Date().toISOString() : null
   const patch: Record<string, unknown> = { sms_opted_in: optIn, sms_opted_in_at: stamp }
   if (c.member) {
@@ -53,6 +54,25 @@ export async function POST(req: NextRequest) {
   if (c.fams.length) {
     const { error } = await c.db.from('family_members').update(phone ? { ...patch, phone } : patch).eq('supabase_auth_id', c.user.id)
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  }
+  // First time opting in: queue the confirmation text (sent only when SMS_ENABLED=true)
+  if (optIn && !wasOptedIn && process.env.SMS_ENABLED === 'true') {
+    try {
+      const to = phone ?? (existing ? (toE164(String(existing)) ?? String(existing)) : null)
+      if (to) {
+        const row: Record<string, unknown> = {
+          channel: 'sms',
+          phone: to,
+          message: 'ThriveAtHome: You are signed up for reminder and alert texts. Msg frequency varies. Msg and data rates may apply. Reply HELP for help or STOP to opt out. thriveathome.app/sms',
+          scheduled_at: new Date().toISOString(),
+          status: 'pending',
+          metadata: { source: 'sms_opt_in_confirmation' },
+        }
+        if (c.member?.id) row.member_id = c.member.id
+        const { error: qErr } = await c.db.from('notification_queue').insert(row)
+        if (qErr) console.error('[sms-consent] confirmation queue failed:', qErr.message)
+      }
+    } catch (e) { console.error('[sms-consent] confirmation failed:', e) }
   }
   return NextResponse.json({ ok: true, optedIn: optIn })
 }
