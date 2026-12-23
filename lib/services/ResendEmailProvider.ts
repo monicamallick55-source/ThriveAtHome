@@ -62,8 +62,8 @@ export class ResendEmailProvider {
   }
 
   async sendWeeklyDigest(to: string, memberName: string, content: string): Promise<void> {
-    await send(to, `Your weekly ThriveAtHome digest`,
-      `<h1>Hi ${memberName},</h1><p>Here's your weekly summary:</p>${content}`,
+    await send(to, `Your weekly ThriveAtHome update on ${memberName}`,
+      `<h1>This week with ${memberName}</h1>${content}`,
       `ThriveAtHome Care <care@thriveathome.app>`)
   }
 

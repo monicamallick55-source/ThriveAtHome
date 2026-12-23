@@ -5,6 +5,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { aiProvider, emailProvider } from '@/lib/providers'
+import { digestFooter } from '@/lib/digestUnsub'
 import type { Member as AiMember, CheckInCall as AiCheckInCall } from '@/lib/interfaces/AiProvider'
 
 export const runtime = 'nodejs'
@@ -61,7 +62,7 @@ export async function GET(req: NextRequest) {
       if (member.family_can_see_call_summaries === false) { results.private++; continue }
 
       const { data: familyMembers } = await db.from('family_members')
-        .select('email, relationship, notify_checkin_summary').eq('member_id', member.id)
+        .select('id, email, relationship, notify_checkin_summary').eq('member_id', member.id)
       const recipients = (familyMembers ?? []).filter((fm: any) =>
         fm.notify_checkin_summary === true && fm.relationship !== 'self' && /.+@.+\..+/.test(String(fm.email ?? '')))
       if (recipients.length === 0) { results.skipped++; continue }
@@ -89,7 +90,7 @@ export async function GET(req: NextRequest) {
       )
 
       const settled = await Promise.allSettled(
-        fresh.map((fm: any) => emailProvider.sendWeeklyDigest(fm.email, member.preferred_name, digestContent))
+        fresh.map((fm: any) => emailProvider.sendWeeklyDigest(fm.email, member.preferred_name, digestContent + digestFooter(member.preferred_name, fm.id)))
       )
       for (let i = 0; i < settled.length; i++) {
         if (settled[i].status === 'fulfilled') {
